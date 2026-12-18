@@ -5,8 +5,8 @@ enum SortKey: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .recent: "הכי חדשים"; case .title: "א–ת"; case .time: "הכי מהירים"; case .kcal: "הכי פחות קלוריות"
-        case .protein: "הכי הרבה חלבון"; case .health: "ציון בריאות"; case .pantry: "לפי מה שיש בבית"
+        case .recent: String(localized: "הכי חדשים"); case .title: String(localized: "א–ת"); case .time: String(localized: "הכי מהירים"); case .kcal: String(localized: "הכי פחות קלוריות")
+        case .protein: String(localized: "הכי הרבה חלבון"); case .health: String(localized: "ציון בריאות"); case .pantry: String(localized: "לפי מה שיש בבית")
         }
     }
 }
@@ -170,7 +170,7 @@ struct HomeView: View {
         HStack(spacing: 8) {
             ForEach(Array(["מתכונים", "תיקיות"].enumerated()), id: \.offset) { i, t in
                 Button { withAnimation(.snappy) { mode = i } } label: {
-                    Text(t).font(.app(15, .semibold)).frame(maxWidth: .infinity).frame(height: 36)
+                    Text(LocalizedStringKey(t)).font(.app(15, .semibold)).frame(maxWidth: .infinity).frame(height: 36)
                         .foregroundStyle(mode == i ? Color.brand : Color.ink2)
                         .background(Capsule().fill(mode == i ? Color.pinkChip : Color.field))
                 }
@@ -179,7 +179,7 @@ struct HomeView: View {
                 Image(systemName: listLayout ? "square.grid.2x2" : "list.bullet").font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Color.ink).frame(width: 36, height: 36).background(Circle().fill(Color.field))
             }
-            .accessibilityLabel(listLayout ? "תצוגת רשת" : "תצוגת רשימה")
+            .accessibilityLabel(listLayout ? Text("תצוגת רשת") : Text("תצוגת רשימה"))
         }
     }
 
@@ -229,7 +229,7 @@ struct HomeView: View {
         Button { showPantry = true } label: {
             HStack(spacing: 10) {
                 Image(systemName: "refrigerator.fill").foregroundStyle(Color.brand)
-                Text("ממוין לפי מה שיש לך: \(store.lib.pantry.prefix(4).joined(separator: ", "))\(store.lib.pantry.count > 4 ? "…" : "")")
+                Text("ממוין לפי מה שיש לך: \(store.lib.pantry.prefix(4).joined(separator: ", ") + (store.lib.pantry.count > 4 ? "…" : ""))")
                     .font(.app(14, .medium)).foregroundStyle(Color.ink).lineLimit(1)
                 Spacer()
                 Text("עריכה").font(.app(14, .semibold)).foregroundStyle(Color.brand)
@@ -281,7 +281,7 @@ struct HomeView: View {
             }
             if rs.isEmpty && pending.isEmpty {
                 VStack(spacing: 14) {
-                    Text(query.isEmpty ? "אין מתכונים שמתאימים לסינון" : "לא נמצא מתכון שמתאים לחיפוש").font(.app(15)).foregroundStyle(Color.ink2)
+                    (query.isEmpty ? Text("אין מתכונים שמתאימים לסינון") : Text("לא נמצא מתכון שמתאים לחיפוש")).font(.app(15)).foregroundStyle(Color.ink2)
                     Button { query = ""; filters = Filters() } label: { CapsuleLabel(title: "ניקוי החיפוש", kind: .dark, height: 44, full: false) }
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 40)
@@ -326,7 +326,7 @@ struct RecipeCard: View {
                 .overlay(alignment: .topLeading) {
                     if let p = pantry {
                         let s = Pantry.score(recipe, have: p)
-                        Text(s.missing.isEmpty ? "יש הכול ✓" : "חסרים \(s.missing.count)")
+                        (s.missing.isEmpty ? Text("יש הכול ✓") : Text("חסרים \(s.missing.count)"))
                             .font(.app(12, .semibold)).foregroundStyle(s.missing.isEmpty ? .white : Color.ink)
                             .padding(.horizontal, 9).frame(height: 24)
                             .background(Capsule().fill(s.missing.isEmpty ? Color.good : .white)).padding(8)
@@ -344,7 +344,7 @@ struct RecipeCard: View {
     private var meta: String {
         var parts: [String] = []
         if let a = recipe.author { parts.append(a) }
-        if let k = recipe.nutrition?.per_serving?.kcal { parts.append("\(Int(k)) קק״ל") }
+        if let k = recipe.nutrition?.per_serving?.kcal { parts.append(String(localized: "\(Int(k)) קק״ל")) }
         else if let t = recipe.totalMinutes { parts.append(minutesText(t)) }
         return parts.joined(separator: " · ")
     }
@@ -382,7 +382,7 @@ struct PendingCard: View {
                     VStack(spacing: 12) {
                         if item.status == .failed {
                             Image(systemName: "exclamationmark.triangle").font(.system(size: 26)).foregroundStyle(Color.brand)
-                            Text(item.error ?? "הייבוא נכשל").font(.app(12)).foregroundStyle(Color.ink2).multilineTextAlignment(.center).lineLimit(4).padding(.horizontal, 10)
+                            (item.error.map { Text(verbatim: $0) } ?? Text("הייבוא נכשל")).font(.app(12)).foregroundStyle(Color.ink2).multilineTextAlignment(.center).lineLimit(4).padding(.horizontal, 10)
                             HStack(spacing: 6) {
                                 Button { store.retry(item.id) } label: { CapsuleLabel(title: "נסה שוב", kind: .dark, height: 32, full: false) }
                                 Button { store.dismiss(item.id) } label: { Image(systemName: "xmark").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.ink2).frame(width: 32, height: 32).background(Circle().fill(.white)) }
@@ -390,11 +390,11 @@ struct PendingCard: View {
                         } else {
                             AppMark(size: 44, spinning: true)
                             ProgressCapsule(progress: nil).frame(width: 110)
-                            Text(item.stage ?? "בתור לייבוא…").font(.app(12, .medium)).foregroundStyle(Color.ink2)
+                            (item.stage.map { Text(verbatim: $0) } ?? Text("בתור לייבוא…")).font(.app(12, .medium)).foregroundStyle(Color.ink2)
                         }
                     }
                 }
-            Text(item.url.flatMap { URL(string: $0)?.host?.replacingOccurrences(of: "www.", with: "") } ?? "מייבא מתכון")
+            (item.url.flatMap { URL(string: $0)?.host?.replacingOccurrences(of: "www.", with: "") }.map { Text(verbatim: $0) } ?? Text("מייבא מתכון"))
                 .font(.app(15, .semibold)).foregroundStyle(Color.ink).lineLimit(1).padding(.top, 8)
             Text("מחלץ…").font(.app(13)).foregroundStyle(Color.ink2).padding(.top, 2)
         }
@@ -407,7 +407,7 @@ struct PendingRow: View {
         HStack(spacing: 12) {
             AppMark(size: 56, spinning: item.status != .failed)
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.status == .failed ? "הייבוא נכשל" : "מייבא מתכון…").font(.app(15, .semibold))
+                (item.status == .failed ? Text("הייבוא נכשל") : Text("מייבא מתכון…")).font(.app(15, .semibold))
                 Text(item.error ?? item.stage ?? item.url ?? "").font(.app(13)).foregroundStyle(Color.ink2).lineLimit(1)
             }
             Spacer()
@@ -519,7 +519,7 @@ struct FilterSheet: View {
                         FlowLayout(spacing: 8) {
                             Button { filters.maxTime = nil } label: { Chip(title: "כל זמן", selected: filters.maxTime == nil) }
                             ForEach(times, id: \.self) { t in
-                                Button { filters.maxTime = t } label: { Chip(title: "עד \(t) דק׳", selected: filters.maxTime == t) }
+                                Button { filters.maxTime = t } label: { Chip(title: String(localized: "עד \(t) דק׳"), selected: filters.maxTime == t) }
                             }
                         }
                     }
@@ -554,7 +554,7 @@ struct FilterSheet: View {
         return counts.filter { $0.value >= 2 }.sorted { $0.value > $1.value }.map(\.key)
     }
     private func group<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {
-        VStack(alignment: .leading, spacing: 10) { Text(title).font(.app(17, .semibold)); c() }
+        VStack(alignment: .leading, spacing: 10) { Text(LocalizedStringKey(title)).font(.app(17, .semibold)); c() }
     }
 }
 

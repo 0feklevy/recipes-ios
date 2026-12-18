@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum GrocerySort: String, CaseIterable { case aisle, recipe, alpha
-    var label: String { switch self { case .aisle: "לפי מחלקה"; case .recipe: "לפי מתכון"; case .alpha: "א–ת" } }
+    var label: String { switch self { case .aisle: String(localized: "לפי מחלקה"); case .recipe: String(localized: "לפי מתכון"); case .alpha: String(localized: "א–ת") } }
 }
 
 struct GroceryView: View {
@@ -67,7 +67,7 @@ struct GroceryView: View {
                 }
                 Spacer()
                 if !store.lib.grocery.isEmpty {
-                    Button(editing ? "סיום" : "עריכה") { withAnimation { editing.toggle() } }.font(.app(15, .semibold)).foregroundStyle(Color.brand)
+                    Button { withAnimation { editing.toggle() } } label: { editing ? Text("סיום") : Text("עריכה") }.font(.app(15, .semibold)).foregroundStyle(Color.brand)
                 }
             }
             Divider().overlay(Color.hairline)
@@ -114,9 +114,9 @@ struct GroceryView: View {
             return Aisle.order.compactMap { k in d[k].map { (k, Aisle.name(k), merge($0)) } }
         case .recipe:
             let d = Dictionary(grouping: items, by: { $0.recipeID ?? "" })
-            return d.keys.sorted().map { k in (k, store.recipe(k)?.title ?? "פריטים נוספים", d[k]!) }
+            return d.keys.sorted().map { k in (k, store.recipe(k)?.title ?? String(localized: "פריטים נוספים"), d[k]!) }
         case .alpha:
-            return [("all", "כל הפריטים", items.sorted { $0.name.localizedCompare($1.name) == .orderedAscending })]
+            return [("all", String(localized: "כל הפריטים"), items.sorted { $0.name.localizedCompare($1.name) == .orderedAscending })]
         }
     }
 
@@ -202,7 +202,7 @@ struct GroceryView: View {
 
     private var shareText: String {
         let open = store.lib.grocery.filter { !$0.checked }
-        return "רשימת קניות\n\n" + groups(open).map { _, t, items in "\(t):\n" + items.map { "▢ \($0.text)" }.joined(separator: "\n") }.joined(separator: "\n\n")
+        return String(localized: "רשימת קניות") + "\n\n" + groups(open).map { _, t, items in "\(t):\n" + items.map { "▢ \($0.text)" }.joined(separator: "\n") }.joined(separator: "\n\n")
     }
 }
 
@@ -268,9 +268,9 @@ struct AddToGrocerySheet: View {
                     HStack {
                         Text("מרכיבים").font(.app(17, .semibold))
                         Spacer()
-                        Button(selected.count == recipe.ingredients.count ? "ביטול הכול" : "בחירת הכול") {
+                        Button {
                             selected = selected.count == recipe.ingredients.count ? [] : Set(recipe.ingredients.indices)
-                        }.font(.app(14, .semibold)).foregroundStyle(Color.brand)
+                        } label: { selected.count == recipe.ingredients.count ? Text("ביטול הכול") : Text("בחירת הכול") }.font(.app(14, .semibold)).foregroundStyle(Color.brand)
                     }
                     ForEach(Array(recipe.ingredients.enumerated()), id: \.offset) { i, l in
                         let p = IngredientLine(l); let (q, n) = Quantity.render(p, factor: mult, system: .original)
@@ -294,7 +294,7 @@ struct AddToGrocerySheet: View {
                 Button {
                     let lines = selected.sorted().map { recipe.ingredients[$0] }
                     store.addToGrocery(lines: lines, recipeID: recipe.id, factor: mult); Haptic.success(); dismiss()
-                } label: { CapsuleLabel(title: "הוספת \(selected.count) פריטים", kind: .dark) }
+                } label: { CapsuleLabel(title: String(localized: "הוספת \(selected.count) פריטים"), kind: .dark) }
                 .disabled(selected.isEmpty).opacity(selected.isEmpty ? 0.4 : 1)
                 .padding(.horizontal, 20).padding(.vertical, 10).background(.white)
             }

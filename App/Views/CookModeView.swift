@@ -81,7 +81,7 @@ struct CookModeView: View {
                 if !found.isEmpty {
                     FlowLayout(spacing: 8) {
                         ForEach(found, id: \.1) { secs, label in
-                            Button { start(secs, label: "שלב \(i + 1): \(label)") } label: {
+                            Button { start(secs, label: String(localized: "שלב \(i + 1): \(label)")) } label: {
                                 HStack(spacing: 6) { Image(systemName: "timer"); Text("טיימר \(label)") }
                                     .font(.app(15, .semibold)).foregroundStyle(.white).padding(.horizontal, 16).frame(height: 40)
                                     .background(Capsule().fill(LinearGradient.brand))
@@ -130,7 +130,7 @@ struct CookModeView: View {
                             Circle().trim(from: 0, to: left / t.total).stroke(left == 0 ? Color.good : Color.brand, style: StrokeStyle(lineWidth: 4, lineCap: .round)).rotationEffect(.degrees(-90))
                         }.frame(width: 28, height: 28)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(left == 0 ? "הזמן נגמר" : clock(left)).font(.system(size: 16, weight: .semibold).monospacedDigit())
+                            (left == 0 ? Text("הזמן נגמר") : Text(clock(left))).font(.system(size: 16, weight: .semibold).monospacedDigit())
                             Text(t.label).font(.app(11)).foregroundStyle(Color.ink2).lineLimit(1)
                         }
                         Button { cancel(t) } label: { Image(systemName: "xmark").font(.system(size: 11, weight: .bold)).foregroundStyle(Color.ink2) }
@@ -194,7 +194,7 @@ struct CookModeView: View {
         c.requestAuthorization(options: [.alert, .sound]) { ok, _ in
             guard ok else { return }
             let content = UNMutableNotificationContent()
-            content.title = "הטיימר נגמר"; content.body = "\(recipe.title) · \(label)"; content.sound = .default
+            content.title = String(localized: "הטיימר נגמר"); content.body = "\(recipe.title) · \(label)"; content.sound = .default
             c.add(UNNotificationRequest(identifier: t.id.uuidString, content: content,
                                         trigger: UNTimeIntervalNotificationTrigger(timeInterval: secs, repeats: false)))
         }

@@ -178,7 +178,7 @@ struct AddRecipesToFolderSheet: View {
             }
             .listStyle(.plain)
             .searchable(text: $q, placement: .navigationBarDrawer(displayMode: .always), prompt: "חיפוש מתכון")
-            .navigationTitle("הוספה ל\(f?.name ?? "תיקייה")").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(f.map { Text("הוספה ל\($0.name)") } ?? Text("הוספה לתיקייה")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("סיום") { dismiss() }.bold().tint(.ink) } }
         }
     }

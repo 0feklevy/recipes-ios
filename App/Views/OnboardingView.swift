@@ -81,7 +81,7 @@ struct OnboardingView: View {
                         .frame(width: 52, height: 52).background(RoundedRectangle(cornerRadius: 16).fill(LinearGradient.brand))
                     VStack(alignment: .leading, spacing: 2) {
                         Text("שלב \(i + 1)").font(.app(13, .medium)).foregroundStyle(Color.ink3)
-                        Text(s.1).font(.app(18, .semibold))
+                        Text(LocalizedStringKey(s.1)).font(.app(18, .semibold))
                     }
                 }
             }

@@ -62,7 +62,7 @@ struct SubstitutionSheet: View {
                         modeButton("גרסה בריאה יותר", 1, count: healthier.count)
                     }
                     if list.isEmpty {
-                        Text(mode == 1 ? "המרכיב הזה כבר בריא, או שהחלפה תפגע במנה." : "אין תחליף מוכן למרכיב הזה.")
+                        (mode == 1 ? Text("המרכיב הזה כבר בריא, או שהחלפה תפגע במנה.") : Text("אין תחליף מוכן למרכיב הזה."))
                             .font(.app(15)).foregroundStyle(Color.ink2).padding(.vertical, 8)
                     }
                     ForEach(list, id: \.self) { o in
@@ -86,7 +86,7 @@ struct SubstitutionSheet: View {
             Button { Task { await loadSmart() } } label: {
                 HStack {
                     if loading { ProgressView().tint(.white) } else { Image(systemName: "sparkles") }
-                    Text(loading ? "מתאים למתכון…" : "התאמה חכמה למתכון הזה").font(.app(16, .semibold))
+                    (loading ? Text("מתאים למתכון…") : Text("התאמה חכמה למתכון הזה")).font(.app(16, .semibold))
                 }
                 .foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 50).background(Capsule().fill(LinearGradient.brand))
             }
@@ -101,7 +101,7 @@ struct SubstitutionSheet: View {
         Button { withAnimation(.snappy) { mode = i } } label: {
             HStack(spacing: 6) {
                 Image(systemName: i == 0 ? "questionmark.circle" : "leaf").font(.system(size: 13, weight: .semibold))
-                Text(t).font(.app(14, .semibold))
+                Text(LocalizedStringKey(t)).font(.app(14, .semibold))
                 if count > 0 { Text("\(count)").font(.app(12, .semibold)).opacity(0.7) }
             }
             .frame(maxWidth: .infinity).frame(height: 40)
@@ -127,9 +127,9 @@ struct SubstitutionSheet: View {
         let g = IngredientLine(line).group
         let amountLooksLikeLine = o.amount.contains(o.name)
         let body = amountLooksLikeLine ? o.amount : "\(o.name) (\(o.amount))"
-        let newLine = (g.map { "\($0): " } ?? "") + "\(body) — במקום \(IngredientLine(line).name)"
+        let newLine = (g.map { "\($0): " } ?? "") + String(localized: "\(body) — במקום \(IngredientLine(line).name)")
         r.ingredients[i] = newLine
-        let note = "הוחלף: \(line) ← \(o.name). \(o.how)"
+        let note = String(localized: "הוחלף: \(line) ← \(o.name). \(o.how)")
         r.personalNote = [r.personalNote, note].compactMap { $0 }.joined(separator: "\n")
         store.update(r)
         store.showToast("ההחלפה נשמרה במתכון")
@@ -198,7 +198,7 @@ struct AllSubstitutionsSheet: View {
                         Button { Task { await loadSmart() } } label: {
                             HStack {
                                 if loading { ProgressView().tint(.white) } else { Image(systemName: "sparkles") }
-                                Text(loading ? "מנתח את המתכון…" : "התאמה חכמה לכל המתכון").font(.app(16, .semibold))
+                                (loading ? Text("מנתח את המתכון…") : Text("התאמה חכמה לכל המתכון")).font(.app(16, .semibold))
                             }
                             .foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 50).background(Capsule().fill(LinearGradient.brand))
                         }
@@ -251,7 +251,7 @@ struct AllSubstitutionsSheet: View {
 
     private func seg(_ t: String, _ i: Int) -> some View {
         Button { withAnimation(.snappy) { mode = i } } label: {
-            Text(t).font(.app(14, .semibold)).frame(maxWidth: .infinity).frame(height: 40)
+            Text(LocalizedStringKey(t)).font(.app(14, .semibold)).frame(maxWidth: .infinity).frame(height: 40)
                 .foregroundStyle(mode == i ? .white : Color.ink).background(Capsule().fill(mode == i ? Color.dark : Color.field))
         }
     }

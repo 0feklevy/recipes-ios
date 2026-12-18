@@ -28,7 +28,7 @@ struct SettingsView: View {
                         AppMark(size: 52)
                         VStack(alignment: .leading, spacing: 3) {
                             Text("המתכונים שלי").font(.system(size: 24, weight: .semibold, design: .serif))
-                            Text("\(store.recipes.count) מתכונים · \(store.lib.folders.count) תיקיות · בושלו \(store.recipes.map(\.cookedCount).reduce(0, +)) פעמים")
+                            (Text("\(store.recipes.count) מתכונים") + Text(" · ") + Text("\(store.lib.folders.count) תיקיות") + Text(" · ") + Text("בושלו \(store.recipes.map(\.cookedCount).reduce(0, +)) פעמים"))
                                 .font(.app(13)).foregroundStyle(Color.ink2)
                         }
                     }
@@ -56,7 +56,7 @@ struct SettingsView: View {
                             .padding(.horizontal, 14).frame(height: 46).background(RoundedRectangle(cornerRadius: 12).fill(Color.field))
                             .onSubmit { saveKey() }
                             HStack {
-                                Text(Secrets.claudeKey == nil ? "לא הוגדר מפתח: ייבוא מקישורים ותמונות לא יעבוד." : "המפתח שמור במחזיק המפתחות של המכשיר.")
+                                (Secrets.claudeKey == nil ? Text("לא הוגדר מפתח: ייבוא מקישורים ותמונות לא יעבוד.") : Text("המפתח שמור במחזיק המפתחות של המכשיר."))
                                     .font(.app(12)).foregroundStyle(Secrets.claudeKey == nil ? Color.brand : Color.ink2)
                                 Spacer()
                                 Button("שמירה") { saveKey() }.font(.app(14, .semibold)).tint(Color.brand)
@@ -67,9 +67,9 @@ struct SettingsView: View {
                             Text("מודל").font(.app(15, .medium))
                             Spacer()
                             Menu {
-                                Picker("מודל", selection: $model) { ForEach(models, id: \.0) { Text($0.1).tag($0.0) } }
+                                Picker("מודל", selection: $model) { ForEach(models, id: \.0) { Text(LocalizedStringKey($0.1)).tag($0.0) } }
                             } label: {
-                                HStack(spacing: 4) { Text(models.first { $0.0 == model }?.1 ?? model); Image(systemName: "chevron.up.chevron.down") }
+                                HStack(spacing: 4) { Text(LocalizedStringKey(models.first { $0.0 == model }?.1 ?? model)); Image(systemName: "chevron.up.chevron.down") }
                                     .font(.app(14)).foregroundStyle(Color.ink2)
                             }
                             .onChange(of: model) { _, v in SharedSettings.model = v }
@@ -137,7 +137,7 @@ struct SettingsView: View {
 
     private func group<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.app(13, .semibold)).foregroundStyle(Color.ink2).padding(.horizontal, 4)
+            Text(LocalizedStringKey(title)).font(.app(13, .semibold)).foregroundStyle(Color.ink2).padding(.horizontal, 4)
             VStack(alignment: .leading, spacing: 14) { c() }
                 .padding(16).background(RoundedRectangle(cornerRadius: 18).fill(.white))
         }
@@ -146,7 +146,7 @@ struct SettingsView: View {
     private func row(_ t: String, _ icon: String, destructive: Bool = false) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon).frame(width: 22)
-            Text(t).font(.app(15, .medium))
+            Text(LocalizedStringKey(t)).font(.app(15, .medium))
             Spacer()
             if !destructive { Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.ink3) }
         }

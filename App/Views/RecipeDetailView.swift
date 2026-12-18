@@ -143,7 +143,7 @@ struct RecipeDetailView: View {
                         if r.rating != nil { Button("הסרת דירוג", role: .destructive) { var x = r; x.rating = nil; store.update(x) } }
                     } label: {
                         HStack(spacing: 4) {
-                            Text(r.rating.map { "\($0).0" } ?? "דרגו").font(.app(15, .semibold))
+                            (r.rating.map { Text(verbatim: "\($0).0") } ?? Text("דרגו")).font(.app(15, .semibold))
                             Image(systemName: "star.fill").font(.system(size: 12))
                         }
                         .foregroundStyle(Color.ink).padding(.horizontal, 12).frame(height: 32).background(Capsule().fill(.white))
@@ -200,7 +200,7 @@ struct RecipeDetailView: View {
                     Picker("יחידות", selection: Binding(get: { system }, set: { units = $0 })) {
                         ForEach(UnitSystem.allCases, id: \.self) { Text($0.label).tag($0) }
                     }
-                } label: { GradientPill(title: system == .original ? "המרת יחידות" : system.label, icon: "arrow.triangle.2.circlepath") }
+                } label: { GradientPill(title: system == .original ? String(localized: "המרת יחידות") : system.label, icon: "arrow.triangle.2.circlepath") }
             }
             .padding(.top, 4)
             quickTiles(r).padding(.top, 6)
@@ -209,11 +209,11 @@ struct RecipeDetailView: View {
 
     private func metaLine(_ r: Recipe) -> some View {
         var parts: [String] = []
-        if let p = r.prepMinutes { parts.append("הכנה: \(minutesText(p))") }
-        if let c = r.cookMinutes { parts.append("בישול: \(minutesText(c))") }
-        if parts.isEmpty, let t = r.totalMinutes { parts.append("זמן: \(minutesText(t))") }
+        if let p = r.prepMinutes { parts.append(String(localized: "הכנה: \(minutesText(p))")) }
+        if let c = r.cookMinutes { parts.append(String(localized: "בישול: \(minutesText(c))")) }
+        if parts.isEmpty, let t = r.totalMinutes { parts.append(String(localized: "זמן: \(minutesText(t))")) }
         if let d = r.nutrition?.difficulty { parts.append(d) }
-        if let k = r.nutrition?.per_serving?.kcal { parts.append("\(Int(k)) קק״ל למנה") }
+        if let k = r.nutrition?.per_serving?.kcal { parts.append(String(localized: "\(Int(k)) קק״ל למנה")) }
         return HStack(spacing: 8) {
             ForEach(Array(parts.enumerated()), id: \.offset) { i, p in
                 if i > 0 { Rectangle().fill(Color.stroke).frame(width: 1, height: 13) }
@@ -226,9 +226,9 @@ struct RecipeDetailView: View {
         if let b = r.baseServings {
             let n = b * factor
             let s = Quantity.format(n, fractions: true)
-            return n == 1 ? "מנה אחת" : "\(s) מנות"
+            return n == 1 ? String(localized: "מנה אחת") : String(localized: "\(s) מנות")
         }
-        return factor == 1 ? "כמויות" : "×\(Quantity.format(factor, fractions: true))"
+        return factor == 1 ? String(localized: "כמויות") : "×\(Quantity.format(factor, fractions: true))"
     }
 
     private func quickTiles(_ r: Recipe) -> some View {
@@ -244,7 +244,7 @@ struct RecipeDetailView: View {
             VStack(spacing: 6) {
                 Image(systemName: icon).font(.system(size: 20, weight: .regular)).foregroundStyle(Color.ink)
                     .frame(maxWidth: .infinity).frame(height: 54).background(RoundedRectangle(cornerRadius: 14).fill(Color.tint))
-                Text(t).font(.app(12, .medium)).foregroundStyle(Color.ink)
+                Text(LocalizedStringKey(t)).font(.app(12, .medium)).foregroundStyle(Color.ink)
             }
         }
         .buttonStyle(PressScale())
@@ -254,7 +254,7 @@ struct RecipeDetailView: View {
         HStack(spacing: 0) {
             ForEach(Array(["מרכיבים", "אופן ההכנה"].enumerated()), id: \.offset) { i, t in
                 Button { withAnimation(.snappy(duration: 0.25)) { tab = i } } label: {
-                    Text(t).font(.app(15, .medium)).foregroundStyle(Color.ink).frame(maxWidth: .infinity).frame(height: 36)
+                    Text(LocalizedStringKey(t)).font(.app(15, .medium)).foregroundStyle(Color.ink).frame(maxWidth: .infinity).frame(height: 36)
                         .background {
                             if tab == i { RoundedRectangle(cornerRadius: 10).fill(.white).shadow(color: .black.opacity(0.08), radius: 3, y: 1) }
                         }
@@ -298,7 +298,7 @@ struct RecipeDetailView: View {
     private func directions(_ r: Recipe) -> some View {
         VStack(alignment: .leading, spacing: 20) {
             if r.steps.isEmpty {
-                Text(r.completeness == "link_only" ? "המתכון המלא נמצא בקישור של היוצר." : "אין הוראות הכנה במקור.")
+                (r.completeness == "link_only" ? Text("המתכון המלא נמצא בקישור של היוצר.") : Text("אין הוראות הכנה במקור."))
                     .font(.app(15)).foregroundStyle(Color.ink2)
             }
             ForEach(Array(r.steps.enumerated()), id: \.offset) { i, s in
@@ -336,7 +336,7 @@ struct RecipeDetailView: View {
 
     private func textSection(_ t: String, _ body: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(t).font(.app(17, .semibold))
+            Text(LocalizedStringKey(t)).font(.app(17, .semibold))
             Text(body).font(.app(15)).foregroundStyle(Color.ink2).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -345,7 +345,7 @@ struct RecipeDetailView: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon).font(.system(size: 18)).foregroundStyle(color)
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.app(15, .semibold))
+                Text(LocalizedStringKey(title)).font(.app(15, .semibold))
                 Text(text).font(.app(14)).foregroundStyle(Color.ink2).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
@@ -368,7 +368,7 @@ struct RecipeDetailView: View {
         HStack(spacing: 12) {
             Image(systemName: icon).font(.system(size: 18)).foregroundStyle(Color.ink).frame(width: 40, height: 40).background(Circle().fill(Color.tint))
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.app(15, .medium)).foregroundStyle(Color.ink)
+                Text(LocalizedStringKey(title)).font(.app(15, .medium)).foregroundStyle(Color.ink)
                 Text(ltr(sub)).font(.app(13)).foregroundStyle(Color.ink2)
             }
             Spacer()
@@ -415,7 +415,7 @@ struct IngredientRow: View {
                     .foregroundStyle(hasSubs ? Color.brand : Color.ink3)
                     .frame(width: 32, height: 32).background(Circle().fill(hasSubs ? Color.pinkChip.opacity(0.6) : Color.field))
             }
-            .accessibilityLabel("תחליפים ל\(cat?.he ?? name)")
+            .accessibilityLabel(Text("תחליפים ל\(cat?.he ?? name)"))
         }
         .padding(.vertical, 9)
     }
@@ -432,7 +432,7 @@ struct RecipeMenu: View {
     var delete: (() -> Void)? = nil
     var body: some View {
         Button { var r = recipe; r.favorite.toggle(); store.update(r); Haptic.tap() } label: {
-            Label(recipe.favorite ? "הסרה מהמועדפים" : "הוספה למועדפים", systemImage: recipe.favorite ? "heart.slash" : "heart")
+            Label { recipe.favorite ? Text("הסרה מהמועדפים") : Text("הוספה למועדפים") } icon: { Image(systemName: recipe.favorite ? "heart.slash" : "heart") }
         }
         if let edit { Button(action: edit) { Label("עריכה", systemImage: "square.and.pencil") } }
         if let folder { Button(action: folder) { Label("הוספה לתיקייה", systemImage: "folder.badge.plus") } }
@@ -446,10 +446,10 @@ struct RecipeMenu: View {
 enum RecipeText {
     static func share(_ r: Recipe) -> String {
         var s = r.title + "\n"
-        if let a = r.author { s += "מאת @\(a)\n" }
-        s += "\nמרכיבים:\n" + r.ingredients.map { "• \($0)" }.joined(separator: "\n")
-        s += "\n\nאופן ההכנה:\n" + r.steps.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
-        if let p = r.permalink { s += "\n\nמקור: \(p)" }
+        if let a = r.author { s += String(localized: "מאת @\(a)") + "\n" }
+        s += "\n" + String(localized: "מרכיבים") + ":\n" + r.ingredients.map { "• \($0)" }.joined(separator: "\n")
+        s += "\n\n" + String(localized: "אופן ההכנה") + ":\n" + r.steps.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
+        if let p = r.permalink { s += "\n\n" + String(localized: "מקור") + ": \(p)" }
         return s
     }
 }
@@ -547,7 +547,7 @@ struct NutritionSection: View {
             }
             if let p = n.per_serving {
                 HStack(spacing: 10) {
-                    ring(value: p.kcal, unit: "קק״ל", label: p.kcal_low.flatMap { lo in p.kcal_high.map { "\(Int(lo))–\(Int($0))" } } ?? "אנרגיה", color: .brand, frac: (p.kcal ?? 0) / 800)
+                    ring(value: p.kcal, unit: "קק״ל", label: p.kcal_low.flatMap { lo in p.kcal_high.map { "\(Int(lo))–\(Int($0))" } } ?? String(localized: "אנרגיה"), color: .brand, frac: (p.kcal ?? 0) / 800)
                     ring(value: p.protein_g, unit: "ג׳", label: "חלבון", color: Color(hex: 0xE84A8A), frac: (p.protein_g ?? 0) / 50)
                     ring(value: p.carbs_g, unit: "ג׳", label: "פחמימות", color: Color(hex: 0xF5A524), frac: (p.carbs_g ?? 0) / 90)
                     ring(value: p.fat_g, unit: "ג׳", label: "שומן", color: Color(hex: 0x4C8DF6), frac: (p.fat_g ?? 0) / 40)
@@ -561,15 +561,15 @@ struct NutritionSection: View {
             let tags = (n.tags_he ?? [])
             if !tags.isEmpty { FlowLayout(spacing: 6) { ForEach(tags, id: \.self) { t in Text(t).font(.app(13, .medium)).foregroundStyle(Color.good).padding(.horizontal, 10).frame(height: 28).background(Capsule().fill(Color.good.opacity(0.1))) } } }
             if let a = n.allergens_he, !a.isEmpty {
-                Text("אלרגנים: " + a.joined(separator: ", ")).font(.app(13)).foregroundStyle(Color.ink2)
+                Text("אלרגנים: \(a.joined(separator: ", "))").font(.app(13)).foregroundStyle(Color.ink2)
             }
             if let as_ = n.assumptions_he {
-                Text((n.source_stated == true ? "לפי המקור. " : "הערכה (\(conf)). ") + as_).font(.app(12)).foregroundStyle(Color.ink3).fixedSize(horizontal: false, vertical: true)
+                Text(verbatim: (n.source_stated == true ? String(localized: "לפי המקור. ") : String(localized: "הערכה (\(conf)). ")) + as_).font(.app(12)).foregroundStyle(Color.ink3).fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(16).card()
     }
-    private var conf: String { switch n.confidence { case "high": "ביטחון גבוה"; case "low": "ביטחון נמוך"; default: "ביטחון בינוני" } }
+    private var conf: String { switch n.confidence { case "high": String(localized: "ביטחון גבוה"); case "low": String(localized: "ביטחון נמוך"); default: String(localized: "ביטחון בינוני") } }
     private func ring(value: Double?, unit: String, label: String, color: Color, frac: Double) -> some View {
         VStack(spacing: 6) {
             ZStack {
@@ -577,18 +577,18 @@ struct NutritionSection: View {
                 Circle().trim(from: 0, to: min(1, max(0.02, frac))).stroke(color, style: StrokeStyle(lineWidth: 6, lineCap: .round)).rotationEffect(.degrees(-90))
                 VStack(spacing: 0) {
                     Text(value.map { String(Int($0.rounded())) } ?? "–").font(.app(16, .semibold))
-                    Text(unit).font(.app(10)).foregroundStyle(Color.ink2)
+                    Text(LocalizedStringKey(unit)).font(.app(10)).foregroundStyle(Color.ink2)
                 }
             }
             .frame(width: 66, height: 66)
-            Text(label).font(.app(12)).foregroundStyle(Color.ink2).lineLimit(1).minimumScaleFactor(0.8)
+            Text(LocalizedStringKey(label)).font(.app(12)).foregroundStyle(Color.ink2).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
     }
     private func small(_ t: String, _ v: Double?, _ u: String) -> some View {
         VStack(spacing: 2) {
-            Text(v.map { "\(Int($0.rounded())) \(u)" } ?? "–").font(.app(15, .semibold))
-            Text(t).font(.app(12)).foregroundStyle(Color.ink2)
+            (v.map { Text("\(Int($0.rounded())) ") + Text(LocalizedStringKey(u)) } ?? Text("–")).font(.app(15, .semibold))
+            Text(LocalizedStringKey(t)).font(.app(12)).foregroundStyle(Color.ink2)
         }.frame(maxWidth: .infinity)
     }
 }

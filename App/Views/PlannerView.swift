@@ -73,7 +73,7 @@ struct PlannerView: View {
             ForEach(meals, id: \.self) { m in
                 let es = entries.filter { $0.meal == m }
                 HStack(alignment: .top, spacing: 10) {
-                    Text(m).font(.app(13, .medium)).foregroundStyle(Color.ink2).frame(width: 52, alignment: .leading).padding(.top, 14)
+                    Text(LocalizedStringKey(m)).font(.app(13, .medium)).foregroundStyle(Color.ink2).frame(width: 52, alignment: .leading).padding(.top, 14)
                     VStack(spacing: 8) {
                         ForEach(es) { e in
                             if let r = store.recipe(e.recipeID) {
@@ -165,7 +165,7 @@ struct AddToPlanSheet: View {
                         let sel = Calendar.current.isDate(d, inSameDayAs: day)
                         Button { day = d } label: {
                             VStack(spacing: 3) {
-                                Text(i == 0 ? "היום" : d.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "he_IL")))).font(.app(12, .medium))
+                                (i == 0 ? Text("היום") : Text(d.formatted(.dateTime.weekday(.abbreviated)))).font(.app(12, .medium))
                                 Text(d.formatted(.dateTime.day())).font(.app(18, .semibold))
                             }
                             .foregroundStyle(sel ? .white : Color.ink).frame(width: 56, height: 64)

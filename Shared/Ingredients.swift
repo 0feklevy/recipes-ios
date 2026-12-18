@@ -183,7 +183,7 @@ struct IngredientLine: Hashable {
 // MARK: - Scaling and unit conversion
 
 enum UnitSystem: String, CaseIterable, Codable { case original, metric, us
-    var label: String { switch self { case .original: "מקורי"; case .metric: "מטרי"; case .us: "אמריקאי" } }
+    var label: String { switch self { case .original: String(localized: "מקורי"); case .metric: String(localized: "מטרי"); case .us: String(localized: "אמריקאי") } }
 }
 
 enum Quantity {

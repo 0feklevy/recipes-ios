@@ -99,12 +99,12 @@ enum ImportError: LocalizedError {
     case noKey, noConsent, notRecipe(String), network(String), api(String), parse
     var errorDescription: String? {
         switch self {
-        case .noConsent: return "כדי לחלץ מתכונים צריך לאשר שליחת התוכן ל-Claude (בהגדרות)."
-        case .noKey: return "חסר מפתח Claude API. אפשר להוסיף אותו בהגדרות."
-        case .notRecipe(let why): return "לא נמצא מתכון בפוסט הזה. \(why)"
-        case .network(let m): return "בעיית רשת: \(m)"
-        case .api(let m): return "שגיאה מ-Claude: \(m)"
-        case .parse: return "לא הצלחתי לקרוא את התשובה. נסה שוב."
+        case .noConsent: return String(localized: "כדי לחלץ מתכונים צריך לאשר שליחת התוכן ל-Claude (בהגדרות).")
+        case .noKey: return String(localized: "חסר מפתח Claude API. אפשר להוסיף אותו בהגדרות.")
+        case .notRecipe(let why): return String(localized: "לא נמצא מתכון בפוסט הזה. \(why)")
+        case .network(let m): return String(localized: "בעיית רשת: \(m)")
+        case .api(let m): return String(localized: "שגיאה מ-Claude: \(m)")
+        case .parse: return String(localized: "לא הצלחתי לקרוא את התשובה. נסה שוב.")
         }
     }
 }
@@ -140,12 +140,12 @@ struct Importer {
         switch item.kind {
         case .url:
             guard let s = item.url, let url = URL(string: s.trimmingCharacters(in: .whitespacesAndNewlines)) else { throw ImportError.parse }
-            progress("קורא את הפוסט…", 0.12)
+            progress(String(localized: "קורא את הפוסט…"), 0.12)
             src = try await gather(url)
         case .text:
             src.caption = item.text
             if let t = item.text, let u = HTML.firstURL(in: t) ?? URL(string: t.trimmingCharacters(in: .whitespacesAndNewlines)), u.scheme?.hasPrefix("http") == true, t.count < 400 {
-                progress("קורא את הקישור…", 0.12)
+                progress(String(localized: "קורא את הקישור…"), 0.12)
                 src = (try? await gather(u)) ?? src
                 if src.caption == nil { src.caption = t }
             }
@@ -158,16 +158,16 @@ struct Importer {
         }
 
         if let ext = src.externalURL, src.jsonLD == nil {
-            progress("פותח את אתר המתכון…", 0.3)
+            progress(String(localized: "פותח את אתר המתכון…"), 0.3)
             if let html = try? await Fetch.string(ext) {
                 src.jsonLD = HTML.jsonLDRecipe(html)
                 if src.jsonLD == nil { src.pageText = String(HTML.text(html).prefix(24000)) }
             }
         }
 
-        progress("מחלץ מרכיבים ושלבים…", 0.45)
+        progress(String(localized: "מחלץ מרכיבים ושלבים…"), 0.45)
         let draft = try await Claude.extract(src, key: key, progress: progress)
-        progress("מסדר את המתכון…", 0.92)
+        progress(String(localized: "מסדר את המתכון…"), 0.92)
 
         var r = draft.recipe(source: src)
         if let img = src.imageData ?? src.extraImages.first {

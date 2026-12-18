@@ -83,7 +83,7 @@ struct FAB: View {
             .shadow(color: Color(hex: 0xD154DC).opacity(0.25), radius: 10, y: 4)
         }
         .buttonStyle(PressScale())
-        .accessibilityLabel(isOpen ? "סגירה" : "הוספת מתכון")
+        .accessibilityLabel(isOpen ? Text("סגירה") : Text("הוספת מתכון"))
     }
 }
 
@@ -117,7 +117,7 @@ struct CapsuleLabel: View {
     var body: some View {
         HStack(spacing: 8) {
             if let icon { Image(systemName: icon).font(.system(size: 15, weight: .semibold)) }
-            Text(title).font(.app(height >= 50 ? 17 : 15, .semibold))
+            Text(LocalizedStringKey(title)).font(.app(height >= 50 ? 17 : 15, .semibold))
         }
         .padding(.horizontal, 18)
         .frame(maxWidth: full ? .infinity : nil, minHeight: height)
@@ -148,7 +148,7 @@ struct GradientPill: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: icon).font(.system(size: 15, weight: .semibold))
-            Text(title).font(.app(15, .semibold))
+            Text(LocalizedStringKey(title)).font(.app(15, .semibold))
         }
         .foregroundStyle(LinearGradient.brand)
         .frame(maxWidth: .infinity, minHeight: 44)
@@ -164,7 +164,7 @@ struct Chip: View {
     var body: some View {
         HStack(spacing: 5) {
             if let icon { Image(systemName: icon).font(.system(size: 12, weight: .semibold)) }
-            Text(title).font(.app(14, selected ? .semibold : .medium)).lineLimit(1)
+            Text(LocalizedStringKey(title)).font(.app(14, selected ? .semibold : .medium)).lineLimit(1)
         }
         .padding(.horizontal, 14).frame(height: 34)
         .foregroundStyle(selected ? Color.brand : Color.ink)
@@ -177,7 +177,7 @@ struct SectionHeader: View {
     var chevron = true
     var body: some View {
         HStack(spacing: 4) {
-            Text(title).font(.app(20, .semibold)).foregroundStyle(Color.ink)
+            Text(LocalizedStringKey(title)).font(.app(20, .semibold)).foregroundStyle(Color.ink)
             if chevron { Image(systemName: "chevron.forward").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.ink) }
             Spacer()
         }
@@ -275,9 +275,9 @@ func ltr(_ s: String) -> String { "\u{2066}\(s)\u{2069}" }
 func qtyIso(_ s: String) -> String { "\u{2068}\(s)\u{2069}" }
 
 func minutesText(_ m: Int) -> String {
-    if m < 60 { return "\(m) דק׳" }
+    if m < 60 { return String(localized: "\(m) דק׳") }
     let h = m / 60, r = m % 60
-    return r == 0 ? "\(h) שע׳" : "\(h) שע׳ \(r) דק׳"
+    return r == 0 ? String(localized: "\(h) שע׳") : String(localized: "\(h) שע׳ \(r) דק׳")
 }
 
 extension View {

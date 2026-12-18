@@ -45,7 +45,7 @@ enum Claude {
             }
             throw ImportError.api(msg)
         }
-        if (obj["stop_reason"] as? String) == "refusal" { throw ImportError.api("הבקשה נדחתה") }
+        if (obj["stop_reason"] as? String) == "refusal" { throw ImportError.api(String(localized: "הבקשה נדחתה")) }
         let blocks = obj["content"] as? [[String: Any]] ?? []
         guard let text = blocks.last(where: { ($0["type"] as? String) == "text" })?["text"] as? String,
               let jd = text.data(using: .utf8),
@@ -152,7 +152,7 @@ enum Claude {
                 _ = d
             }
             let complete = str("completeness") ?? "partial"
-            var r = Recipe(title: str("title_he") ?? source.pageTitle ?? "מתכון חדש",
+            var r = Recipe(title: str("title_he") ?? source.pageTitle ?? String(localized: "מתכון חדש"),
                            titleOriginal: str("title_original"),
                            author: source.author ?? str("author"),
                            permalink: source.url?.absoluteString,
@@ -178,7 +178,7 @@ enum Claude {
         if let e = src.externalURL { parts.append("Link in caption: \(e.absoluteString)") }
         if let j = src.jsonLD { parts.append("Recipe JSON-LD from the creator's page:\n\(j)") }
         if let p = src.pageText { parts.append("Page text:\n\(p)") }
-        if parts.isEmpty && src.extraImages.isEmpty { throw ImportError.notRecipe("לא הצלחתי לקרוא את התוכן.") }
+        if parts.isEmpty && src.extraImages.isEmpty { throw ImportError.notRecipe(String(localized: "לא הצלחתי לקרוא את התוכן.")) }
         parts.append("Return the recipe as JSON matching the schema.")
 
         var content: [[String: Any]] = []

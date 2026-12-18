@@ -83,7 +83,7 @@ struct AddRecipeSheet: View {
         Button { Haptic.tap(); action() } label: {
             VStack(spacing: 8) {
                 Image(systemName: icon).font(.system(size: 22, weight: .medium)).foregroundStyle(Color.ink)
-                Text(title).font(.app(14, .medium)).foregroundStyle(Color.ink)
+                Text(LocalizedStringKey(title)).font(.app(14, .medium)).foregroundStyle(Color.ink)
             }
             .frame(maxWidth: .infinity).frame(height: 84)
             .background(RoundedRectangle(cornerRadius: 18).fill(Color.field))
@@ -288,8 +288,8 @@ struct ShareGuideView: View {
                 HStack(alignment: .top, spacing: 14) {
                     Text(s.0).font(.app(15, .bold)).foregroundStyle(.white).frame(width: 30, height: 30).background(Circle().fill(LinearGradient.brand))
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(s.1).font(.app(16, .semibold))
-                        Text(s.2).font(.app(14)).foregroundStyle(Color.ink2).fixedSize(horizontal: false, vertical: true)
+                        Text(LocalizedStringKey(s.1)).font(.app(16, .semibold))
+                        Text(LocalizedStringKey(s.2)).font(.app(14)).foregroundStyle(Color.ink2).fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }

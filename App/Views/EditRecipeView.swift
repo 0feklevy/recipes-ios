@@ -79,7 +79,7 @@ struct EditRecipeView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color.white)
-            .navigationTitle(original == nil ? "מתכון חדש" : "עריכת מתכון").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(original == nil ? Text("מתכון חדש") : Text("עריכת מתכון")).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("ביטול") { if dirty { confirmDiscard = true } else { dismiss() } }.tint(Color.ink)
@@ -120,9 +120,9 @@ struct EditRecipeView: View {
 
     private func field<C: View>(_ label: String, hint: String? = nil, @ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(label).font(.app(14, .semibold)).foregroundStyle(Color.ink2)
+            Text(LocalizedStringKey(label)).font(.app(14, .semibold)).foregroundStyle(Color.ink2)
             content()
-            if let hint { Text(hint).font(.app(12)).foregroundStyle(Color.ink3) }
+            if let hint { Text(LocalizedStringKey(hint)).font(.app(12)).foregroundStyle(Color.ink3) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
