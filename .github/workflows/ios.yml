@@ -58,6 +58,15 @@ jobs:
             test 2>&1 | tee test.log | grep -E "error:|Test Case .* failed|\*\* TEST|Executed" || true
           grep -q "TEST SUCCEEDED" test.log || { echo "::error::Build/test failed"; grep -E "error:|failed" test.log | sort -u | head -120; exit 1; }
 
+      - name: Localization completeness
+        id: loc
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild -exportLocalizations -project Recipes.xcodeproj -localizationPath loc -exportLanguage en \
+            -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 15
+          python3 tools/check_localization.py
+
       - name: Screenshots
         run: |
           APP=$(find build/Build/Products -name "Recipes.app" -path "*iphonesimulator*" | head -1)
@@ -91,6 +100,10 @@ jobs:
           shoot "$MAX" max en home recipe plan grocery
           ls screens | wc -l
 
+      - name: Fail on untranslated strings
+        if: steps.loc.outcome == 'failure'
+        run: echo "::error::Localization incomplete"; exit 1
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -98,4 +111,5 @@ jobs:
           path: |
             screens/
             test.log
+            loc/
           retention-days: 7
