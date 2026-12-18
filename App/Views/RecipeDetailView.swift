@@ -415,7 +415,7 @@ struct IngredientRow: View {
                     .foregroundStyle(hasSubs ? Color.brand : Color.ink3)
                     .frame(width: 32, height: 32).background(Circle().fill(hasSubs ? Color.pinkChip.opacity(0.6) : Color.field))
             }
-            .accessibilityLabel(Text("תחליפים ל\(cat?.he ?? name)"))
+            .accessibilityLabel(Text("תחליפים ל\(cat?.name ?? name)"))
         }
         .padding(.vertical, 9)
     }

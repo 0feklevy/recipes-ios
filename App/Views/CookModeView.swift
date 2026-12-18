@@ -159,7 +159,7 @@ struct CookModeView: View {
         let s = Search.norm(step)
         return recipe.ingredients.filter { l in
             if let c = Catalog.shared.match(l) {
-                if s.contains(Search.norm(c.he)) { return true }
+                if s.contains(Search.norm(c.he)) || s.contains(Search.norm(c.name)) { return true }
                 return c.kw.contains { $0.count > 2 && s.contains(Search.norm($0)) }
             }
             let first = IngredientLine(l).name.split(separator: " ").first.map(String.init) ?? ""

@@ -68,6 +68,14 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(Catalog.shared.match("1 לימון, מיץ וגרידה")?.id, "lemon")
     }
 
+    func testEnglishMatches() {
+        XCTAssertEqual(Catalog.shared.match("2 tbsp Soy Sauce")?.id, "soy-sauce")
+        XCTAssertEqual(Catalog.shared.match("3 cloves garlic, minced")?.id, "garlic")
+        XCTAssertEqual(Catalog.shared.match("1 cup chicken stock")?.id, "chicken-stock")
+        XCTAssertEqual(Catalog.shared.match("4 scallions, sliced")?.id, "green-onion")
+        XCTAssertEqual(Catalog.shared.match("1/2 tsp red pepper flakes")?.id, "chili-flakes")
+    }
+
     func testEveryCatalogItemHasAnImage() {
         let missing = Catalog.shared.items.filter { AppBundle.resource("IngredientImages/\($0.id).jpg") == nil }.map(\.id)
         XCTAssertEqual(missing, [])

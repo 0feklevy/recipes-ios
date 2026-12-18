@@ -8,8 +8,14 @@
 "רוטב סויה",
 "סויה",
 "טמרי",
-"שויו"
-]
+"שויו",
+"soy sauce",
+"soy",
+"tamari",
+"light soy sauce",
+"dark soy sauce"
+],
+"name_en": "soy sauce"
 },
 {
 "id": "salt",
@@ -17,8 +23,11 @@
 "en": "coarse sea salt in a small bowl",
 "aisle": "spices",
 "kw": [
-"מלח"
-]
+"מלח",
+"salt",
+"salts"
+],
+"name_en": "salt"
 },
 {
 "id": "green-onion",
@@ -29,8 +38,15 @@
 "בצל ירוק",
 "בצלים ירוקים",
 "שום ירוק",
-"עירית"
-]
+"עירית",
+"scallion",
+"scallions",
+"spring onion",
+"spring onions",
+"green onion",
+"green onions"
+],
+"name_en": "green onions"
 },
 {
 "id": "egg",
@@ -40,8 +56,15 @@
 "kw": [
 "ביצה",
 "ביצים",
-"ביצי"
-]
+"ביצי",
+"egg",
+"eggs",
+"egg yolk",
+"egg yolks",
+"egg white",
+"egg whites"
+],
+"name_en": "eggs"
 },
 {
 "id": "black-pepper",
@@ -53,8 +76,12 @@
 "גרגירי פלפל",
 "פלפל גרוס",
 "פלפל",
-"צ'ומה"
-]
+"צ'ומה",
+"black pepper",
+"pepper",
+"ground pepper"
+],
+"name_en": "black pepper"
 },
 {
 "id": "sesame-oil",
@@ -62,8 +89,11 @@
 "en": "toasted sesame oil in a glass bottle",
 "aisle": "sauces",
 "kw": [
-"שמן שומשום"
-]
+"שמן שומשום",
+"sesame oil",
+"sesame oils"
+],
+"name_en": "sesame oil"
 },
 {
 "id": "sugar",
@@ -73,8 +103,13 @@
 "kw": [
 "סוכר",
 "סוכר לבן",
-"סוכר גבישי"
-]
+"סוכר גבישי",
+"sugar",
+"brown sugar",
+"white sugar",
+"granulated sugar"
+],
+"name_en": "sugar"
 },
 {
 "id": "olive-oil",
@@ -82,8 +117,11 @@
 "en": "olive oil bottle with olives",
 "aisle": "sauces",
 "kw": [
-"שמן זית"
-]
+"שמן זית",
+"olive oil",
+"extra virgin olive oil"
+],
+"name_en": "olive oil"
 },
 {
 "id": "chicken-breast",
@@ -97,8 +135,12 @@
 "סטייק פרגית",
 "פרגית",
 "שניצל",
-"פרגיות"
-]
+"פרגיות",
+"chicken breast",
+"chicken breasts",
+"chicken"
+],
+"name_en": "chicken breast"
 },
 {
 "id": "cornstarch",
@@ -108,8 +150,12 @@
 "kw": [
 "קורנפלור",
 "עמילן",
-"ארורוט"
-]
+"ארורוט",
+"cornstarch",
+"corn starch",
+"cornflour"
+],
+"name_en": "cornstarch"
 },
 {
 "id": "fish-sauce",
@@ -118,8 +164,11 @@
 "aisle": "sauces",
 "kw": [
 "רוטב דגים",
-"שמן דגים"
-]
+"שמן דגים",
+"fish sauce",
+"fish sauces"
+],
+"name_en": "fish sauce"
 },
 {
 "id": "garlic",
@@ -128,8 +177,11 @@
 "aisle": "produce",
 "kw": [
 "שום",
-"שיני שום"
-]
+"שיני שום",
+"garlic",
+"garlics"
+],
+"name_en": "garlic"
 },
 {
 "id": "oyster-sauce",
@@ -138,8 +190,11 @@
 "aisle": "sauces",
 "kw": [
 "רוטב צדפות",
-"רוטב צדפה"
-]
+"רוטב צדפה",
+"oyster sauce",
+"oyster sauces"
+],
+"name_en": "oyster sauce"
 },
 {
 "id": "butter",
@@ -147,8 +202,11 @@
 "en": "block of butter",
 "aisle": "dairy",
 "kw": [
-"חמאה"
-]
+"חמאה",
+"butter",
+"butters"
+],
+"name_en": "butter"
 },
 {
 "id": "water",
@@ -157,8 +215,10 @@
 "aisle": "other",
 "kw": [
 "מים",
-"מי "
-]
+"מי ",
+"water"
+],
+"name_en": "water"
 },
 {
 "id": "ginger",
@@ -168,8 +228,11 @@
 "kw": [
 "ג'ינג'ר",
 "ג׳ינג׳ר",
-"גינגר"
-]
+"גינגר",
+"ginger",
+"gingers"
+],
+"name_en": "ginger"
 },
 {
 "id": "neutral-oil",
@@ -187,8 +250,13 @@
 "תרסיס שמן",
 "ריסוס שמן",
 "שמן חמניות",
-"שמן"
-]
+"שמן",
+"canola oil",
+"neutral oil",
+"sunflower oil",
+"vegetable oil"
+],
+"name_en": "vegetable oil"
 },
 {
 "id": "onion",
@@ -200,8 +268,11 @@
 "בצלים",
 "בצל לבן",
 "בצל צהוב",
-"בצל גדול"
-]
+"בצל גדול",
+"onion",
+"onions"
+],
+"name_en": "onion"
 },
 {
 "id": "cumin",
@@ -209,8 +280,11 @@
 "en": "ground cumin and cumin seeds",
 "aisle": "spices",
 "kw": [
-"כמון"
-]
+"כמון",
+"cumin",
+"cumins"
+],
+"name_en": "cumin"
 },
 {
 "id": "parsley",
@@ -218,8 +292,11 @@
 "en": "bunch of flat-leaf parsley",
 "aisle": "herbs",
 "kw": [
-"פטרוזיליה"
-]
+"פטרוזיליה",
+"parsley",
+"parsleys"
+],
+"name_en": "parsley"
 },
 {
 "id": "chili-oil",
@@ -229,8 +306,11 @@
 "kw": [
 "שמן צ'ילי",
 "קריספי צ'ילי",
-"צ'ילי קריספ"
-]
+"צ'ילי קריספ",
+"chili oil",
+"chili oils"
+],
+"name_en": "chili oil"
 },
 {
 "id": "rice",
@@ -243,8 +323,11 @@
 "אורז מבושל",
 "אורז יסמין",
 "אורז בסמטי",
-"אורז סושי"
-]
+"אורז סושי",
+"rice",
+"rices"
+],
+"name_en": "rice"
 },
 {
 "id": "shiitake",
@@ -253,8 +336,11 @@
 "aisle": "produce",
 "kw": [
 "שיטאקי",
-"שיטאקה"
-]
+"שיטאקה",
+"shiitake",
+"shiitakes"
+],
+"name_en": "shiitake"
 },
 {
 "id": "white-pepper",
@@ -262,8 +348,11 @@
 "en": "ground white pepper",
 "aisle": "spices",
 "kw": [
-"פלפל לבן"
-]
+"פלפל לבן",
+"white pepper",
+"white peppers"
+],
+"name_en": "white pepper"
 },
 {
 "id": "chili-pepper",
@@ -280,8 +369,18 @@
 "פלפלוני צ'ילי",
 "צ'ילי קצוץ",
 "חלפיניו",
-"צ'ילי"
-]
+"צ'ילי",
+"chili",
+"chilli",
+"chilies",
+"jalapeño",
+"jalapeno",
+"fresh chili",
+"red chili",
+"green chili",
+"chili pepper"
+],
+"name_en": "chili pepper"
 },
 {
 "id": "sesame",
@@ -289,8 +388,11 @@
 "en": "sesame seeds white and black",
 "aisle": "spices",
 "kw": [
-"שומשום"
-]
+"שומשום",
+"sesame seeds",
+"sesame"
+],
+"name_en": "sesame seeds"
 },
 {
 "id": "silan",
@@ -298,8 +400,11 @@
 "en": "date syrup silan in a jar",
 "aisle": "sauces",
 "kw": [
-"סילאן"
-]
+"סילאן",
+"date syrup",
+"silan"
+],
+"name_en": "date syrup"
 },
 {
 "id": "avocado",
@@ -308,8 +413,11 @@
 "aisle": "produce",
 "kw": [
 "אבוקדו",
-"גואקמולי"
-]
+"גואקמולי",
+"avocado",
+"avocadoes"
+],
+"name_en": "avocado"
 },
 {
 "id": "black-beans",
@@ -317,8 +425,10 @@
 "en": "black beans in a bowl",
 "aisle": "canned",
 "kw": [
-"שעועית שחורה"
-]
+"שעועית שחורה",
+"black beans"
+],
+"name_en": "black beans"
 },
 {
 "id": "paprika",
@@ -326,8 +436,11 @@
 "en": "sweet paprika powder",
 "aisle": "spices",
 "kw": [
-"פפריקה"
-]
+"פפריקה",
+"paprika",
+"paprikas"
+],
+"name_en": "paprika"
 },
 {
 "id": "smoked-paprika",
@@ -335,8 +448,11 @@
 "en": "smoked paprika powder",
 "aisle": "spices",
 "kw": [
-"פפריקה מעושנת"
-]
+"פפריקה מעושנת",
+"smoked paprika",
+"smoked paprikas"
+],
+"name_en": "smoked paprika"
 },
 {
 "id": "chicken-stock",
@@ -348,8 +464,11 @@
 "אבקת מרק",
 "קוביית ציר",
 "אבקת ציר",
-"ציר"
-]
+"ציר",
+"chicken stock",
+"chicken broth"
+],
+"name_en": "chicken stock"
 },
 {
 "id": "peanut-butter",
@@ -358,8 +477,11 @@
 "aisle": "pantry",
 "kw": [
 "חמאת בוטנים",
-"רוטב בוטנים"
-]
+"רוטב בוטנים",
+"peanut butter",
+"peanut butters"
+],
+"name_en": "peanut butter"
 },
 {
 "id": "lime",
@@ -367,8 +489,11 @@
 "en": "limes whole and halved",
 "aisle": "produce",
 "kw": [
-"ליים"
-]
+"ליים",
+"lime",
+"limes"
+],
+"name_en": "lime"
 },
 {
 "id": "chili-flakes",
@@ -382,8 +507,12 @@
 "צ'ילי מיובש",
 "אבקת צ'ילי",
 "גוצ'וגארו",
-"קאיין"
-]
+"קאיין",
+"red pepper flakes",
+"chili flakes",
+"crushed red pepper"
+],
+"name_en": "chili flakes"
 },
 {
 "id": "beef-steak",
@@ -398,8 +527,15 @@
 "פיקניה",
 "בריסקט",
 "דנבר",
-"שייטל"
-]
+"שייטל",
+"steak",
+"beef",
+"flank steak",
+"sirloin",
+"ribeye",
+"skirt steak"
+],
+"name_en": "beef steak"
 },
 {
 "id": "red-onion",
@@ -408,8 +544,11 @@
 "aisle": "produce",
 "kw": [
 "בצל סגול",
-"בצל אדום"
-]
+"בצל אדום",
+"red onion",
+"red onions"
+],
+"name_en": "red onion"
 },
 {
 "id": "lemon",
@@ -418,8 +557,11 @@
 "aisle": "produce",
 "kw": [
 "לימון",
-"לימונים"
-]
+"לימונים",
+"lemon",
+"lemons"
+],
+"name_en": "lemon"
 },
 {
 "id": "rice-vinegar",
@@ -427,8 +569,11 @@
 "en": "rice vinegar bottle",
 "aisle": "sauces",
 "kw": [
-"חומץ אורז"
-]
+"חומץ אורז",
+"rice vinegar",
+"rice vinegars"
+],
+"name_en": "rice vinegar"
 },
 {
 "id": "baking-soda",
@@ -436,8 +581,11 @@
 "en": "baking soda in a small bowl",
 "aisle": "baking",
 "kw": [
-"סודה לשתייה"
-]
+"סודה לשתייה",
+"baking soda",
+"bicarbonate of soda"
+],
+"name_en": "baking soda"
 },
 {
 "id": "basil",
@@ -445,8 +593,11 @@
 "en": "fresh basil leaves",
 "aisle": "herbs",
 "kw": [
-"בזיליקום"
-]
+"בזיליקום",
+"basil",
+"basils"
+],
+"name_en": "basil"
 },
 {
 "id": "ground-chicken",
@@ -454,8 +605,11 @@
 "en": "raw ground chicken",
 "aisle": "meat",
 "kw": [
-"עוף טחון"
-]
+"עוף טחון",
+"ground chicken",
+"minced chicken"
+],
+"name_en": "ground chicken"
 },
 {
 "id": "honey",
@@ -463,8 +617,11 @@
 "en": "honey jar with dipper",
 "aisle": "pantry",
 "kw": [
-"דבש"
-]
+"דבש",
+"honey",
+"honeys"
+],
+"name_en": "honey"
 },
 {
 "id": "cilantro",
@@ -474,8 +631,12 @@
 "kw": [
 "כוסברה טרייה",
 "כוסברה קצוצה",
-"כוסברה"
-]
+"כוסברה",
+"cilantro",
+"coriander leaves",
+"fresh coriander"
+],
+"name_en": "cilantro"
 },
 {
 "id": "garlic-powder",
@@ -485,8 +646,11 @@
 "kw": [
 "אבקת שום",
 "שום גבישי",
-"גרגרי שום"
-]
+"גרגרי שום",
+"garlic powder",
+"garlic powders"
+],
+"name_en": "garlic powder"
 },
 {
 "id": "mushrooms",
@@ -497,8 +661,10 @@
 "פטריות",
 "שמפיניון",
 "ברוקומיני",
-"קרמיני"
-]
+"קרמיני",
+"mushrooms"
+],
+"name_en": "mushrooms"
 },
 {
 "id": "worcestershire",
@@ -506,8 +672,10 @@
 "en": "worcestershire sauce bottle",
 "aisle": "sauces",
 "kw": [
-"ווסטרשייר"
-]
+"ווסטרשייר",
+"worcestershire"
+],
+"name_en": "Worcestershire sauce"
 },
 {
 "id": "sour-cream",
@@ -515,8 +683,11 @@
 "en": "sour cream in a bowl",
 "aisle": "dairy",
 "kw": [
-"שמנת חמוצה"
-]
+"שמנת חמוצה",
+"sour cream",
+"sour creams"
+],
+"name_en": "sour cream"
 },
 {
 "id": "coconut-cream",
@@ -524,8 +695,11 @@
 "en": "coconut cream can",
 "aisle": "canned",
 "kw": [
-"קרם קוקוס"
-]
+"קרם קוקוס",
+"coconut cream",
+"coconut creams"
+],
+"name_en": "coconut cream"
 },
 {
 "id": "coconut-milk",
@@ -533,8 +707,11 @@
 "en": "coconut milk can with coconut",
 "aisle": "canned",
 "kw": [
-"חלב קוקוס"
-]
+"חלב קוקוס",
+"coconut milk",
+"coconut milks"
+],
+"name_en": "coconut milk"
 },
 {
 "id": "veg-stock",
@@ -542,8 +719,11 @@
 "en": "vegetable broth in a jug",
 "aisle": "canned",
 "kw": [
-"ציר ירקות"
-]
+"ציר ירקות",
+"vegetable stock",
+"vegetable broth"
+],
+"name_en": "vegetable stock"
 },
 {
 "id": "mozzarella",
@@ -551,8 +731,11 @@
 "en": "fresh mozzarella and shredded mozzarella",
 "aisle": "dairy",
 "kw": [
-"מוצרלה"
-]
+"מוצרלה",
+"mozzarella",
+"mozzarellas"
+],
+"name_en": "mozzarella"
 },
 {
 "id": "sun-dried-tomato",
@@ -560,8 +743,11 @@
 "en": "sun-dried tomatoes in oil",
 "aisle": "canned",
 "kw": [
-"עגבניות מיובשות"
-]
+"עגבניות מיובשות",
+"sun dried tomato",
+"sun dried tomatoes"
+],
+"name_en": "sun dried tomato"
 },
 {
 "id": "cinnamon",
@@ -569,8 +755,11 @@
 "en": "cinnamon sticks and powder",
 "aisle": "spices",
 "kw": [
-"קינמון"
-]
+"קינמון",
+"cinnamon",
+"cinnamons"
+],
+"name_en": "cinnamon"
 },
 {
 "id": "cardamom",
@@ -578,8 +767,11 @@
 "en": "green cardamom pods",
 "aisle": "spices",
 "kw": [
-"הל"
-]
+"הל",
+"cardamom",
+"cardamoms"
+],
+"name_en": "cardamom"
 },
 {
 "id": "garam-masala",
@@ -588,8 +780,11 @@
 "aisle": "spices",
 "kw": [
 "גאראם מסאלה",
-"מסאלה"
-]
+"מסאלה",
+"garam masala",
+"garam masalas"
+],
+"name_en": "garam masala"
 },
 {
 "id": "coriander-ground",
@@ -598,8 +793,11 @@
 "aisle": "spices",
 "kw": [
 "כוסברה טחונה",
-"זרעי כוסברה"
-]
+"זרעי כוסברה",
+"ground coriander",
+"coriander seeds"
+],
+"name_en": "ground coriander"
 },
 {
 "id": "cream",
@@ -613,8 +811,12 @@
 "מ״ל שמנת",
 "שמנת",
 "חצי-חצי",
-"half"
-]
+"half",
+"heavy cream",
+"cream",
+"whipping cream"
+],
+"name_en": "heavy cream"
 },
 {
 "id": "ground-beef",
@@ -626,8 +828,12 @@
 "בשר טחון",
 "בשר בקר",
 "פאונד בקר",
-"תערובת קציצות"
-]
+"תערובת קציצות",
+"ground beef",
+"minced beef",
+"beef mince"
+],
+"name_en": "ground beef"
 },
 {
 "id": "black-sesame",
@@ -635,8 +841,10 @@
 "en": "black sesame seeds",
 "aisle": "spices",
 "kw": [
-"שומשום שחור"
-]
+"שומשום שחור",
+"black sesame"
+],
+"name_en": "black sesame seeds"
 },
 {
 "id": "vanilla",
@@ -644,8 +852,11 @@
 "en": "vanilla extract and vanilla pods",
 "aisle": "baking",
 "kw": [
-"וניל"
-]
+"וניל",
+"vanilla",
+"vanilla extract"
+],
+"name_en": "vanilla"
 },
 {
 "id": "dill",
@@ -653,8 +864,11 @@
 "en": "fresh dill",
 "aisle": "herbs",
 "kw": [
-"שמיר"
-]
+"שמיר",
+"dill",
+"dills"
+],
+"name_en": "dill"
 },
 {
 "id": "curry-paste",
@@ -665,8 +879,12 @@
 "משחת קארי",
 "מחית קארי",
 "טום יאם",
-"קארי"
-]
+"קארי",
+"curry paste",
+"red curry paste",
+"green curry paste"
+],
+"name_en": "curry paste"
 },
 {
 "id": "miso",
@@ -674,8 +892,11 @@
 "en": "miso paste in a small bowl",
 "aisle": "sauces",
 "kw": [
-"מיסו"
-]
+"מיסו",
+"miso",
+"miso paste"
+],
+"name_en": "miso"
 },
 {
 "id": "ramen",
@@ -683,8 +904,10 @@
 "en": "dried ramen noodles",
 "aisle": "grains",
 "kw": [
-"ראמן"
-]
+"ראמן",
+"ramen"
+],
+"name_en": "ramen noodles"
 },
 {
 "id": "ground-pork",
@@ -692,8 +915,12 @@
 "en": "raw ground pork",
 "aisle": "meat",
 "kw": [
-"חזיר טחון"
-]
+"חזיר טחון",
+"ground pork",
+"minced pork",
+"pork mince"
+],
+"name_en": "ground pork"
 },
 {
 "id": "pork",
@@ -703,8 +930,13 @@
 "kw": [
 "בשר חזיר",
 "שומן חזיר",
-"חזיר"
-]
+"חזיר",
+"pork",
+"pork belly",
+"pork shoulder",
+"pork loin"
+],
+"name_en": "pork"
 },
 {
 "id": "tamarind",
@@ -712,8 +944,11 @@
 "en": "tamarind pods and paste",
 "aisle": "sauces",
 "kw": [
-"תמרהינדי"
-]
+"תמרהינדי",
+"tamarind",
+"tamarind paste"
+],
+"name_en": "tamarind"
 },
 {
 "id": "vinegar",
@@ -721,8 +956,12 @@
 "en": "white vinegar bottle",
 "aisle": "sauces",
 "kw": [
-"חומץ"
-]
+"חומץ",
+"vinegar",
+"white vinegar",
+"apple cider vinegar"
+],
+"name_en": "vinegar"
 },
 {
 "id": "mint",
@@ -731,8 +970,11 @@
 "aisle": "herbs",
 "kw": [
 "נענע",
-"מנטה"
-]
+"מנטה",
+"mint",
+"mints"
+],
+"name_en": "mint"
 },
 {
 "id": "shaoxing",
@@ -742,8 +984,11 @@
 "kw": [
 "שאוסינג",
 "יין בישול",
-"סאקה"
-]
+"סאקה",
+"shaoxing",
+"chinese cooking wine"
+],
+"name_en": "Shaoxing wine"
 },
 {
 "id": "msg",
@@ -752,8 +997,10 @@
 "aisle": "spices",
 "kw": [
 "MSG",
-"מונוסודיום"
-]
+"מונוסודיום",
+"msg"
+],
+"name_en": "MSG"
 },
 {
 "id": "condensed-milk",
@@ -761,8 +1008,11 @@
 "en": "sweetened condensed milk can",
 "aisle": "dairy",
 "kw": [
-"חלב מרוכז"
-]
+"חלב מרוכז",
+"condensed milk",
+"sweetened condensed milk"
+],
+"name_en": "condensed milk"
 },
 {
 "id": "hoisin",
@@ -770,8 +1020,10 @@
 "en": "hoisin sauce jar",
 "aisle": "sauces",
 "kw": [
-"הויסין"
-]
+"הויסין",
+"hoisin"
+],
+"name_en": "hoisin sauce"
 },
 {
 "id": "cauliflower",
@@ -779,8 +1031,11 @@
 "en": "cauliflower head",
 "aisle": "produce",
 "kw": [
-"כרובית"
-]
+"כרובית",
+"cauliflower",
+"cauliflowers"
+],
+"name_en": "cauliflower"
 },
 {
 "id": "chocolate-chips",
@@ -788,8 +1043,10 @@
 "en": "chocolate chips",
 "aisle": "baking",
 "kw": [
-"שוקולד"
-]
+"שוקולד",
+"chocolate chips"
+],
+"name_en": "chocolate chips"
 },
 {
 "id": "clove",
@@ -797,8 +1054,11 @@
 "en": "whole cloves",
 "aisle": "spices",
 "kw": [
-"ציפורן"
-]
+"ציפורן",
+"whole cloves",
+"ground cloves"
+],
+"name_en": "cloves (spice)"
 },
 {
 "id": "bean-sprouts",
@@ -806,8 +1066,10 @@
 "en": "mung bean sprouts",
 "aisle": "produce",
 "kw": [
-"נבטים"
-]
+"נבטים",
+"bean sprouts"
+],
+"name_en": "bean sprouts"
 },
 {
 "id": "lemongrass",
@@ -816,8 +1078,10 @@
 "aisle": "herbs",
 "kw": [
 "למון גראס",
-"למונגראס"
-]
+"למונגראס",
+"lemongrass"
+],
+"name_en": "lemongrass"
 },
 {
 "id": "cod",
@@ -827,8 +1091,13 @@
 "kw": [
 "קוד",
 "דג לבן",
-"פילה דג"
-]
+"פילה דג",
+"cod",
+"white fish",
+"halibut",
+"tilapia"
+],
+"name_en": "white fish"
 },
 {
 "id": "red-wine",
@@ -836,8 +1105,11 @@
 "en": "glass of red wine",
 "aisle": "other",
 "kw": [
-"יין אדום"
-]
+"יין אדום",
+"red wine",
+"red wines"
+],
+"name_en": "red wine"
 },
 {
 "id": "white-wine",
@@ -845,8 +1117,11 @@
 "en": "glass of white wine",
 "aisle": "other",
 "kw": [
-"יין לבן"
-]
+"יין לבן",
+"white wine",
+"white wines"
+],
+"name_en": "white wine"
 },
 {
 "id": "shallot",
@@ -854,8 +1129,11 @@
 "en": "shallots",
 "aisle": "produce",
 "kw": [
-"שאלוט"
-]
+"שאלוט",
+"shallot",
+"shallots"
+],
+"name_en": "shallot"
 },
 {
 "id": "thyme",
@@ -863,8 +1141,11 @@
 "en": "fresh thyme sprigs",
 "aisle": "herbs",
 "kw": [
-"טימין"
-]
+"טימין",
+"thyme",
+"thymes"
+],
+"name_en": "thyme"
 },
 {
 "id": "mustard",
@@ -872,8 +1153,11 @@
 "en": "dijon mustard jar",
 "aisle": "sauces",
 "kw": [
-"חרדל"
-]
+"חרדל",
+"mustard",
+"dijon"
+],
+"name_en": "mustard"
 },
 {
 "id": "butter-beans",
@@ -882,8 +1166,10 @@
 "aisle": "canned",
 "kw": [
 "שעועית חמאה",
-"שעועית לבנה"
-]
+"שעועית לבנה",
+"butter beans"
+],
+"name_en": "butter beans"
 },
 {
 "id": "gnocchi",
@@ -891,8 +1177,11 @@
 "en": "potato gnocchi",
 "aisle": "grains",
 "kw": [
-"ניוקי"
-]
+"ניוקי",
+"gnocchi",
+"gnocchis"
+],
+"name_en": "gnocchi"
 },
 {
 "id": "peanuts",
@@ -900,8 +1189,10 @@
 "en": "roasted peanuts",
 "aisle": "pantry",
 "kw": [
-"בוטנים"
-]
+"בוטנים",
+"peanuts"
+],
+"name_en": "peanuts"
 },
 {
 "id": "tahini",
@@ -909,8 +1200,11 @@
 "en": "tahini in a bowl",
 "aisle": "sauces",
 "kw": [
-"טחינה"
-]
+"טחינה",
+"tahini",
+"tahinis"
+],
+"name_en": "tahini"
 },
 {
 "id": "noodles",
@@ -921,8 +1215,14 @@
 "אטריות",
 "נודלס",
 "אודון",
-"אטריות ביצים"
-]
+"אטריות ביצים",
+"noodles",
+"egg noodles",
+"udon",
+"soba",
+"lo mein"
+],
+"name_en": "noodles"
 },
 {
 "id": "broccoli",
@@ -930,8 +1230,11 @@
 "en": "broccoli florets",
 "aisle": "produce",
 "kw": [
-"ברוקולי"
-]
+"ברוקולי",
+"broccoli",
+"broccolis"
+],
+"name_en": "broccoli"
 },
 {
 "id": "leek",
@@ -939,8 +1242,11 @@
 "en": "leek",
 "aisle": "produce",
 "kw": [
-"כרישה"
-]
+"כרישה",
+"leek",
+"leeks"
+],
+"name_en": "leek"
 },
 {
 "id": "carrot",
@@ -949,8 +1255,11 @@
 "aisle": "produce",
 "kw": [
 "גזר",
-"גזרים"
-]
+"גזרים",
+"carrot",
+"carrots"
+],
+"name_en": "carrot"
 },
 {
 "id": "papaya",
@@ -958,8 +1267,11 @@
 "en": "green papaya",
 "aisle": "produce",
 "kw": [
-"פאפאיה"
-]
+"פאפאיה",
+"papaya",
+"papayas"
+],
+"name_en": "papaya"
 },
 {
 "id": "green-beans",
@@ -969,8 +1281,10 @@
 "kw": [
 "שעועית ירוקה",
 "שעועית קצוצה",
-"שעועית"
-]
+"שעועית",
+"green beans"
+],
+"name_en": "green beans"
 },
 {
 "id": "palm-sugar",
@@ -979,8 +1293,11 @@
 "aisle": "baking",
 "kw": [
 "סוכר דקלים",
-"סוכר חום"
-]
+"סוכר חום",
+"palm sugar",
+"coconut sugar"
+],
+"name_en": "palm sugar"
 },
 {
 "id": "chicken-thigh",
@@ -992,8 +1309,11 @@
 "שוקי עוף",
 "שוקיים",
 "כרעיים",
-"עוף"
-]
+"עוף",
+"chicken thigh",
+"chicken thighs"
+],
+"name_en": "chicken thighs"
 },
 {
 "id": "mayo",
@@ -1001,8 +1321,11 @@
 "en": "mayonnaise jar",
 "aisle": "sauces",
 "kw": [
-"מיונז"
-]
+"מיונז",
+"mayo",
+"mayonnaise"
+],
+"name_en": "mayonnaise"
 },
 {
 "id": "zucchini",
@@ -1011,8 +1334,12 @@
 "aisle": "produce",
 "kw": [
 "זוקיני",
-"קישוא"
-]
+"קישוא",
+"zucchini",
+"courgette",
+"courgettes"
+],
+"name_en": "zucchini"
 },
 {
 "id": "rice-paper",
@@ -1021,8 +1348,11 @@
 "aisle": "grains",
 "kw": [
 "דפי אורז",
-"ניירות אורז"
-]
+"ניירות אורז",
+"rice paper",
+"rice papers"
+],
+"name_en": "rice paper"
 },
 {
 "id": "tofu",
@@ -1030,8 +1360,11 @@
 "en": "firm tofu block",
 "aisle": "other",
 "kw": [
-"טופו"
-]
+"טופו",
+"tofu",
+"tofus"
+],
+"name_en": "tofu"
 },
 {
 "id": "panko",
@@ -1040,8 +1373,12 @@
 "aisle": "baking",
 "kw": [
 "פנקו",
-"פירורי לחם"
-]
+"פירורי לחם",
+"panko",
+"breadcrumbs",
+"bread crumbs"
+],
+"name_en": "panko"
 },
 {
 "id": "cabbage",
@@ -1050,8 +1387,11 @@
 "aisle": "produce",
 "kw": [
 "כרוב לבן",
-"כרוב"
-]
+"כרוב",
+"cabbage",
+"cabbages"
+],
+"name_en": "cabbage"
 },
 {
 "id": "tortilla",
@@ -1061,8 +1401,11 @@
 "kw": [
 "טורטייה",
 "טורטיה",
-"טורטיות"
-]
+"טורטיות",
+"tortilla",
+"tortillas"
+],
+"name_en": "tortilla"
 },
 {
 "id": "croutons",
@@ -1070,8 +1413,10 @@
 "en": "croutons",
 "aisle": "bakery",
 "kw": [
-"קרוטונים"
-]
+"קרוטונים",
+"croutons"
+],
+"name_en": "croutons"
 },
 {
 "id": "lettuce",
@@ -1079,8 +1424,11 @@
 "en": "romaine lettuce",
 "aisle": "produce",
 "kw": [
-"חסה"
-]
+"חסה",
+"lettuce",
+"romaine"
+],
+"name_en": "lettuce"
 },
 {
 "id": "capers",
@@ -1088,8 +1436,10 @@
 "en": "capers",
 "aisle": "canned",
 "kw": [
-"צלפים"
-]
+"צלפים",
+"capers"
+],
+"name_en": "capers"
 },
 {
 "id": "sweet-chili",
@@ -1097,8 +1447,11 @@
 "en": "sweet chili sauce",
 "aisle": "sauces",
 "kw": [
-"צ'ילי מתוק"
-]
+"צ'ילי מתוק",
+"sweet chili",
+"sweet chilis"
+],
+"name_en": "sweet chili"
 },
 {
 "id": "cucumber",
@@ -1107,8 +1460,11 @@
 "aisle": "produce",
 "kw": [
 "מלפפון",
-"מלפפונים"
-]
+"מלפפונים",
+"cucumber",
+"cucumbers"
+],
+"name_en": "cucumber"
 },
 {
 "id": "crushed-tomatoes",
@@ -1118,8 +1474,13 @@
 "kw": [
 "עגבניות מרוסקות",
 "רסק עגבניות",
-"רוטב עגבניות"
-]
+"רוטב עגבניות",
+"crushed tomatoes",
+"canned tomatoes",
+"tomato passata",
+"diced tomatoes"
+],
+"name_en": "crushed tomatoes"
 },
 {
 "id": "tomato",
@@ -1130,8 +1491,11 @@
 "עגבניות",
 "עגבנייה",
 "עגבניה",
-"שרי"
-]
+"שרי",
+"tomato",
+"tomatoes"
+],
+"name_en": "tomato"
 },
 {
 "id": "cashew",
@@ -1139,8 +1503,11 @@
 "en": "cashews",
 "aisle": "pantry",
 "kw": [
-"קשיו"
-]
+"קשיו",
+"cashew",
+"cashews"
+],
+"name_en": "cashew"
 },
 {
 "id": "pumpkin",
@@ -1148,8 +1515,12 @@
 "en": "butternut squash",
 "aisle": "produce",
 "kw": [
-"דלעת"
-]
+"דלעת",
+"pumpkin",
+"butternut squash",
+"squash"
+],
+"name_en": "pumpkin"
 },
 {
 "id": "flour",
@@ -1157,8 +1528,12 @@
 "en": "flour in a bowl",
 "aisle": "baking",
 "kw": [
-"קמח"
-]
+"קמח",
+"flour",
+"all-purpose flour",
+"plain flour"
+],
+"name_en": "flour"
 },
 {
 "id": "cottage",
@@ -1166,8 +1541,10 @@
 "en": "cottage cheese",
 "aisle": "dairy",
 "kw": [
-"קוטג'"
-]
+"קוטג'",
+"cottage cheese"
+],
+"name_en": "cottage cheese"
 },
 {
 "id": "maple",
@@ -1175,8 +1552,10 @@
 "en": "maple syrup bottle",
 "aisle": "pantry",
 "kw": [
-"מייפל"
-]
+"מייפל",
+"maple syrup"
+],
+"name_en": "maple syrup"
 },
 {
 "id": "blueberries",
@@ -1184,8 +1563,10 @@
 "en": "blueberries",
 "aisle": "produce",
 "kw": [
-"אוכמניות"
-]
+"אוכמניות",
+"blueberries"
+],
+"name_en": "blueberries"
 },
 {
 "id": "white-cheese",
@@ -1195,8 +1576,12 @@
 "kw": [
 "גבינה לבנה",
 "גבינת שמנת",
-"לבנה"
-]
+"לבנה",
+"cream cheese",
+"white cheese",
+"quark"
+],
+"name_en": "cream cheese"
 },
 {
 "id": "feta",
@@ -1206,8 +1591,11 @@
 "kw": [
 "בולגרית",
 "פטה",
-"גבינה מפוררת"
-]
+"גבינה מפוררת",
+"feta",
+"fetas"
+],
+"name_en": "feta"
 },
 {
 "id": "cheese-slice",
@@ -1217,8 +1605,13 @@
 "kw": [
 "פרוסת גבינה",
 "גבינה צהובה",
-"צ'דר"
-]
+"צ'דר",
+"cheese slice",
+"cheese slices",
+"cheddar",
+"sliced cheese"
+],
+"name_en": "sliced cheese"
 },
 {
 "id": "celery",
@@ -1226,8 +1619,11 @@
 "en": "celery stalks",
 "aisle": "produce",
 "kw": [
-"סלרי"
-]
+"סלרי",
+"celery",
+"celerys"
+],
+"name_en": "celery"
 },
 {
 "id": "pasta",
@@ -1238,8 +1634,15 @@
 "פסטה",
 "ספגטי",
 "פנה",
-"רדיאטורי"
-]
+"רדיאטורי",
+"pasta",
+"spaghetti",
+"penne",
+"fettuccine",
+"linguine",
+"rigatoni"
+],
+"name_en": "pasta"
 },
 {
 "id": "spinach",
@@ -1247,8 +1650,11 @@
 "en": "spinach leaves",
 "aisle": "produce",
 "kw": [
-"תרד"
-]
+"תרד",
+"spinach",
+"spinaches"
+],
+"name_en": "spinach"
 },
 {
 "id": "greek-yogurt",
@@ -1256,8 +1662,12 @@
 "en": "greek yogurt",
 "aisle": "dairy",
 "kw": [
-"יוגורט"
-]
+"יוגורט",
+"greek yogurt",
+"yogurt",
+"yoghurt"
+],
+"name_en": "Greek yogurt"
 },
 {
 "id": "edamame",
@@ -1265,8 +1675,11 @@
 "en": "edamame",
 "aisle": "produce",
 "kw": [
-"אדממה"
-]
+"אדממה",
+"edamame",
+"edamames"
+],
+"name_en": "edamame"
 },
 {
 "id": "bulgur",
@@ -1274,8 +1687,11 @@
 "en": "bulgur",
 "aisle": "grains",
 "kw": [
-"בורגול"
-]
+"בורגול",
+"bulgur",
+"bulgurs"
+],
+"name_en": "bulgur"
 },
 {
 "id": "fried-onion",
@@ -1283,8 +1699,11 @@
 "en": "crispy fried onions",
 "aisle": "pantry",
 "kw": [
-"בצל מטוגן"
-]
+"בצל מטוגן",
+"fried onions",
+"crispy onions"
+],
+"name_en": "crispy fried onions"
 },
 {
 "id": "soy-milk",
@@ -1292,8 +1711,11 @@
 "en": "soy milk",
 "aisle": "dairy",
 "kw": [
-"חלב סויה"
-]
+"חלב סויה",
+"soy milk",
+"soy milks"
+],
+"name_en": "soy milk"
 },
 {
 "id": "bok-choy",
@@ -1305,8 +1727,11 @@
 "באקצ'וי",
 "ברוקולי סיני",
 "כרוב סיני",
-"פאק צ'וי"
-]
+"פאק צ'וי",
+"bok choy",
+"bok choys"
+],
+"name_en": "bok choy"
 },
 {
 "id": "sriracha",
@@ -1317,8 +1742,11 @@
 "סררצ'ה",
 "סרירצ'ה",
 "רוטב צ'ילי",
-"סריראצ'ה"
-]
+"סריראצ'ה",
+"sriracha",
+"srirachas"
+],
+"name_en": "sriracha"
 },
 {
 "id": "pear",
@@ -1327,8 +1755,11 @@
 "aisle": "produce",
 "kw": [
 "אגס",
-"אגסים"
-]
+"אגסים",
+"pear",
+"pears"
+],
+"name_en": "pear"
 },
 {
 "id": "corn",
@@ -1336,8 +1767,11 @@
 "en": "corn",
 "aisle": "produce",
 "kw": [
-"תירס"
-]
+"תירס",
+"corn",
+"corns"
+],
+"name_en": "corn"
 },
 {
 "id": "peas",
@@ -1345,8 +1779,10 @@
 "en": "green peas",
 "aisle": "produce",
 "kw": [
-"אפונה"
-]
+"אפונה",
+"peas"
+],
+"name_en": "peas"
 },
 {
 "id": "gochujang",
@@ -1354,8 +1790,11 @@
 "en": "gochujang tub",
 "aisle": "sauces",
 "kw": [
-"גוצ'וג'אנג"
-]
+"גוצ'וג'אנג",
+"gochujang",
+"gochujangs"
+],
+"name_en": "gochujang"
 },
 {
 "id": "mirin",
@@ -1363,8 +1802,11 @@
 "en": "mirin bottle",
 "aisle": "sauces",
 "kw": [
-"מירין"
-]
+"מירין",
+"mirin",
+"mirins"
+],
+"name_en": "mirin"
 },
 {
 "id": "enoki",
@@ -1373,8 +1815,11 @@
 "aisle": "produce",
 "kw": [
 "אנוקי",
-"שימג'י"
-]
+"שימג'י",
+"enoki",
+"enokis"
+],
+"name_en": "enoki"
 },
 {
 "id": "vermicelli",
@@ -1383,8 +1828,11 @@
 "aisle": "grains",
 "kw": [
 "ורמיצ'לי",
-"אטריות אורז"
-]
+"אטריות אורז",
+"vermicelli",
+"rice noodles"
+],
+"name_en": "rice vermicelli"
 },
 {
 "id": "dashi",
@@ -1396,8 +1844,12 @@
 "אצת",
 "קומבו",
 "אצות",
-"וואקמה"
-]
+"וואקמה",
+"dashi",
+"kombu",
+"bonito"
+],
+"name_en": "dashi"
 },
 {
 "id": "shrimp",
@@ -1405,8 +1857,12 @@
 "en": "raw shrimp",
 "aisle": "fish",
 "kw": [
-"שרימפס"
-]
+"שרימפס",
+"shrimp",
+"prawns",
+"prawn"
+],
+"name_en": "shrimp"
 },
 {
 "id": "milk",
@@ -1415,8 +1871,11 @@
 "aisle": "dairy",
 "kw": [
 "חלב",
-"חלב מלא"
-]
+"חלב מלא",
+"milk",
+"milks"
+],
+"name_en": "milk"
 },
 {
 "id": "black-tea",
@@ -1424,8 +1883,12 @@
 "en": "black tea leaves",
 "aisle": "other",
 "kw": [
-"תה"
-]
+"תה",
+"black tea",
+"tea bags",
+"tea bag"
+],
+"name_en": "black tea"
 },
 {
 "id": "onion-powder",
@@ -1433,8 +1896,11 @@
 "en": "onion powder",
 "aisle": "spices",
 "kw": [
-"אבקת בצל"
-]
+"אבקת בצל",
+"onion powder",
+"onion powders"
+],
+"name_en": "onion powder"
 },
 {
 "id": "furikake",
@@ -1442,8 +1908,11 @@
 "en": "furikake seasoning",
 "aisle": "spices",
 "kw": [
-"פוריקאקה"
-]
+"פוריקאקה",
+"furikake",
+"furikakes"
+],
+"name_en": "furikake"
 },
 {
 "id": "teriyaki",
@@ -1451,8 +1920,10 @@
 "en": "teriyaki sauce",
 "aisle": "sauces",
 "kw": [
-"טריאקי"
-]
+"טריאקי",
+"teriyaki"
+],
+"name_en": "teriyaki sauce"
 },
 {
 "id": "pecan",
@@ -1460,8 +1931,11 @@
 "en": "pecans",
 "aisle": "pantry",
 "kw": [
-"פקאן"
-]
+"פקאן",
+"pecan",
+"pecans"
+],
+"name_en": "pecan"
 },
 {
 "id": "pita",
@@ -1470,8 +1944,11 @@
 "aisle": "bakery",
 "kw": [
 "פיתות",
-"פיתה"
-]
+"פיתה",
+"pita",
+"pitas"
+],
+"name_en": "pita"
 },
 {
 "id": "parmesan",
@@ -1480,8 +1957,11 @@
 "aisle": "dairy",
 "kw": [
 "פרמיג'אנו",
-"פרמזן"
-]
+"פרמזן",
+"parmesan",
+"parmesans"
+],
+"name_en": "parmesan"
 },
 {
 "id": "baking-powder",
@@ -1489,8 +1969,11 @@
 "en": "baking powder",
 "aisle": "baking",
 "kw": [
-"אבקת אפייה"
-]
+"אבקת אפייה",
+"baking powder",
+"baking powders"
+],
+"name_en": "baking powder"
 },
 {
 "id": "red-pepper",
@@ -1502,8 +1985,13 @@
 "פלפל ירוק",
 "פלפל צהוב",
 "פלפלים",
-"גמבה"
-]
+"גמבה",
+"bell pepper",
+"bell peppers",
+"red pepper",
+"red peppers"
+],
+"name_en": "red bell pepper"
 },
 {
 "id": "buns",
@@ -1511,8 +1999,12 @@
 "en": "brioche buns",
 "aisle": "bakery",
 "kw": [
-"לחמניות"
-]
+"לחמניות",
+"bun",
+"buns",
+"brioche"
+],
+"name_en": "burger buns"
 },
 {
 "id": "pickles",
@@ -1520,8 +2012,10 @@
 "en": "dill pickles",
 "aisle": "canned",
 "kw": [
-"חמוצים"
-]
+"חמוצים",
+"pickles"
+],
+"name_en": "pickles"
 },
 {
 "id": "bread",
@@ -1531,8 +2025,12 @@
 "kw": [
 "לחם",
 "פוקאצ'ה",
-"בצק"
-]
+"בצק",
+"bread",
+"sourdough",
+"baguette"
+],
+"name_en": "bread"
 },
 {
 "id": "lentils",
@@ -1541,8 +2039,10 @@
 "aisle": "grains",
 "kw": [
 "עדשי",
-"עדשים"
-]
+"עדשים",
+"lentils"
+],
+"name_en": "lentils"
 },
 {
 "id": "turmeric",
@@ -1550,8 +2050,11 @@
 "en": "turmeric root and powder",
 "aisle": "spices",
 "kw": [
-"כורכום"
-]
+"כורכום",
+"turmeric",
+"turmerics"
+],
+"name_en": "turmeric"
 },
 {
 "id": "cumin-seeds",
@@ -1559,8 +2062,10 @@
 "en": "cumin seeds",
 "aisle": "spices",
 "kw": [
-"זרעי כמון"
-]
+"זרעי כמון",
+"cumin seeds"
+],
+"name_en": "cumin seeds"
 },
 {
 "id": "halloumi",
@@ -1568,8 +2073,11 @@
 "en": "halloumi slices",
 "aisle": "dairy",
 "kw": [
-"חלומי"
-]
+"חלומי",
+"halloumi",
+"halloumis"
+],
+"name_en": "halloumi"
 },
 {
 "id": "star-anise",
@@ -1577,8 +2085,11 @@
 "en": "star anise",
 "aisle": "spices",
 "kw": [
-"אניס"
-]
+"אניס",
+"star anise",
+"star anises"
+],
+"name_en": "star anise"
 },
 {
 "id": "beef-bones",
@@ -1586,8 +2097,12 @@
 "en": "beef marrow bones",
 "aisle": "meat",
 "kw": [
-"עצמות"
-]
+"עצמות",
+"marrow bones",
+"beef bones",
+"soup bones"
+],
+"name_en": "beef bones"
 },
 {
 "id": "radish",
@@ -1596,8 +2111,11 @@
 "aisle": "produce",
 "kw": [
 "צנונים",
-"צנונית"
-]
+"צנונית",
+"radish",
+"radishes"
+],
+"name_en": "radish"
 },
 {
 "id": "apple",
@@ -1606,8 +2124,11 @@
 "aisle": "produce",
 "kw": [
 "תפוחים",
-"תפוח"
-]
+"תפוח",
+"apple",
+"apples"
+],
+"name_en": "apple"
 },
 {
 "id": "dumplings",
@@ -1617,8 +2138,12 @@
 "kw": [
 "גיוזות",
 "כיסוני",
-"וונטון"
-]
+"וונטון",
+"dumplings",
+"dumpling",
+"gyoza"
+],
+"name_en": "dumplings"
 },
 {
 "id": "baharat",
@@ -1631,8 +2156,11 @@
 "תבלינים",
 "תערובת תיבול",
 "אבקת תיבול",
-"קייג'ון"
-]
+"קייג'ון",
+"baharat",
+"baharats"
+],
+"name_en": "baharat"
 },
 {
 "id": "herbs-mix",
@@ -1640,8 +2168,11 @@
 "en": "mixed fresh herbs",
 "aisle": "herbs",
 "kw": [
-"עשבי תיבול"
-]
+"עשבי תיבול",
+"mixed herbs",
+"fresh herbs"
+],
+"name_en": "mixed herbs"
 },
 {
 "id": "pine-nuts",
@@ -1649,8 +2180,10 @@
 "en": "pine nuts",
 "aisle": "pantry",
 "kw": [
-"צנוברים"
-]
+"צנוברים",
+"pine nuts"
+],
+"name_en": "pine nuts"
 },
 {
 "id": "turkey",
@@ -1658,8 +2191,11 @@
 "en": "raw turkey drumsticks",
 "aisle": "meat",
 "kw": [
-"הודו"
-]
+"הודו",
+"turkey",
+"turkeys"
+],
+"name_en": "turkey"
 },
 {
 "id": "salmon",
@@ -1667,8 +2203,11 @@
 "en": "raw salmon fillet",
 "aisle": "fish",
 "kw": [
-"סלמון"
-]
+"סלמון",
+"salmon",
+"salmons"
+],
+"name_en": "salmon"
 },
 {
 "id": "ketchup",
@@ -1676,8 +2215,11 @@
 "en": "ketchup bottle",
 "aisle": "sauces",
 "kw": [
-"קטשופ"
-]
+"קטשופ",
+"ketchup",
+"ketchups"
+],
+"name_en": "ketchup"
 },
 {
 "id": "ptitim",
@@ -1685,8 +2227,12 @@
 "en": "israeli couscous ptitim",
 "aisle": "grains",
 "kw": [
-"פתיתים"
-]
+"פתיתים",
+"ptitim",
+"israeli couscous",
+"pearl couscous"
+],
+"name_en": "Israeli couscous"
 },
 {
 "id": "coconut",
@@ -1695,8 +2241,12 @@
 "aisle": "baking",
 "kw": [
 "קוקוס טחון",
-"קוקוס"
-]
+"קוקוס",
+"shredded coconut",
+"desiccated coconut",
+"coconut flakes"
+],
+"name_en": "shredded coconut"
 },
 {
 "id": "bbq-sauce",
@@ -1704,8 +2254,11 @@
 "en": "barbecue sauce jar",
 "aisle": "sauces",
 "kw": [
-"ברביקיו"
-]
+"ברביקיו",
+"bbq sauce",
+"barbecue sauce"
+],
+"name_en": "BBQ sauce"
 },
 {
 "id": "liquid-smoke",
@@ -1713,8 +2266,11 @@
 "en": "liquid smoke bottle",
 "aisle": "sauces",
 "kw": [
-"עשן נוזלי"
-]
+"עשן נוזלי",
+"liquid smoke",
+"liquid smokes"
+],
+"name_en": "liquid smoke"
 },
 {
 "id": "oats",
@@ -1722,8 +2278,12 @@
 "en": "rolled oats",
 "aisle": "grains",
 "kw": [
-"שיבולת שועל"
-]
+"שיבולת שועל",
+"oats",
+"rolled oats",
+"oatmeal"
+],
+"name_en": "rolled oats"
 },
 {
 "id": "sweet-potato",
@@ -1731,8 +2291,11 @@
 "en": "sweet potatoes",
 "aisle": "produce",
 "kw": [
-"בטטה"
-]
+"בטטה",
+"sweet potato",
+"sweet potatoes"
+],
+"name_en": "sweet potato"
 },
 {
 "id": "oregano",
@@ -1741,8 +2304,11 @@
 "aisle": "herbs",
 "kw": [
 "אורגנו",
-"תיבול איטלקי"
-]
+"תיבול איטלקי",
+"oregano",
+"oreganoes"
+],
+"name_en": "oregano"
 },
 {
 "id": "bay-leaf",
@@ -1750,7 +2316,10 @@
 "en": "dried bay leaves",
 "aisle": "spices",
 "kw": [
-"דפנה"
-]
+"דפנה",
+"bay leaf",
+"bay leaves"
+],
+"name_en": "bay leaves"
 }
 ]

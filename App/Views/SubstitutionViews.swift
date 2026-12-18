@@ -49,7 +49,7 @@ struct SubstitutionSheet: View {
                     HStack(spacing: 12) {
                         IngredientThumb(item: cat, size: 56)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(cat?.he ?? IngredientLine(line).name).font(.app(20, .semibold))
+                            Text(cat?.name ?? IngredientLine(line).name).font(.app(20, .semibold))
                             Text(line).font(.app(14)).foregroundStyle(Color.ink2).lineLimit(2)
                         }
                     }
@@ -230,7 +230,7 @@ struct AllSubstitutionsSheet: View {
                 HStack(spacing: 12) {
                     IngredientThumb(item: cat, size: 44)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(cat?.he ?? IngredientLine(line).name).font(.app(15, .semibold)).foregroundStyle(Color.ink)
+                        Text(cat?.name ?? IngredientLine(line).name).font(.app(15, .semibold)).foregroundStyle(Color.ink)
                         if let f = first {
                             HStack(spacing: 4) {
                                 Image(systemName: "arrow.left.arrow.right").font(.system(size: 10, weight: .bold))

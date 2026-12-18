@@ -19,12 +19,13 @@ enum AppBundle {
 struct CatalogItem: Codable, Hashable, Identifiable {
     var id: String
     var he: String
-    var en: String
+    var en: String            // image-prompt description (historical)
+    var name_en: String?
     var aisle: String
     var kw: [String]
 
     var imageURL: URL? { AppBundle.resource("IngredientImages/\(id).jpg") }
-    var name: String { AppLang.isHebrew ? he : en }
+    var name: String { AppLang.isHebrew ? he : (name_en ?? id.replacingOccurrences(of: "-", with: " ")) }
 }
 
 /// The app's UI language: Hebrew when the device prefers Hebrew, else English.
@@ -76,11 +77,11 @@ final class Catalog {
     func match(_ line: String) -> CatalogItem? {
         lock.lock(); defer { lock.unlock() }
         if let c = cache[line] { return c }
-        var x = line.replacingOccurrences(of: "\\([^)]*\\)", with: "", options: .regularExpression)
+        var x = line.lowercased().replacingOccurrences(of: "\\([^)]*\\)", with: "", options: .regularExpression)
         if let r = x.range(of: ":"), x.distance(from: x.startIndex, to: r.lowerBound) < 28 {
             x = String(x[r.upperBound...])
         }
-        if let r = x.range(of: "[,;]| או ", options: .regularExpression) { x = String(x[..<r.lowerBound]) }
+        if let r = x.range(of: "[,;]| או | or ", options: .regularExpression) { x = String(x[..<r.lowerBound]) }
         let padded = " " + x + " "
         var found: CatalogItem?
         for (k, item) in pairs {
@@ -97,7 +98,7 @@ final class Catalog {
 
     /// Compact list for the extraction prompt: "id=שם".
     var promptList: String { items.map { "\($0.id)=\($0.he)" }.joined(separator: ", ") }
-    var promptListEn: String { items.map { "\($0.id)=\($0.en)" }.joined(separator: ", ") }
+    var promptListEn: String { items.map { "\($0.id)=\($0.name)" }.joined(separator: ", ") }
 }
 
 // MARK: - Parsing a free-text ingredient line

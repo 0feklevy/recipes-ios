@@ -1447,12 +1447,11 @@
       }
     },
     "המתכונים שלי": {
-      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "My Recipes"
+            "value": "Savr"
           }
         }
       }
@@ -3973,6 +3972,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grid view"
+          }
+        }
+      }
+    },
+    "עד 300 קלוריות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Under 300 kcal"
+          }
+        }
+      }
+    },
+    "ציון בריאות 7+": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health score 7+"
+          }
+        }
+      }
+    },
+    "חלבון 25 גרם+": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein 25 g+"
+          }
+        }
+      }
+    },
+    "אלבום אוכלים": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Food album"
+          }
+        }
+      }
+    },
+    "Osta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osta"
+          }
+        }
+      }
+    },
+    "יובאו": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported"
           }
         }
       }

@@ -17,8 +17,32 @@ struct Filters: Equatable {
     var onlyComplete = false
     var onlyFavorites = false
     var nutriTags: Set<String> = []
+    var goals: Set<NutriGoal> = []
+    var source: String?
     var sort: SortKey = .recent
-    var isActive: Bool { maxTime != nil || onlyComplete || onlyFavorites || !nutriTags.isEmpty || sort != .recent }
+    var isActive: Bool { maxTime != nil || onlyComplete || onlyFavorites || !nutriTags.isEmpty || !goals.isEmpty || source != nil || sort != .recent }
+}
+
+/// Numeric nutrition filters (same as the HTML app): ≤300 kcal, health 7+, protein 25 g+.
+enum NutriGoal: String, CaseIterable, Hashable {
+    case lowKcal, healthy, protein
+    var label: LocalizedStringKey {
+        switch self { case .lowKcal: "עד 300 קלוריות"; case .healthy: "ציון בריאות 7+"; case .protein: "חלבון 25 גרם+" }
+    }
+    func ok(_ r: Recipe) -> Bool {
+        let n = r.nutrition
+        switch self {
+        case .lowKcal: return (n?.per_serving?.kcal ?? .infinity) <= 300
+        case .healthy: return (n?.health_score ?? 0) >= 7
+        case .protein: return (n?.per_serving?.protein_g ?? 0) >= 25
+        }
+    }
+}
+
+enum RecipeSource {
+    static func label(_ origin: String) -> LocalizedStringKey {
+        switch origin { case "album": "אלבום אוכלים"; case "osta": "Osta"; case "import": "יובאו"; default: "ידני" }
+    }
 }
 
 enum Search {
@@ -47,7 +71,7 @@ enum Pantry {
             let n = Search.norm(line)
             if let id = cat?.id, haveIDs.contains(id) { h += 1 }
             else if haveWords.contains(where: { !$0.isEmpty && n.contains($0) }) { h += 1 }
-            else { missing.append(cat?.he ?? IngredientLine(line).name) }
+            else { missing.append(cat?.name ?? IngredientLine(line).name) }
         }
         return (h, seen.count, missing)
     }
@@ -246,6 +270,8 @@ struct HomeView: View {
             if filters.onlyFavorites && !r.favorite { return false }
             if filters.onlyComplete && r.completeness != "full" { return false }
             if let m = filters.maxTime { guard let t = r.totalMinutes, t <= m else { return false } }
+            if !filters.goals.allSatisfy({ $0.ok(r) }) { return false }
+            if let src = filters.source, r.origin != src { return false }
             if !filters.nutriTags.isEmpty {
                 let tags = Set(r.nutrition?.tags_he ?? [])
                 if !filters.nutriTags.isSubset(of: tags) { return false }
@@ -525,9 +551,24 @@ struct FilterSheet: View {
                     }
                     group("תזונה") {
                         FlowLayout(spacing: 8) {
+                            ForEach(NutriGoal.allCases, id: \.self) { g in
+                                Button { if filters.goals.contains(g) { filters.goals.remove(g) } else { filters.goals.insert(g) } } label: {
+                                    goalChip(g.label, selected: filters.goals.contains(g))
+                                }
+                            }
                             ForEach(nutriTags, id: \.self) { t in
                                 Button { if filters.nutriTags.contains(t) { filters.nutriTags.remove(t) } else { filters.nutriTags.insert(t) } } label: {
                                     Chip(title: t, selected: filters.nutriTags.contains(t))
+                                }
+                            }
+                        }
+                    }
+                    if sources.count > 1 {
+                        group("מקור") {
+                            FlowLayout(spacing: 8) {
+                                Button { filters.source = nil } label: { Chip(title: "הכול", selected: filters.source == nil) }
+                                ForEach(sources, id: \.self) { o in
+                                    Button { filters.source = o } label: { goalChip(RecipeSource.label(o), selected: filters.source == o) }
                                 }
                             }
                         }
@@ -548,6 +589,17 @@ struct FilterSheet: View {
             .navigationTitle("סינון ומיון").navigationBarTitleDisplayMode(.inline)
         }
     }
+    private var sources: [String] {
+        let order = ["import", "manual", "album", "osta"]
+        let present = Set(store.recipes.map(\.origin))
+        return order.filter(present.contains)
+    }
+    private func goalChip(_ t: LocalizedStringKey, selected: Bool) -> some View {
+        Text(t).font(.app(14, selected ? .semibold : .medium)).lineLimit(1)
+            .padding(.horizontal, 14).frame(height: 34)
+            .foregroundStyle(selected ? Color.brand : Color.ink)
+            .background(Capsule().fill(selected ? Color.pinkChip : Color.field))
+    }
     private var nutriTags: [String] {
         var counts: [String: Int] = [:]
         for r in store.recipes { for t in r.nutrition?.tags_he ?? [] { counts[t, default: 0] += 1 } }
@@ -565,7 +617,10 @@ struct PantrySheet: View {
     @Environment(\.dismiss) private var dismiss
     var apply: () -> Void
     @State private var input = ""
-    private let quick = ["ביצים", "עוף", "אורז", "פסטה", "שום", "בצל", "עגבניות", "רוטב סויה", "טופו", "פטריות", "גבינה", "לימון", "תפוחי אדמה", "חלב קוקוס", "בטטה", "קישוא"]
+    private var quick: [String] {
+        ["egg", "chicken-breast", "rice", "pasta", "garlic", "onion", "tomato", "soy-sauce", "tofu", "mushrooms",
+         "cheese-slice", "lemon", "coconut-milk", "sweet-potato", "zucchini", "carrot"].compactMap { Catalog.shared.byID[$0]?.name }
+    }
     var body: some View {
         @Bindable var store = store
         NavigationStack {
