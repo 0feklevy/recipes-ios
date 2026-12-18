@@ -7,25 +7,15 @@ enum Claude {
 
     // MARK: request plumbing
 
-    static func call(key: String, system: String, content: [[String: Any]], schema: [String: Any],
-                     webTools: Bool, effort: String = "medium") async throws -> [String: Any] {
-        var body: [String: Any] = [
-            "model": SharedSettings.model,
-            "max_tokens": 16000,
-            "system": system,
-            "messages": [["role": "user", "content": content]],
-            "output_config": ["effort": effort, "format": ["type": "json_schema", "schema": schema]],
-        ]
-        let fallbackModels = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-opus-5"]
+    private static let fallbackModels = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-opus-5"]
+
+    /// Sends one Messages API request (model, headers and fallbacks are added here) and returns the parsed response.
+    private static func post(_ extra: [String: Any], key: String) async throws -> [String: Any] {
+        var body = extra
+        body["model"] = SharedSettings.model
         let useFallback = fallbackModels.contains(SharedSettings.model)
         if useFallback { body["fallbacks"] = "default" }
-        if webTools {
-            body["tools"] = [
-                ["type": "web_search_20260318", "name": "web_search", "max_uses": 3],
-                ["type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 3],
-            ]
-        }
-        var req = URLRequest(url: endpoint, timeoutInterval: 240)
+        var req = URLRequest(url: endpoint, timeoutInterval: 600)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "content-type")
         req.setValue(key, forHTTPHeaderField: "x-api-key")
@@ -39,18 +29,58 @@ enum Claude {
         let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
         if let h = resp as? HTTPURLResponse, h.statusCode != 200 {
             let msg = ((obj["error"] as? [String: Any])?["message"] as? String) ?? "HTTP \(h.statusCode)"
-            // Some accounts may not have the web tools; retry once without them.
-            if webTools, h.statusCode == 400, msg.lowercased().contains("tool") {
-                return try await call(key: key, system: system, content: content, schema: schema, webTools: false, effort: effort)
-            }
             throw ImportError.api(msg)
         }
-        if (obj["stop_reason"] as? String) == "refusal" { throw ImportError.api(String(localized: "הבקשה נדחתה")) }
-        let blocks = obj["content"] as? [[String: Any]] ?? []
-        guard let text = blocks.last(where: { ($0["type"] as? String) == "text" })?["text"] as? String,
-              let jd = text.data(using: .utf8),
+        return obj
+    }
+
+    private static func text(of obj: [String: Any]) -> String {
+        (obj["content"] as? [[String: Any]] ?? [])
+            .filter { ($0["type"] as? String) == "text" }
+            .compactMap { $0["text"] as? String }
+            .joined()
+    }
+
+    /// Structured-output call (JSON schema, no tools: structured outputs cannot be combined with citations).
+    static func call(key: String, system: String, content: [[String: Any]], schema: [String: Any],
+                     effort: String = "medium") async throws -> [String: Any] {
+        let obj = try await post([
+            "max_tokens": 16000,
+            "system": system,
+            "messages": [["role": "user", "content": content]],
+            "output_config": ["effort": effort, "format": ["type": "json_schema", "schema": schema]],
+        ], key: key)
+        switch obj["stop_reason"] as? String {
+        case "refusal": throw ImportError.api(String(localized: "הבקשה נדחתה"))
+        case "max_tokens": throw ImportError.truncated
+        default: break
+        }
+        guard let jd = text(of: obj).data(using: .utf8),
               let json = try? JSONSerialization.jsonObject(with: jd) as? [String: Any] else { throw ImportError.parse }
         return json
+    }
+
+    /// Web research call: web search + fetch, no output format. Returns the plain text of every text block.
+    static func research(key: String, system: String, content: [[String: Any]]) async throws -> String {
+        var messages: [[String: Any]] = [["role": "user", "content": content]]
+        var collected: [String] = []
+        for _ in 0..<3 {
+            let obj = try await post([
+                "max_tokens": 16000,
+                "system": system,
+                "messages": messages,
+                "output_config": ["effort": "medium"],
+                "tools": [
+                    ["type": "web_search_20260318", "name": "web_search", "max_uses": 3],
+                    ["type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 3],
+                ],
+            ], key: key)
+            let t = text(of: obj)
+            if !t.isEmpty { collected.append(t) }
+            guard (obj["stop_reason"] as? String) == "pause_turn", let blocks = obj["content"] as? [[String: Any]] else { break }
+            messages.append(["role": "assistant", "content": blocks])
+        }
+        return collected.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     static func imageBlock(_ data: Data) -> [String: Any] {
@@ -169,6 +199,20 @@ enum Claude {
         }
     }
 
+    static let researchSystem = """
+    You research food posts. Given a social-media post or recipe page, find the creator's own full published recipe for this exact dish using web search and fetch. Answer in plain text only: the full ingredient list with amounts, the method steps, and the source URL. If you cannot find it, answer exactly NOT_FOUND.
+    """
+    static let researchAsk = "Find the creator's full published recipe for the post above (ingredients with amounts, steps, source URL)."
+
+    /// True when the first pass is incomplete, so a web lookup could improve it.
+    static func needsResearch(_ json: [String: Any]) -> Bool {
+        let c = json["completeness"] as? String
+        if c == "partial" || c == "link_only" { return true }
+        if let m = json["missing"] as? String, !m.isEmpty { return true }
+        let lines = (json["ingredients"] as? [[String: Any]] ?? []).compactMap { $0["text"] as? String }
+        return lines.contains { $0.contains("כמות לא צוינה") || $0.contains("amount not stated") }
+    }
+
     static func extract(_ src: SourceMaterial, key: String, progress: @escaping Importer.Progress) async throws -> Draft {
         var parts: [String] = []
         if let u = src.url { parts.append("Post URL (\(src.platform)): \(u.absoluteString)") }
@@ -194,10 +238,23 @@ enum Claude {
             }
         }
         defer { ticker.cancel() }
-        let json = try await call(key: key, system: extractSystem, content: content, schema: extractSchema,
-                                  webTools: SharedSettings.webSearch && src.platform != "photo")
+        var json = try await call(key: key, system: extractSystem, content: content, schema: extractSchema)
         if (json["is_recipe"] as? Bool) == false {
             throw ImportError.notRecipe((json["not_recipe_reason"] as? String) ?? "")
+        }
+        if SharedSettings.webSearch, src.platform != "photo", needsResearch(json) {
+            // Research is best effort: any failure keeps the first result.
+            var ask = content
+            ask.append(["type": "text", "text": researchAsk])
+            if let notes = try? await research(key: key, system: researchSystem, content: ask),
+               !notes.isEmpty, !notes.contains("NOT_FOUND") {
+                var again = content
+                again.append(["type": "text", "text": "Research notes from the web (the creator's own published recipe; trust the quantities here over guesses):\n\(notes)"])
+                if let better = try? await call(key: key, system: extractSystem, content: again, schema: extractSchema),
+                   (better["is_recipe"] as? Bool) != false {
+                    json = better
+                }
+            }
         }
         return Draft(json: json)
     }
@@ -249,7 +306,7 @@ enum Claude {
         `whole_recipe_tip`: one \(AppLang.isHebrew ? "Hebrew" : "English") sentence with the single most effective change to make this dish healthier without losing what makes it good.
         """
         let json = try await call(key: key, system: subsSystem, content: [["type": "text", "text": text]],
-                                  schema: subsSchema, webTools: false, effort: "low")
+                                  schema: subsSchema, effort: "low")
         let d = try JSONSerialization.data(withJSONObject: json)
         var out = try JSONDecoder().decode(RecipeSubstitutions.self, from: d)
         out.createdAt = .now

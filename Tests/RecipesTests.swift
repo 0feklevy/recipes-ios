@@ -51,6 +51,17 @@ final class QuantityTests: XCTestCase {
         XCTAssertEqual(Quantity.render(IngredientLine("1 cup flour"), factor: 1, system: .metric, hebrew: false).qty, "240 ml")
     }
 
+    func testSmallFractionNeverRoundsUpToOne() {
+        let r = Quantity.render(IngredientLine("¼ tsp salt"), factor: 0.25, system: .original, hebrew: false)
+        XCTAssertNotEqual(r.qty?.split(separator: " ").first, "1")
+        XCTAssertTrue(r.qty?.hasPrefix("⅛") == true || r.qty?.hasPrefix("0.") == true, r.qty ?? "nil")
+    }
+
+    func testZeroServingsIsNil() {
+        var r = Recipe(title: "x"); r.servings = "0"
+        XCTAssertNil(r.baseServings)
+    }
+
     func testTemperature() {
         XCTAssertEqual(Quantity.convertTemperatures("Bake at 350°F", system: .metric), "Bake at 175°C")
         XCTAssertEqual(Quantity.convertTemperatures("Bake at 350°F", system: .original), "Bake at 350°F")
@@ -100,8 +111,53 @@ final class BackupTests: XCTestCase {
         let back = try Backup.read(Data(contentsOf: u))
         XCTAssertEqual(back.recipes.map(\.title), ["סלט"])
         var cur = Library()
-        XCTAssertEqual(Backup.merge(back, into: &cur), 1)
-        XCTAssertEqual(Backup.merge(back, into: &cur), 0)
+        XCTAssertEqual(Backup.restore(back, into: &cur), 1)
+        XCTAssertEqual(Backup.restore(back, into: &cur), 0)
+    }
+
+    func testRestoreReplacesEmptyLibrary() {
+        var incoming = Library()
+        incoming.recipes = [Recipe(id: "a", title: "A")]
+        incoming.grocery = [GroceryItem(text: "2 ביצים", name: "ביצים", aisle: "other")]
+        incoming.plan = [PlanEntry(day: "2026-01-01", meal: "ערב", recipeID: "a")]
+        incoming.pantry = ["שום"]
+        incoming.unitSystem = .metric
+        var cur = Library()
+        XCTAssertEqual(Backup.restore(incoming, into: &cur), 1)
+        XCTAssertEqual(cur.grocery.count, 1)
+        XCTAssertEqual(cur.plan.count, 1)
+        XCTAssertEqual(cur.pantry, ["שום"])
+        XCTAssertEqual(cur.unitSystem, .metric)
+        XCTAssertTrue(cur.seenOnboarding)
+    }
+
+    func testRestoreMergesFolderRecipeIDs() {
+        var cur = Library()
+        cur.recipes = [Recipe(id: "a", title: "A")]
+        cur.folders = [Folder(name: "מרקים", recipeIDs: ["a"])]
+        var incoming = Library()
+        incoming.recipes = [Recipe(id: "a", title: "A"), Recipe(id: "b", title: "B")]
+        incoming.folders = [Folder(name: "מרקים", recipeIDs: ["a", "b"])]
+        XCTAssertEqual(Backup.restore(incoming, into: &cur), 1)
+        XCTAssertEqual(cur.folders.count, 1)
+        XCTAssertEqual(cur.folders[0].recipeIDs, ["a", "b"])
+    }
+
+    func testMediaNameValidation() {
+        XCTAssertTrue(Container.isSafeMediaName("media/abc-1.jpg"))
+        XCTAssertTrue(Container.isSafeMediaName("media/@user.jpg"))
+        XCTAssertFalse(Container.isSafeMediaName("media/../library.json"))
+        XCTAssertFalse(Container.isSafeMediaName("../x.jpg"))
+        XCTAssertFalse(Container.isSafeMediaName("media/a/b.jpg"))
+        XCTAssertNil(Container.mediaURL("/etc/passwd"))
+    }
+
+    func testTolerantDecoding() throws {
+        let json = #"{"recipes":[{"id":"x","title":"t"}],"folders":[{"name":"f"}]}"#
+        let lib = try Container.decoder.decode(Library.self, from: Data(json.utf8))
+        XCTAssertEqual(lib.recipes.first?.title, "t")
+        XCTAssertEqual(lib.folders.first?.name, "f")
+        XCTAssertEqual(lib.unitSystem, .original)
     }
 }
 

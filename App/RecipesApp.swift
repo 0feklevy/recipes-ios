@@ -1,9 +1,15 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct RecipesApp: App {
     @State private var store = Store(demo: ProcessInfo.processInfo.arguments.contains("-demo"))
     @Environment(\.scenePhase) private var phase
+
+    init() {
+        // Cook-mode timers should alert (banner + sound) even while the app is open.
+        UNUserNotificationCenter.current().delegate = TimerNotificationDelegate.shared
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -36,7 +42,7 @@ struct RootView: View {
     @Environment(Store.self) private var store
     @State private var tab: Tab = .home
     @State private var showAdd = false
-    @State private var clipboardURL: URL?
+    @State private var showClipboard = false
     @State private var addPreset: AddPreset?
 
     var body: some View {
@@ -53,11 +59,14 @@ struct RootView: View {
             }
             .tint(.brand)
 
-            if let u = clipboardURL {
-                ClipboardCard(url: u) {
-                    store.enqueue(PendingImport(kind: .url, url: u.absoluteString))
-                    withAnimation { clipboardURL = nil }
-                } close: { withAnimation { clipboardURL = nil } }
+            if showClipboard {
+                ClipboardCard { text in
+                    if let u = HTML.firstURL(in: text, includeSocial: true) ?? URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
+                       u.scheme?.hasPrefix("http") == true, u.host != nil {
+                        store.enqueue(PendingImport(kind: .url, url: u.absoluteString))
+                    }
+                    withAnimation { showClipboard = false }
+                } close: { withAnimation { showClipboard = false } }
                 .padding(.horizontal, 12).padding(.bottom, 58)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -92,19 +101,17 @@ struct RootView: View {
         }
     }
 
-    /// Osta-style "Recipe link found" card when the clipboard holds a link (only checks the pattern, no paste prompt).
+    /// "Recipe link found" card when the clipboard holds a link. Only the pattern is checked here (no paste prompt);
+    /// the content is read only when the user taps the system PasteButton. Shown once per clipboard change.
     private func checkClipboard() {
-        guard UIPasteboard.general.hasURLs || UIPasteboard.general.hasStrings else { return }
-        UIPasteboard.general.detectPatterns(for: [.probableWebURL]) { result in
+        let pb = UIPasteboard.general
+        let count = pb.changeCount
+        guard pb.hasURLs || pb.hasStrings, count != UserDefaults.standard.integer(forKey: "lastClipboardChange") else { return }
+        pb.detectPatterns(for: [.probableWebURL]) { result in
             guard case .success(let set) = result, set.contains(.probableWebURL) else { return }
             Task { @MainActor in
-                guard let s = UIPasteboard.general.string ?? UIPasteboard.general.url?.absoluteString,
-                      let u = URL(string: s.trimmingCharacters(in: .whitespacesAndNewlines)),
-                      ["instagram.com", "tiktok.com", "youtube.com", "youtu.be"].contains(where: { u.host?.contains($0) == true }) || u.pathExtension.isEmpty,
-                      !store.lib.recipes.contains(where: { $0.permalink?.hasPrefix(u.absoluteString.components(separatedBy: "?")[0]) == true }),
-                      UserDefaults.standard.string(forKey: "lastClipboard") != u.absoluteString else { return }
-                UserDefaults.standard.set(u.absoluteString, forKey: "lastClipboard")
-                withAnimation(.spring) { clipboardURL = u }
+                UserDefaults.standard.set(count, forKey: "lastClipboardChange")
+                withAnimation(.spring) { showClipboard = true }
             }
         }
     }
@@ -122,21 +129,29 @@ struct RootView: View {
 enum AddPreset: Hashable { case link, text, photo, manual }
 
 struct ClipboardCard: View {
-    var url: URL
-    var paste: () -> Void
+    var paste: (String) -> Void
     var close: () -> Void
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("נמצא קישור למתכון").font(.app(15, .semibold)).foregroundStyle(Color.ink)
-                Text(url.absoluteString).font(.app(12)).foregroundStyle(Color.ink2).lineLimit(2).environment(\.layoutDirection, .leftToRight)
+                Text("הדביקו כדי לייבא אותו").font(.app(12)).foregroundStyle(Color.ink2).lineLimit(2)
             }
             Spacer(minLength: 4)
-            Button(action: paste) { CapsuleLabel(title: "ייבוא", kind: .brand, height: 38, full: false) }
+            PasteButton(payloadType: String.self) { strings in if let s = strings.first { paste(s) } }
+                .labelStyle(.titleAndIcon).buttonBorderShape(.capsule).tint(Color.brand)
             Button(action: close) { Image(systemName: "xmark").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.ink2).padding(6) }
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 18).fill(.white))
         .shadow(color: .black.opacity(0.14), radius: 16, y: 6)
+    }
+}
+
+final class TimerNotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = TimerNotificationDelegate()
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .sound])
     }
 }

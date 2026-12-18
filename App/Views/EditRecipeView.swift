@@ -18,7 +18,8 @@ struct EditRecipeView: View {
     @State private var tags = ""
     @State private var link = ""
     @State private var image: String?
-    @State private var newImage: UIImage?
+    @State private var newImage: UIImage?       // preview, built from the already downscaled data
+    @State private var newImageData: Data?
     @State private var pick: PhotosPickerItem?
     @State private var confirmDiscard = false
 
@@ -47,7 +48,13 @@ struct EditRecipeView: View {
                 VStack(alignment: .leading, spacing: 22) {
                     PhotosPicker(selection: $pick, matching: .images) { cover }
                         .onChange(of: pick) { _, it in
-                            Task { if let d = try? await it?.loadTransferable(type: Data.self), let i = UIImage(data: d) { newImage = i } }
+                            Task {
+                                guard let d = try? await it?.loadTransferable(type: Data.self) else { return }
+                                // Downscale off the main thread; the full-size bitmap is never decoded.
+                                let small = await Task.detached(priority: .userInitiated) { Importer.downscale(d, max: 1200) }.value
+                                newImageData = small
+                                newImage = UIImage(data: small)
+                            }
                         }
 
                     field("שם המתכון") {
@@ -145,8 +152,8 @@ struct EditRecipeView: View {
         r.tags = tags.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         let l = link.trimmingCharacters(in: .whitespaces)
         if !l.isEmpty { if r.origin == "manual" { r.externalURL = l } else if r.permalink == nil { r.externalURL = l } }
-        if let i = newImage, let d = i.jpegData(compressionQuality: 0.9) {
-            r.image = Container.saveMedia(Importer.downscale(d, max: 1200), name: "\(r.id)-\(Int(Date().timeIntervalSince1970)).jpg")
+        if let d = newImageData {
+            r.image = Container.saveMedia(d, name: "\(r.id)-\(Int(Date().timeIntervalSince1970)).jpg")
         }
         r.completeness = r.ingredients.isEmpty || r.steps.isEmpty ? "partial" : "full"
         r.isRecipe = true

@@ -212,7 +212,7 @@ struct RecipeDetailView: View {
         if let p = r.prepMinutes { parts.append(String(localized: "הכנה: \(minutesText(p))")) }
         if let c = r.cookMinutes { parts.append(String(localized: "בישול: \(minutesText(c))")) }
         if parts.isEmpty, let t = r.totalMinutes { parts.append(String(localized: "זמן: \(minutesText(t))")) }
-        if let d = r.nutrition?.difficulty { parts.append(d) }
+        if let d = r.nutrition?.difficulty { parts.append(String(localized: String.LocalizationValue(d))) }
         if let k = r.nutrition?.per_serving?.kcal { parts.append(String(localized: "\(Int(k)) קק״ל למנה")) }
         return HStack(spacing: 8) {
             ForEach(Array(parts.enumerated()), id: \.offset) { i, p in

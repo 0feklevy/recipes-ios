@@ -6,6 +6,8 @@ import UniformTypeIdentifiers
 /// exist) extracts the recipe right here so it is ready when the app opens. The app picks up anything unfinished.
 final class ShareViewController: UIViewController {
     private let model = ShareModel()
+    private var work: Task<Void, Never>?
+    private static let leaseSeconds: TimeInterval = 600
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -22,15 +24,29 @@ final class ShareViewController: UIViewController {
             host.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
         host.didMove(toParent: self)
-        Task { await collect() }
+        work = Task { await collect() }
     }
 
     private func finish() {
+        work?.cancel()
         // Closed mid-extraction: hand the item back to the app right away instead of waiting for the lease.
-        if case .working = model.state, let id = model.itemID {
-            Container.updateQueue { q in if let i = q.firstIndex(where: { $0.id == id }) { q[i].status = .queued; q[i].leaseUntil = nil } }
+        if let id = model.itemID {
+            Container.updateQueue { q in
+                if let i = q.firstIndex(where: { $0.id == id }), q[i].status == .working, q[i].leaseOwner == "ext" {
+                    q[i].status = .queued; q[i].leaseUntil = nil; q[i].leaseOwner = nil
+                }
+            }
         }
         extensionContext?.completeRequest(returningItems: nil)
+    }
+
+    /// Gives the item back to the app, but only while the extension still owns the lease.
+    private static func release(_ id: String) {
+        Container.updateQueue { q in
+            if let i = q.firstIndex(where: { $0.id == id }), q[i].leaseOwner == "ext" {
+                q[i].status = .queued; q[i].leaseUntil = nil; q[i].leaseOwner = nil
+            }
+        }
     }
 
     private func collect() async {
@@ -43,9 +59,9 @@ final class ShareViewController: UIViewController {
                let u = try? await p.loadItem(forTypeIdentifier: UTType.url.identifier) as? URL, u.scheme?.hasPrefix("http") == true {
                 url = u
             } else if p.hasItemConformingToTypeIdentifier(UTType.image.identifier), images.count < 4 {
-                if let d = await Self.imageData(p) {
+                if let d = await Self.scaledImage(p, max: 2000) {
                     let name = UUID().uuidString + ".jpg"
-                    try? Importer.downscale(d, max: 2000).write(to: Container.inboxImages.appendingPathComponent(name), options: .atomic)
+                    try? d.write(to: Container.inboxImages.appendingPathComponent(name), options: .atomic)
                     images.append(name)
                 }
             } else if text == nil, p.hasItemConformingToTypeIdentifier(UTType.plainText.identifier),
@@ -53,7 +69,7 @@ final class ShareViewController: UIViewController {
                 text = t
             }
         }
-        if url == nil, let t = text, let u = HTML.firstURL(in: t) { url = u }
+        if url == nil, let t = text, let u = HTML.firstURL(in: t, includeSocial: true) { url = u }
 
         let item: PendingImport
         if let u = url { item = PendingImport(kind: .url, url: u.absoluteString, text: text) }
@@ -63,12 +79,13 @@ final class ShareViewController: UIViewController {
 
         var queued = item
         queued.status = .working
-        queued.leaseUntil = Date().addingTimeInterval(120)
+        queued.leaseUntil = Date().addingTimeInterval(Self.leaseSeconds)
+        queued.leaseOwner = "ext"
         Container.enqueue(queued)
         await MainActor.run { model.itemID = item.id; model.state = .saved }
 
         guard SharedSettings.aiConsent, Secrets.claudeKey?.isEmpty == false else {
-            Container.updateQueue { q in if let i = q.firstIndex(where: { $0.id == item.id }) { q[i].status = .queued; q[i].leaseUntil = nil } }
+            Self.release(item.id)
             await MainActor.run { model.state = .savedOnly }
             return
         }
@@ -79,14 +96,37 @@ final class ShareViewController: UIViewController {
                 Task { @MainActor in self.model.state = .working(stage) }
                 Container.updateQueue { q in if let i = q.firstIndex(where: { $0.id == id }) { q[i].stage = stage } }
             }
+            // Deliver only if the lease is still ours (the app may have taken the item over after a timeout).
+            var mine = false
+            Container.updateQueue { q in
+                if let i = q.firstIndex(where: { $0.id == id }) { mine = Container.holdsLease(q[i], owner: "ext") }
+            }
+            guard mine, !Task.isCancelled else {
+                Self.release(id)
+                await MainActor.run { model.state = .savedOnly }
+                return
+            }
             Container.deliver(r)
             Container.updateQueue { q in q.removeAll { $0.id == id } }
             await MainActor.run { model.state = .done(r.title) }
         } catch {
             // Leave it queued so the app retries it with a fresh lease.
-            Container.updateQueue { q in if let i = q.firstIndex(where: { $0.id == item.id }) { q[i].status = .queued; q[i].leaseUntil = nil } }
+            Self.release(item.id)
             await MainActor.run { model.state = .savedOnly }
         }
+    }
+
+    /// Loads an image as a file (no full-size Data in memory) and downscales it with ImageIO.
+    private static func scaledImage(_ p: NSItemProvider, max: CGFloat) async -> Data? {
+        let viaFile: Data? = await withCheckedContinuation { c in
+            p.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
+                // The file is only valid inside this callback.
+                c.resume(returning: url.flatMap { Importer.downscale(fileAt: $0, max: max) })
+            }
+        }
+        if let viaFile { return viaFile }
+        guard let d = await imageData(p) else { return nil }
+        return Importer.downscale(d, max: max)
     }
 
     private static func imageData(_ p: NSItemProvider) async -> Data? {

@@ -44,7 +44,7 @@ struct OnboardingView: View {
             let ok = u.startAccessingSecurityScopedResource()
             defer { if ok { u.stopAccessingSecurityScopedResource() } }
             if let d = try? Data(contentsOf: u), let l = try? Backup.read(d) {
-                let n = Backup.merge(l, into: &store.lib)
+                let n = Backup.restore(l, into: &store.lib)
                 store.showToast("נוספו \(n) מתכונים")
                 finish()
             } else { store.showToast("הקובץ לא נקרא") }

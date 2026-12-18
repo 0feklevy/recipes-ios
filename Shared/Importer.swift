@@ -1,5 +1,6 @@
 import Foundation
-import UIKit
+import ImageIO
+import UniformTypeIdentifiers
 
 // MARK: - HTML helpers
 
@@ -69,11 +70,14 @@ enum HTML {
         return nil
     }
 
-    static func firstURL(in text: String) -> URL? {
+    /// First link in `text`. By default social-media links are skipped (a caption's link is the recipe site);
+    /// pass `includeSocial: true` for pasted / shared text, where an Instagram or TikTok link is the post itself.
+    static func firstURL(in text: String, includeSocial: Bool = false) -> URL? {
         let det = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
         let ms = det?.matches(in: text, range: NSRange(text.startIndex..., in: text)) ?? []
         return ms.compactMap { $0.url }.first { u in
             let h = u.host ?? ""
+            if includeSocial { return !h.contains("linktr.ee") }
             return !h.contains("instagram.com") && !h.contains("tiktok.com") && !h.contains("linktr.ee")
         }
     }
@@ -96,7 +100,7 @@ struct SourceMaterial {
 }
 
 enum ImportError: LocalizedError {
-    case noKey, noConsent, notRecipe(String), network(String), api(String), parse
+    case noKey, noConsent, notRecipe(String), network(String), api(String), parse, truncated
     var errorDescription: String? {
         switch self {
         case .noConsent: return String(localized: "כדי לחלץ מתכונים צריך לאשר שליחת התוכן ל-Claude (בהגדרות).")
@@ -105,6 +109,7 @@ enum ImportError: LocalizedError {
         case .network(let m): return String(localized: "בעיית רשת: \(m)")
         case .api(let m): return String(localized: "שגיאה מ-Claude: \(m)")
         case .parse: return String(localized: "לא הצלחתי לקרוא את התשובה. נסה שוב.")
+        case .truncated: return String(localized: "התשובה נחתכה כי המתכון ארוך מדי. נסה שוב או שתף חלק קצר יותר.")
         }
     }
 }
@@ -144,7 +149,7 @@ struct Importer {
             src = try await gather(url)
         case .text:
             src.caption = item.text
-            if let t = item.text, let u = HTML.firstURL(in: t) ?? URL(string: t.trimmingCharacters(in: .whitespacesAndNewlines)), u.scheme?.hasPrefix("http") == true, t.count < 400 {
+            if let t = item.text, let u = HTML.firstURL(in: t, includeSocial: true) ?? URL(string: t.trimmingCharacters(in: .whitespacesAndNewlines)), u.scheme?.hasPrefix("http") == true, t.count < 400 {
                 progress(String(localized: "קורא את הקישור…"), 0.12)
                 src = (try? await gather(u)) ?? src
                 if src.caption == nil { src.caption = t }
@@ -234,12 +239,38 @@ struct Importer {
         return s
     }
 
+    /// Downscales with ImageIO (never decodes the full bitmap) and re-encodes as JPEG 0.8. Returns the input if it cannot be decoded.
     static func downscale(_ data: Data, max: CGFloat) -> Data {
-        guard let img = UIImage(data: data) else { return data }
-        let scale = min(1, max / Swift.max(img.size.width, img.size.height))
-        let size = CGSize(width: (img.size.width * scale).rounded(), height: (img.size.height * scale).rounded())
-        let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1
-        let out = UIGraphicsImageRenderer(size: size, format: fmt).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) }
-        return out.jpegData(compressionQuality: 0.8) ?? data
+        let opts: [CFString: Any] = [kCGImageSourceShouldCache: false]
+        guard let src = CGImageSourceCreateWithData(data as CFData, opts as CFDictionary) else { return data }
+        return thumbnailJPEG(src, max: max) ?? data
+    }
+
+    /// Same as `downscale(_:max:)` but reads straight from a file, so a 48 MP original is never held in memory.
+    static func downscale(fileAt url: URL, max: CGFloat) -> Data? {
+        let opts: [CFString: Any] = [kCGImageSourceShouldCache: false]
+        guard let src = CGImageSourceCreateWithURL(url as CFURL, opts as CFDictionary) else { return nil }
+        return thumbnailJPEG(src, max: max)
+    }
+
+    private static func thumbnailJPEG(_ src: CGImageSource, max: CGFloat) -> Data? {
+        // Never upscale: the thumbnail API would stretch a small image to the max size.
+        var longest = max
+        if let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
+           let w = props[kCGImagePropertyPixelWidth] as? CGFloat, let h = props[kCGImagePropertyPixelHeight] as? CGFloat {
+            longest = Swift.min(max, Swift.max(w, h))
+        }
+        let thumbOpts: [CFString: Any] = [
+            kCGImageSourceThumbnailMaxPixelSize: longest,
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+        ]
+        guard let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, thumbOpts as CFDictionary) else { return nil }
+        let out = NSMutableData()
+        guard let dest = CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(dest, cg, [kCGImageDestinationLossyCompressionQuality: 0.8] as CFDictionary)
+        guard CGImageDestinationFinalize(dest) else { return nil }
+        return out as Data
     }
 }

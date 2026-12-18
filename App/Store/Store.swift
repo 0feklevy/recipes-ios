@@ -13,6 +13,21 @@ struct Library: Codable {
     var unitSystem: UnitSystem = .original
     var seenOnboarding = false
     var recentSearches: [String] = []
+
+    init() {}
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = try c.decodeIfPresent(Int.self, forKey: .version) ?? 1
+        recipes = try c.decodeIfPresent([Recipe].self, forKey: .recipes) ?? []
+        folders = try c.decodeIfPresent([Folder].self, forKey: .folders) ?? []
+        grocery = try c.decodeIfPresent([GroceryItem].self, forKey: .grocery) ?? []
+        groceryRecipeIDs = try c.decodeIfPresent([String].self, forKey: .groceryRecipeIDs) ?? []
+        plan = try c.decodeIfPresent([PlanEntry].self, forKey: .plan) ?? []
+        pantry = try c.decodeIfPresent([String].self, forKey: .pantry) ?? []
+        unitSystem = try c.decodeIfPresent(UnitSystem.self, forKey: .unitSystem) ?? .original
+        seenOnboarding = try c.decodeIfPresent(Bool.self, forKey: .seenOnboarding) ?? false
+        recentSearches = try c.decodeIfPresent([String].self, forKey: .recentSearches) ?? []
+    }
 }
 
 @MainActor
@@ -25,8 +40,18 @@ final class Store {
     private var processing = Set<String>()
 
     init(demo: Bool = false) {
+        let fm = FileManager.default
         if !demo, let l = Container.read(Library.self, from: Container.library) {
             lib = l
+        } else if !demo, fm.fileExists(atPath: Container.library.path) {
+            // The file exists but could not be decoded: keep it aside (never delete) and start fresh.
+            let stamp = Int(Date().timeIntervalSince1970)
+            let dest = Container.root.appendingPathComponent("library.corrupt-\(stamp).json")
+            try? fm.moveItem(at: Container.library, to: dest)
+            lib = Library()
+            lib.seenOnboarding = true
+            saveNow()
+            showToast("הספרייה לא נקראה. שמרתי עותק של הקובץ ופתחתי ספרייה ריקה.")
         } else {
             lib = Library()
             if demo {
@@ -100,7 +125,13 @@ final class Store {
     }
     func add(_ r: Recipe) { lib.recipes.insert(r, at: 0); save() }
     func delete(_ id: String) {
+        let gone = lib.recipes.first { $0.id == id }
         lib.recipes.removeAll { $0.id == id }
+        // Remove the recipe's media unless another recipe still uses the same file.
+        let used = Set(lib.recipes.flatMap { [$0.image, $0.avatar] }.compactMap { $0 })
+        for name in [gone?.image, gone?.avatar].compactMap({ $0 }) where !used.contains(name) {
+            if let u = Container.mediaURL(name) { try? FileManager.default.removeItem(at: u) }
+        }
         for i in lib.folders.indices { lib.folders[i].recipeIDs.removeAll { $0 == id } }
         lib.plan.removeAll { $0.recipeID == id }
         lib.groceryRecipeIDs.removeAll { $0 == id }
@@ -175,7 +206,7 @@ final class Store {
 
     func retry(_ id: String) {
         Container.updateQueue { q in
-            if let i = q.firstIndex(where: { $0.id == id }) { q[i].status = .queued; q[i].error = nil; q[i].leaseUntil = nil }
+            if let i = q.firstIndex(where: { $0.id == id }) { q[i].status = .queued; q[i].error = nil; q[i].leaseUntil = nil; q[i].leaseOwner = nil }
         }
         refreshFromShared(); processQueue()
     }
@@ -185,16 +216,25 @@ final class Store {
         refreshFromShared()
     }
 
-    /// Runs queued imports (from the share extension or in-app). A lease stops the extension and app racing on one item.
+    /// Runs queued imports (from the share extension or in-app). A lease stops the extension and app racing on one item;
+    /// the claim is a compare-and-set inside one coordinated queue write.
     func processQueue() {
         refreshFromShared()
-        let now = Date()
-        for item in queue where (item.status == .queued || (item.status == .working && (item.leaseUntil ?? .distantPast) < now))
-            && !processing.contains(item.id) {
-            processing.insert(item.id)
+        for item in queue where (item.status == .queued || item.status == .working) && !processing.contains(item.id) {
+            var claimed = false
             Container.updateQueue { q in
-                if let i = q.firstIndex(where: { $0.id == item.id }) { q[i].status = .working; q[i].leaseUntil = now.addingTimeInterval(300) }
+                guard let i = q.firstIndex(where: { $0.id == item.id }) else { return }
+                let now = Date()
+                let expired = q[i].status == .working && (q[i].leaseUntil ?? .distantPast) < now
+                if q[i].status == .queued || expired {
+                    q[i].status = .working
+                    q[i].leaseUntil = now.addingTimeInterval(600)
+                    q[i].leaseOwner = "app"
+                    claimed = true
+                }
             }
+            guard claimed else { continue }
+            processing.insert(item.id)
             Task { await run(item) }
         }
         refreshFromShared()
@@ -205,17 +245,32 @@ final class Store {
         do {
             let r = try await Importer.run(item) { stage, _ in
                 Task { @MainActor in
-                    Container.updateQueue { q in if let i = q.firstIndex(where: { $0.id == id }) { q[i].stage = stage } }
+                    Container.updateQueue { q in
+                        if let i = q.firstIndex(where: { $0.id == id }) {
+                            q[i].stage = stage
+                            if q[i].leaseOwner == "app" { q[i].leaseUntil = Date().addingTimeInterval(600) }
+                        }
+                    }
                     self.refreshFromShared()
                 }
             }
-            add(r)
-            Container.updateQueue { q in q.removeAll { $0.id == id } }
-            showToast("המתכון נשמר: \(r.title)")
-            lastImported = r.id
+            // Drop the result if the item was dismissed or taken over by the extension meanwhile.
+            var mine = false
+            Container.updateQueue { q in
+                if let i = q.firstIndex(where: { $0.id == id }) { mine = Container.holdsLease(q[i], owner: "app") }
+            }
+            if mine {
+                add(r)
+                saveNow()
+                Container.updateQueue { q in q.removeAll { $0.id == id } }
+                showToast("המתכון נשמר: \(r.title)")
+                lastImported = r.id
+            }
         } catch {
             Container.updateQueue { q in
-                if let i = q.firstIndex(where: { $0.id == id }) { q[i].status = .failed; q[i].error = error.localizedDescription }
+                if let i = q.firstIndex(where: { $0.id == id }), q[i].leaseOwner == "app" {
+                    q[i].status = .failed; q[i].error = error.localizedDescription; q[i].leaseUntil = nil; q[i].leaseOwner = nil
+                }
             }
         }
         processing.remove(id)

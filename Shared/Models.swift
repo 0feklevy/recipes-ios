@@ -75,9 +75,44 @@ struct Recipe: Codable, Identifiable, Hashable {
         self.createdAt = createdAt; self.rating = nil; self.favorite = false; self.cookedCount = 0
     }
 
+    // Tolerant decoding: any missing key falls back to its default, so older / partial files still load.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        title = try c.decodeIfPresent(String.self, forKey: .title) ?? ""
+        titleOriginal = try c.decodeIfPresent(String.self, forKey: .titleOriginal)
+        author = try c.decodeIfPresent(String.self, forKey: .author)
+        permalink = try c.decodeIfPresent(String.self, forKey: .permalink)
+        externalURL = try c.decodeIfPresent(String.self, forKey: .externalURL)
+        category = try c.decodeIfPresent(String.self, forKey: .category) ?? "אחר"
+        tags = try c.decodeIfPresent([String].self, forKey: .tags) ?? []
+        timeMinutes = try c.decodeIfPresent(Int.self, forKey: .timeMinutes)
+        prepMinutes = try c.decodeIfPresent(Int.self, forKey: .prepMinutes)
+        cookMinutes = try c.decodeIfPresent(Int.self, forKey: .cookMinutes)
+        servings = try c.decodeIfPresent(String.self, forKey: .servings)
+        ingredients = try c.decodeIfPresent([String].self, forKey: .ingredients) ?? []
+        steps = try c.decodeIfPresent([String].self, forKey: .steps) ?? []
+        notes = try c.decodeIfPresent(String.self, forKey: .notes)
+        missing = try c.decodeIfPresent(String.self, forKey: .missing)
+        summary = try c.decodeIfPresent(String.self, forKey: .summary)
+        completeness = try c.decodeIfPresent(String.self, forKey: .completeness) ?? "full"
+        isRecipe = try c.decodeIfPresent(Bool.self, forKey: .isRecipe) ?? true
+        origin = try c.decodeIfPresent(String.self, forKey: .origin) ?? "manual"
+        image = try c.decodeIfPresent(String.self, forKey: .image)
+        avatar = try c.decodeIfPresent(String.self, forKey: .avatar)
+        nutrition = try c.decodeIfPresent(Nutrition.self, forKey: .nutrition)
+        createdAt = try c.decodeIfPresent(Date.self, forKey: .createdAt) ?? .now
+        rating = try c.decodeIfPresent(Int.self, forKey: .rating)
+        favorite = try c.decodeIfPresent(Bool.self, forKey: .favorite) ?? false
+        cookedCount = try c.decodeIfPresent(Int.self, forKey: .cookedCount) ?? 0
+        lastCooked = try c.decodeIfPresent(Date.self, forKey: .lastCooked)
+        personalNote = try c.decodeIfPresent(String.self, forKey: .personalNote)
+        substitutions = try c.decodeIfPresent(RecipeSubstitutions.self, forKey: .substitutions)
+    }
+
     /// Number of servings as a number, parsed from "4 מנות", "2-3", nil if unknown.
     var baseServings: Double? {
-        if let s = servings, let n = Self.firstNumber(in: s) { return n }
+        if let s = servings, let n = Self.firstNumber(in: s), n > 0 { return n }
         if let n = nutrition?.servings_used, n > 0 { return n }
         return nil
     }
@@ -144,6 +179,17 @@ struct Folder: Codable, Identifiable, Hashable {
     var name: String
     var recipeIDs: [String] = []
     var createdAt: Date = .now
+
+    init(id: String = UUID().uuidString, name: String, recipeIDs: [String] = [], createdAt: Date = .now) {
+        self.id = id; self.name = name; self.recipeIDs = recipeIDs; self.createdAt = createdAt
+    }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
+        recipeIDs = try c.decodeIfPresent([String].self, forKey: .recipeIDs) ?? []
+        createdAt = try c.decodeIfPresent(Date.self, forKey: .createdAt) ?? .now
+    }
 }
 
 struct GroceryItem: Codable, Identifiable, Hashable {
@@ -156,6 +202,24 @@ struct GroceryItem: Codable, Identifiable, Hashable {
     var recipeID: String?
     var checked: Bool = false
     var addedAt: Date = .now
+
+    init(id: String = UUID().uuidString, text: String, name: String, quantity: String? = nil, aisle: String,
+         ingredientID: String? = nil, recipeID: String? = nil, checked: Bool = false, addedAt: Date = .now) {
+        self.id = id; self.text = text; self.name = name; self.quantity = quantity; self.aisle = aisle
+        self.ingredientID = ingredientID; self.recipeID = recipeID; self.checked = checked; self.addedAt = addedAt
+    }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        text = try c.decodeIfPresent(String.self, forKey: .text) ?? ""
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? text
+        quantity = try c.decodeIfPresent(String.self, forKey: .quantity)
+        aisle = try c.decodeIfPresent(String.self, forKey: .aisle) ?? "other"
+        ingredientID = try c.decodeIfPresent(String.self, forKey: .ingredientID)
+        recipeID = try c.decodeIfPresent(String.self, forKey: .recipeID)
+        checked = try c.decodeIfPresent(Bool.self, forKey: .checked) ?? false
+        addedAt = try c.decodeIfPresent(Date.self, forKey: .addedAt) ?? .now
+    }
 }
 
 struct PlanEntry: Codable, Identifiable, Hashable {
@@ -163,6 +227,17 @@ struct PlanEntry: Codable, Identifiable, Hashable {
     var day: String             // yyyy-MM-dd
     var meal: String            // בוקר / צהריים / ערב
     var recipeID: String
+
+    init(id: String = UUID().uuidString, day: String, meal: String, recipeID: String) {
+        self.id = id; self.day = day; self.meal = meal; self.recipeID = recipeID
+    }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        day = try c.decodeIfPresent(String.self, forKey: .day) ?? ""
+        meal = try c.decodeIfPresent(String.self, forKey: .meal) ?? "ערב"
+        recipeID = try c.decodeIfPresent(String.self, forKey: .recipeID) ?? ""
+    }
 }
 
 // MARK: - Import queue (written by the share extension, processed by app or extension)
@@ -183,4 +258,26 @@ struct PendingImport: Codable, Identifiable, Hashable {
     var leaseUntil: Date?
     var previewImage: String?       // thumbnail fetched early, for the placeholder card
     var previewTitle: String?
+    var leaseOwner: String?         // "app" or "ext": who holds the lease
+
+    init(id: String = UUID().uuidString, kind: Kind, url: String? = nil, text: String? = nil, imageFiles: [String] = []) {
+        self.id = id; self.kind = kind; self.url = url; self.text = text; self.imageFiles = imageFiles
+    }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        kind = try c.decodeIfPresent(Kind.self, forKey: .kind) ?? .text
+        url = try c.decodeIfPresent(String.self, forKey: .url)
+        text = try c.decodeIfPresent(String.self, forKey: .text)
+        imageFiles = try c.decodeIfPresent([String].self, forKey: .imageFiles) ?? []
+        status = try c.decodeIfPresent(Status.self, forKey: .status) ?? .queued
+        stage = try c.decodeIfPresent(String.self, forKey: .stage)
+        error = try c.decodeIfPresent(String.self, forKey: .error)
+        resultRecipeID = try c.decodeIfPresent(String.self, forKey: .resultRecipeID)
+        createdAt = try c.decodeIfPresent(Date.self, forKey: .createdAt) ?? .now
+        leaseUntil = try c.decodeIfPresent(Date.self, forKey: .leaseUntil)
+        previewImage = try c.decodeIfPresent(String.self, forKey: .previewImage)
+        previewTitle = try c.decodeIfPresent(String.self, forKey: .previewTitle)
+        leaseOwner = try c.decodeIfPresent(String.self, forKey: .leaseOwner)
+    }
 }

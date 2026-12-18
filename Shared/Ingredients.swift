@@ -189,17 +189,19 @@ enum UnitSystem: String, CaseIterable, Codable { case original, metric, us
 
 enum Quantity {
     static func format(_ v: Double, fractions: Bool) -> String {
+        guard v.isFinite, v > 0 else { return "" }
         if fractions {
             let whole = floor(v), frac = v - whole
             let table: [(Double, String)] = [(0, ""), (0.125, "⅛"), (0.25, "¼"), (1.0/3, "⅓"), (0.5, "½"), (2.0/3, "⅔"), (0.75, "¾"), (1, "")]
             let best = table.min { abs($0.0 - frac) < abs($1.0 - frac) }!
             let w = Int(whole) + (best.0 == 1 ? 1 : 0)
-            if best.1.isEmpty { return "\(w == 0 && v > 0 ? 1 : w)" }
+            if w == 0 && best.1.isEmpty { return "⅛" }   // never round a small amount up to 1 (or down to 0)
+            if best.1.isEmpty { return "\(w)" }
             return w == 0 ? best.1 : "\(w)\(best.1)"
         }
         if v >= 100 { return String(Int((v / 5).rounded() * 5)) }
         if v >= 10 { return String(Int(v.rounded())) }
-        let r = (v * 10).rounded() / 10
+        let r = max((v * 10).rounded() / 10, 0.1)
         return r == floor(r) ? String(Int(r)) : String(r)
     }
 

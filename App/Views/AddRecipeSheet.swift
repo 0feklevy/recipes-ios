@@ -92,24 +92,36 @@ struct AddRecipeSheet: View {
     }
 
     private func importPhotos(_ items: [PhotosPickerItem]) async {
-        var imgs: [UIImage] = []
-        for it in items { if let d = try? await it.loadTransferable(type: Data.self), let i = UIImage(data: d) { imgs.append(i) } }
+        var raws: [Data] = []
+        for it in items { if let d = try? await it.loadTransferable(type: Data.self) { raws.append(d) } }
         photos = []
-        if !imgs.isEmpty { enqueueImages(imgs) }
+        guard !raws.isEmpty else { return }
+        // Downscale straight from the data, off the main thread.
+        let names = await Task.detached(priority: .userInitiated) { raws.compactMap { Self.writeInboxImage($0) } }.value
+        finishImages(names)
     }
 
     private func enqueueImages(_ imgs: [UIImage]) {
-        let names: [String] = imgs.compactMap { img in
-            guard let raw = img.jpegData(compressionQuality: 0.9) else { return nil }
-            let d = Importer.downscale(raw, max: 2000)
-            let n = UUID().uuidString + ".jpg"
-            try? d.write(to: Container.inboxImages.appendingPathComponent(n), options: .atomic)
-            return n
+        Task {
+            let names = await Task.detached(priority: .userInitiated) {
+                imgs.compactMap { img in img.jpegData(compressionQuality: 0.9).flatMap { Self.writeInboxImage($0) } }
+            }.value
+            finishImages(names)
         }
+    }
+
+    private func finishImages(_ names: [String]) {
         guard !names.isEmpty else { return }
         store.enqueue(PendingImport(kind: .images, imageFiles: names))
         store.showToast("מחלצים את המתכון מהתמונה…")
         dismiss()
+    }
+
+    private nonisolated static func writeInboxImage(_ raw: Data) -> String? {
+        let d = Importer.downscale(raw, max: 2000)
+        let n = UUID().uuidString + ".jpg"
+        do { try d.write(to: Container.inboxImages.appendingPathComponent(n), options: .atomic) } catch { return nil }
+        return n
     }
 }
 
@@ -128,17 +140,18 @@ struct LinkImportSheet: View {
             HStack(spacing: 8) {
                 TextField("https://", text: $text).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                     .environment(\.layoutDirection, .leftToRight).focused($focused)
-                Button("הדבקה") { text = UIPasteboard.general.string ?? text }.font(.app(14, .semibold)).foregroundStyle(Color.brand)
+                PasteButton(payloadType: String.self) { strings in if let s = strings.first { text = s } }
+                    .labelStyle(.titleOnly).buttonBorderShape(.capsule).tint(Color.brand).controlSize(.small)
             }
             .padding(.horizontal, 16).frame(height: 52).background(Capsule().fill(Color.field))
             Spacer()
             Button { save() } label: { CapsuleLabel(title: "שמירת המתכון", kind: valid ? .dark : .tint) }.disabled(!valid)
         }
         .padding(.horizontal, 20).padding(.bottom, 16)
-        .onAppear { focused = true; if let s = UIPasteboard.general.string, s.hasPrefix("http") { text = s } }
+        .onAppear { focused = true }
     }
     private var url: URL? {
-        guard let u = HTML.firstURL(in: text) ?? URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
+        guard let u = HTML.firstURL(in: text, includeSocial: true) ?? URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
               u.scheme?.hasPrefix("http") == true, u.host != nil else { return nil }
         return u
     }
@@ -172,7 +185,10 @@ struct TextImportSheet: View {
             .navigationTitle("ייבוא מטקסט").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark") }.tint(Color.ink) }
-                ToolbarItem(placement: .primaryAction) { Button("הדבקה") { text = UIPasteboard.general.string ?? text }.tint(Color.brand) }
+                ToolbarItem(placement: .primaryAction) {
+                    PasteButton(payloadType: String.self) { strings in if let s = strings.first { text = s } }
+                        .labelStyle(.titleOnly).tint(Color.brand)
+                }
             }
         }
     }

@@ -4035,6 +4035,72 @@
           }
         }
       }
+    },
+    "קל": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easy"
+          }
+        }
+      }
+    },
+    "בינוני": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        }
+      }
+    },
+    "מאתגר": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Challenging"
+          }
+        }
+      }
+    },
+    "הספרייה לא נקראה. שמרתי עותק של הקובץ ופתחתי ספרייה ריקה.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your library could not be read. A copy of the file was kept and a new empty library was opened."
+          }
+        }
+      }
+    },
+    "התשובה נחתכה כי המתכון ארוך מדי. נסה שוב או שתף חלק קצר יותר.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The answer was cut off because the recipe is too long. Try again or share a shorter part."
+          }
+        }
+      }
+    },
+    "הדביקו כדי לייבא אותו": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste to import it"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -56,6 +56,11 @@ enum Container {
 
     // MARK: queue
 
+    /// True while `item` is leased to `owner` and the lease has not expired.
+    static func holdsLease(_ item: PendingImport, owner: String, now: Date = .now) -> Bool {
+        item.status == .working && item.leaseOwner == owner && (item.leaseUntil ?? .distantPast) > now
+    }
+
     static func loadQueue() -> [PendingImport] { read([PendingImport].self, from: queueURL) ?? [] }
 
     /// Read-modify-write the queue under one coordinated write.
@@ -63,13 +68,29 @@ enum Container {
         var err: NSError?
         NSFileCoordinator().coordinate(writingItemAt: queueURL, options: .forMerging, error: &err) { u in
             var q: [PendingImport] = []
-            if let d = try? Data(contentsOf: u) { q = (try? decoder.decode([PendingImport].self, from: d)) ?? [] }
+            if let d = try? Data(contentsOf: u) {
+                // Unreadable queue: never write [] over it.
+                guard let decoded = try? decoder.decode([PendingImport].self, from: d) else { return }
+                q = decoded
+            }
             change(&q)
             if let data = try? encoder.encode(q) { try? data.write(to: u, options: .atomic) }
         }
     }
 
     static func enqueue(_ item: PendingImport) { updateQueue { $0.append(item) } }
+
+    /// Reset: removes imported media, pending inbox files and the import queue.
+    static func clearImportData() {
+        let fm = FileManager.default
+        for d in [media, inbox, inboxImages] {
+            for f in (try? fm.contentsOfDirectory(at: d, includingPropertiesForKeys: nil)) ?? [] { try? fm.removeItem(at: f) }
+        }
+        var err: NSError?
+        NSFileCoordinator().coordinate(writingItemAt: queueURL, options: .forDeleting, error: &err) { u in
+            try? fm.removeItem(at: u)
+        }
+    }
 
     // MARK: inbox (recipes finished by the extension)
 
@@ -81,8 +102,13 @@ enum Container {
         let files = (try? FileManager.default.contentsOfDirectory(at: inbox, includingPropertiesForKeys: nil)) ?? []
         var out: [Recipe] = []
         for f in files where f.pathExtension == "json" {
-            if let r = read(Recipe.self, from: f) { out.append(r) }
-            try? FileManager.default.removeItem(at: f)
+            if let r = read(Recipe.self, from: f) {
+                out.append(r)
+                try? FileManager.default.removeItem(at: f)
+            } else {
+                let failed = dir("inbox/failed")
+                try? FileManager.default.moveItem(at: f, to: failed.appendingPathComponent(f.lastPathComponent))
+            }
         }
         return out
     }
@@ -92,14 +118,35 @@ enum Container {
     /// Looks for media in the container first (imports), then in the bundled seed.
     static func imageURL(_ name: String?) -> URL? {
         guard let name, !name.isEmpty else { return nil }
-        let c = root.appendingPathComponent(name)
-        if FileManager.default.fileExists(atPath: c.path) { return c }
+        if let c = mediaURL(name), FileManager.default.fileExists(atPath: c.path) { return c }
         return AppBundle.resource("Seed/\(name)")
     }
 
+    /// A media name is only valid as `media/<safe file name>`.
+    static func isSafeMediaName(_ name: String) -> Bool {
+        name.range(of: "^media/[A-Za-z0-9@._-]+$", options: .regularExpression) != nil && !name.contains("..")
+    }
+
+    /// Resolves a `media/<file>` name inside the container's media folder; nil if the name is unsafe or escapes it.
+    static func mediaURL(_ name: String) -> URL? {
+        guard isSafeMediaName(name) else { return nil }
+        let base = root.appendingPathComponent("media", isDirectory: true).standardizedFileURL
+        let url = root.appendingPathComponent(name).standardizedFileURL
+        guard url.path.hasPrefix(base.path + "/") else { return nil }
+        return url
+    }
+
     static func saveMedia(_ data: Data, name: String) -> String {
-        let rel = "media/\(name)"
-        try? data.write(to: root.appendingPathComponent(rel), options: .atomic)
+        var safe = String(name.unicodeScalars.map { c in
+            c.isASCII && (CharacterSet.alphanumerics.contains(c) || "@._-".unicodeScalars.contains(c)) ? Character(c) : "_"
+        })
+        if safe != name {   // keep names unique after replacing unsafe characters (stable FNV-1a hash)
+            var h: UInt64 = 14695981039346656037
+            for b in name.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
+            safe = "\(h)-" + safe
+        }
+        let rel = "media/\(safe)"
+        if let url = mediaURL(rel) { try? data.write(to: url, options: .atomic) }
         return rel
     }
 }

@@ -112,6 +112,7 @@ struct SubstitutionSheet: View {
 
     private func loadSmart() async {
         guard let r = store.recipe(recipeID) else { return }
+        guard SharedSettings.aiConsent else { error = ImportError.noConsent.localizedDescription; return }
         guard let key = Secrets.claudeKey else { error = ImportError.noKey.localizedDescription; return }
         loading = true; error = nil
         do {
@@ -258,6 +259,7 @@ struct AllSubstitutionsSheet: View {
 
     private func loadSmart() async {
         guard let r = store.recipe(recipeID) else { return }
+        guard SharedSettings.aiConsent else { error = ImportError.noConsent.localizedDescription; return }
         guard let key = Secrets.claudeKey else { error = ImportError.noKey.localizedDescription; return }
         loading = true; error = nil
         do {

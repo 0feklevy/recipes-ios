@@ -47,20 +47,41 @@ enum Backup {
         return lib
     }
 
-    /// Adds recipes and folders that are not already in `current` (by id / name).
-    static func merge(_ incoming: Library, into current: inout Library) -> Int {
+    /// Restores `incoming` into `current`. An empty library is replaced wholesale; otherwise everything is merged.
+    /// Returns the number of recipes added.
+    @discardableResult
+    static func restore(_ incoming: Library, into current: inout Library) -> Int {
+        if current.recipes.isEmpty {
+            var l = incoming
+            l.seenOnboarding = true
+            current = l
+            return incoming.recipes.count
+        }
         let known = Set(current.recipes.map(\.id))
         let new = incoming.recipes.filter { !known.contains($0.id) }
         current.recipes.append(contentsOf: new)
-        let names = Set(current.folders.map(\.name))
-        current.folders.append(contentsOf: incoming.folders.filter { !names.contains($0.name) })
+        for f in incoming.folders {
+            if let i = current.folders.firstIndex(where: { $0.name == f.name }) {
+                let have = Set(current.folders[i].recipeIDs)
+                current.folders[i].recipeIDs.append(contentsOf: f.recipeIDs.filter { !have.contains($0) })
+            } else {
+                current.folders.append(f)
+            }
+        }
+        let groceryIDs = Set(current.grocery.map(\.id))
+        current.grocery.append(contentsOf: incoming.grocery.filter { !groceryIDs.contains($0.id) })
+        let groceryRecipes = Set(current.groceryRecipeIDs)
+        current.groceryRecipeIDs.append(contentsOf: incoming.groceryRecipeIDs.filter { !groceryRecipes.contains($0) })
+        let planIDs = Set(current.plan.map(\.id))
+        current.plan.append(contentsOf: incoming.plan.filter { !planIDs.contains($0.id) })
+        let pantry = Set(current.pantry)
+        current.pantry.append(contentsOf: incoming.pantry.filter { !pantry.contains($0) })
         return new.count
     }
 
     private static func write(_ media: [String: Data]) {
         for (name, d) in media {
-            let safe = name.replacingOccurrences(of: "..", with: "")
-            let dest = Container.root.appendingPathComponent(safe)
+            guard let dest = Container.mediaURL(name) else { continue }
             try? FileManager.default.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
             try? d.write(to: dest, options: .atomic)
         }

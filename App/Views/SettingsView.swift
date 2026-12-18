@@ -172,7 +172,7 @@ struct SettingsView: View {
         guard let d = try? Data(contentsOf: u), let l = try? Backup.read(d) else {
             store.showToast("הקובץ לא נקרא"); return
         }
-        let n = Backup.merge(l, into: &store.lib)
+        let n = Backup.restore(l, into: &store.lib)
         store.saveNow()
         store.showToast("נוספו \(n) מתכונים")
     }
@@ -181,6 +181,8 @@ struct SettingsView: View {
         var l = Library()
         l.seenOnboarding = true
         store.lib = l; store.saveNow()
+        Container.clearImportData()
+        store.refreshFromShared()
         store.showToast("הנתונים נמחקו")
     }
 }
