@@ -24,25 +24,31 @@ struct CatalogItem: Codable, Hashable, Identifiable {
     var kw: [String]
 
     var imageURL: URL? { AppBundle.resource("IngredientImages/\(id).jpg") }
+    var name: String { AppLang.isHebrew ? he : en }
+}
+
+/// The app's UI language: Hebrew when the device prefers Hebrew, else English.
+enum AppLang {
+    static var isHebrew: Bool { (Bundle.main.preferredLocalizations.first ?? Locale.preferredLanguages.first ?? "he").hasPrefix("he") }
 }
 
 enum Aisle {
     static let order = ["produce", "herbs", "meat", "fish", "dairy", "bakery", "grains", "canned", "sauces", "spices", "baking", "pantry", "other"]
     static func name(_ key: String) -> String {
         switch key {
-        case "produce": return "ירקות ופירות"
-        case "herbs": return "עשבי תיבול"
-        case "meat": return "בשר ועוף"
-        case "fish": return "דגים ופירות ים"
-        case "dairy": return "חלב וביצים"
-        case "bakery": return "מאפייה"
-        case "grains": return "אורז, פסטה ואטריות"
-        case "canned": return "שימורים וצירים"
-        case "sauces": return "רטבים ושמנים"
-        case "spices": return "תבלינים"
-        case "baking": return "אפייה"
-        case "pantry": return "מזווה"
-        default: return "שונות"
+        case "produce": return String(localized: "ירקות ופירות")
+        case "herbs": return String(localized: "עשבי תיבול")
+        case "meat": return String(localized: "בשר ועוף")
+        case "fish": return String(localized: "דגים ופירות ים")
+        case "dairy": return String(localized: "חלב וביצים")
+        case "bakery": return String(localized: "מאפייה")
+        case "grains": return String(localized: "אורז, פסטה ואטריות")
+        case "canned": return String(localized: "שימורים וצירים")
+        case "sauces": return String(localized: "רטבים ושמנים")
+        case "spices": return String(localized: "תבלינים")
+        case "baking": return String(localized: "אפייה")
+        case "pantry": return String(localized: "מזווה")
+        default: return String(localized: "שונות")
         }
     }
 }
@@ -91,6 +97,7 @@ final class Catalog {
 
     /// Compact list for the extraction prompt: "id=שם".
     var promptList: String { items.map { "\($0.id)=\($0.he)" }.joined(separator: ", ") }
+    var promptListEn: String { items.map { "\($0.id)=\($0.en)" }.joined(separator: ", ") }
 }
 
 // MARK: - Parsing a free-text ingredient line
@@ -198,7 +205,7 @@ enum Quantity {
     private static let spoonish: Set<String> = ["כוסות", "כוס", "כפות", "כף", "כפיות", "כפית", "cup", "cups", "tbsp", "tsp"]
 
     /// Returns (bold quantity part, rest of the line) after scaling and conversion.
-    static func render(_ line: IngredientLine, factor: Double, system: UnitSystem) -> (qty: String?, text: String) {
+    static func render(_ line: IngredientLine, factor: Double, system: UnitSystem, hebrew: Bool = AppLang.isHebrew) -> (qty: String?, text: String) {
         guard var a = line.amount else { return (nil, line.name) }
         var hi = line.amountHigh
         a *= factor; hi = hi.map { $0 * factor }
@@ -226,10 +233,20 @@ enum Quantity {
         let frac = unit.map { spoonish.contains($0) || $0 == "פאונד" } ?? true
         var q = format(a, fractions: frac)
         if let h = hi { q += "–" + format(h, fractions: frac) }
-        if line.approx { q = "כ־" + q }
-        if let u = unit { q += " " + u }
+        if line.approx { q = (hebrew ? "כ־" : "~") + q }
+        if let u = unit { q += " " + (hebrew ? u : (englishUnits[u] ?? u)) }
         return (q, line.name)
     }
+
+    /// Hebrew unit words shown in English UI.
+    static let englishUnits: [String: String] = [
+        "כוסות": "cups", "כוס": "cup", "כפות": "tbsp", "כף": "tbsp", "כפיות": "tsp", "כפית": "tsp", "גרם": "g", "ג׳": "g", "ג'": "g",
+        "ק\"ג": "kg", "ק״ג": "kg", "קילו": "kg", "קילוגרם": "kg", "מ\"ל": "ml", "מ״ל": "ml", "מיליליטר": "ml", "ליטר": "l", "ליטרים": "l",
+        "יחידות": "pcs", "יחידה": "pc", "שיני": "cloves", "שן": "clove", "פרוסות": "slices", "פרוסה": "slice", "חבילות": "packs", "חבילה": "pack",
+        "קופסאות": "cans", "קופסה": "can", "קופסת": "can", "פחיות": "cans", "פחית": "can", "אונקיות": "oz", "אונקיה": "oz", "פאונד": "lb",
+        "קורט": "pinch", "חופן": "handful", "צרור": "bunch", "ענפי": "sprigs", "ענף": "sprig", "גבעולי": "stalks", "גבעול": "stalk",
+        "ראשי": "heads", "ראש": "head", "ס\"מ": "cm", "ס״מ": "cm",
+    ]
 
     /// Converts temperatures inside step text when the user picks metric ("350°F" → "175°C").
     static func convertTemperatures(_ text: String, system: UnitSystem) -> String {

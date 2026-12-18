@@ -36,18 +36,19 @@ final class IngredientParsingTests: XCTestCase {
 
 final class QuantityTests: XCTestCase {
     func testScaling() {
-        let r = Quantity.render(IngredientLine("2 כוסות קמח"), factor: 2, system: .original)
+        let r = Quantity.render(IngredientLine("2 כוסות קמח"), factor: 2, system: .original, hebrew: true)
         XCTAssertEqual(r.qty, "4 כוסות")
     }
 
     func testHalfUsesVulgarFraction() {
-        let r = Quantity.render(IngredientLine("1 כף שמן"), factor: 0.5, system: .original)
+        let r = Quantity.render(IngredientLine("1 כף שמן"), factor: 0.5, system: .original, hebrew: true)
         XCTAssertEqual(r.qty, "½ כף")
     }
 
     func testMetricCups() {
-        let r = Quantity.render(IngredientLine("1 cup flour"), factor: 1, system: .metric)
+        let r = Quantity.render(IngredientLine("1 cup flour"), factor: 1, system: .metric, hebrew: true)
         XCTAssertEqual(r.qty, "240 מ״ל")
+        XCTAssertEqual(Quantity.render(IngredientLine("1 cup flour"), factor: 1, system: .metric, hebrew: false).qty, "240 ml")
     }
 
     func testTemperature() {

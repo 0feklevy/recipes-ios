@@ -14,8 +14,8 @@ settings:
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: NO
-    SWIFT_EMIT_LOC_STRINGS: NO
-    LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 targets:
   Recipes:
     type: application
@@ -55,7 +55,7 @@ targets:
       properties:
         CFBundleDisplayName: "המתכונים שלי"
         CFBundleDevelopmentRegion: he
-        CFBundleLocalizations: [he]
+        CFBundleLocalizations: [he, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
@@ -93,6 +93,7 @@ targets:
       properties:
         CFBundleDisplayName: "המתכונים שלי"
         CFBundleDevelopmentRegion: he
+        CFBundleLocalizations: [he, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         AppIdentifierPrefix: $(AppIdentifierPrefix)

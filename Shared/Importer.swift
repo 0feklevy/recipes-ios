@@ -133,7 +133,7 @@ struct Importer {
     typealias Progress = @Sendable (String, Double) -> Void
 
     /// Gathers the post, then asks Claude to turn it into a Hebrew recipe.
-    static func run(_ item: PendingImport, progress: Progress) async throws -> Recipe {
+    static func run(_ item: PendingImport, progress: @escaping Progress) async throws -> Recipe {
         guard SharedSettings.aiConsent else { throw ImportError.noConsent }
         guard let key = Secrets.claudeKey, !key.isEmpty else { throw ImportError.noKey }
         var src = SourceMaterial()

@@ -1,2 +1,4 @@
 "CFBundleDisplayName" = "המתכונים שלי";
 "CFBundleName" = "המתכונים שלי";
+"NSCameraUsageDescription" = "כדי לסרוק מתכון מספר או מדף מודפס.";
+"NSPhotoLibraryUsageDescription" = "כדי לייבא מתכון מצילום מסך או תמונה.";

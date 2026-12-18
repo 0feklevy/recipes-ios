@@ -9,8 +9,6 @@ struct RecipesApp: App {
         WindowGroup {
             RootView()
                 .environment(store)
-                .environment(\.layoutDirection, .rightToLeft)
-                .environment(\.locale, Locale(identifier: "he_IL"))
                 .preferredColorScheme(.light)
                 .tint(.brand)
                 .onOpenURL { url in handle(url) }

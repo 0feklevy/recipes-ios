@@ -7,7 +7,7 @@ final class Subs {
     static let shared = Subs()
     let table: [String: Entry]
     init() {
-        if let u = AppBundle.resource("Seed/substitutions.json"), let d = try? Data(contentsOf: u),
+        if let u = AppBundle.resource(AppLang.isHebrew ? "Seed/substitutions.json" : "Seed/substitutions.en.json") ?? AppBundle.resource("Seed/substitutions.json"), let d = try? Data(contentsOf: u),
            let t = try? JSONDecoder().decode([String: Entry].self, from: d) { table = t } else { table = [:] }
     }
     func has(_ id: String?) -> Bool { id.flatMap { table[$0] } != nil }

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Savr";
+"CFBundleName" = "Savr";
+"NSCameraUsageDescription" = "To scan a recipe from a cookbook or a printed page.";
+"NSPhotoLibraryUsageDescription" = "To import a recipe from a screenshot or photo.";

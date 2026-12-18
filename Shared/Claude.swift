@@ -60,7 +60,9 @@ enum Claude {
 
     // MARK: recipe extraction
 
-    static let extractSystem = """
+    static var extractSystem: String { AppLang.isHebrew ? extractSystemHe : extractSystemEn }
+
+    static let extractSystemHe = """
     You turn a social-media food post (or a recipe page, screenshot or pasted text) into a complete, faithful recipe in natural Hebrew for an Israeli home cook.
 
     Sources, in order of trust: the creator's own recipe page or JSON-LD, the caption, text visible in the image, then (only if web search is available and the caption is incomplete or says "recipe in bio / comment X") a search for the creator's own published version of this exact recipe. Never invent quantities: when an amount is not stated anywhere, write the ingredient with "(כמות לא צוינה)" and list it in `missing`. Keep original metric/imperial units as written, translated to Hebrew unit words (כוס, כף, כפית, גרם, מ״ל, אונקיות, פאונד), and keep oven temperatures with their scale.
@@ -70,6 +72,18 @@ enum Claude {
     Nutrition: estimate per serving from the ingredients (state the servings you assumed), give a calorie range, health score 1-10 with a one-line Hebrew rationale, Hebrew tags such as "עתיר חלבון", "דל פחמימה", "טבעוני", "ללא גלוטן", allergens, difficulty, and your confidence.
 
     For each ingredient also return `catalog_id`: the best match from this catalog of base ingredients (id=Hebrew name), or null when nothing fits: \(Catalog.shared.promptList)
+    """
+
+    static let extractSystemEn = """
+    You turn a social-media food post (or a recipe page, screenshot or pasted text) into a complete, faithful recipe in natural English for a home cook. Fields named *_he hold the English text (the names are historical).
+
+    Sources, in order of trust: the creator's own recipe page or JSON-LD, the caption, text visible in the image, then (only if web search is available and the caption is incomplete or says "recipe in bio / comment X") a search for the creator's own published version of this exact recipe. Never invent quantities: when an amount is not stated anywhere, write the ingredient with "(amount not stated)" and list it in `missing`. Keep original metric/imperial units as written (cup, tbsp, tsp, g, ml, oz, lb), and keep oven temperatures with their scale.
+
+    Ingredients: one line per ingredient, quantity first ("2 tbsp soy sauce"). Use `group` for sub-lists ("For the sauce", "For serving"). Steps: clear imperative English, one action-group per step, include times and heat levels. `summary_he`: one or two appetizing sentences. `completeness`: full when every ingredient has an amount and the method is clear; partial when something is missing; link_only when the post only points elsewhere and nothing could be recovered; not_recipe when the post is not a recipe. `category` must be one of the Hebrew category values in the schema.
+
+    Nutrition: estimate per serving from the ingredients (state the servings you assumed), give a calorie range, health score 1-10 with a one-line rationale, tags such as "High protein", "Low carb", "Vegan", "Gluten free", allergens, difficulty, and your confidence.
+
+    For each ingredient also return `catalog_id`: the best match from this catalog of base ingredients (id=English name), or null when nothing fits: \(Catalog.shared.promptListEn)
     """
 
     static var extractSchema: [String: Any] {
@@ -155,7 +169,7 @@ enum Claude {
         }
     }
 
-    static func extract(_ src: SourceMaterial, key: String, progress: Importer.Progress) async throws -> Draft {
+    static func extract(_ src: SourceMaterial, key: String, progress: @escaping Importer.Progress) async throws -> Draft {
         var parts: [String] = []
         if let u = src.url { parts.append("Post URL (\(src.platform)): \(u.absoluteString)") }
         if let a = src.author { parts.append("Creator: @\(a)") }
@@ -173,7 +187,7 @@ enum Claude {
         content.append(["type": "text", "text": parts.joined(separator: "\n\n")])
 
         let ticker = Task {
-            let msgs = ["מזהה מרכיבים…", "מתרגם לעברית…", "מסדר שלבים…", "מחשב ערכים תזונתיים…", "כמעט מוכן…"]
+            let msgs = [String(localized: "מזהה מרכיבים…"), String(localized: "מסדר את המרכיבים…"), String(localized: "מסדר שלבים…"), String(localized: "מחשב ערכים תזונתיים…"), String(localized: "כמעט מוכן…")]
             for (i, m) in msgs.enumerated() {
                 try await Task.sleep(nanoseconds: 4_000_000_000)
                 progress(m, 0.5 + Double(i) * 0.08)
@@ -190,11 +204,20 @@ enum Claude {
 
     // MARK: recipe-aware substitutions
 
-    static let subsSystem = """
-    You are a precise chef and dietitian helping an Israeli home cook adapt one specific recipe. For every ingredient line you are given, explain its role in THIS dish and suggest substitutions available in an Israeli supermarket:
+    static var subsSystem: String { subsSystemBase + (AppLang.isHebrew ? subsHe : subsEn) }
+
+    static let subsHe = """
+     Give exact amounts for the recipe as written ("¾ כוס יוגורט יווני 5% במקום 1 כוס שמנת"), a short how-to, and an honest one-line note on what changes. For `benefit`, quantify when you can ("כ־120 קק״ל פחות למנה"). Skip water, salt and pepper unless a swap is really useful. Write natural, concise Hebrew.
+    """
+
+    static let subsEn = """
+     Give exact amounts for the recipe as written ("¾ cup Greek yogurt instead of 1 cup cream"), a short how-to, and an honest one-line note on what changes. For `benefit`, quantify when you can ("about 120 kcal less per serving"). Skip water, salt and pepper unless a swap is really useful. Write natural, concise English.
+    """
+
+    static let subsSystemBase = """
+    You are a precise chef and dietitian helping a home cook adapt one specific recipe. For every ingredient line you are given, explain its role in THIS dish and suggest substitutions available in an ordinary supermarket:
     - `missing`: 1-3 swaps for when the cook does not have it, keeping taste and texture as close as possible.
     - `healthier`: 0-2 swaps that make the dish healthier (less saturated fat, sugar, sodium or refined flour; more fiber or protein) while keeping the same taste and texture. Leave it empty when the ingredient is already a whole food or a swap would clearly hurt the dish.
-    Give exact amounts for the recipe as written ("¾ כוס יוגורט יווני 5% במקום 1 כוס שמנת"), a short how-to, and an honest one-line note on what changes. For `benefit`, quantify when you can ("כ־120 קק״ל פחות למנה"). Skip water, salt and pepper unless a swap is really useful. Write natural, concise Hebrew.
     """
 
     static var subsSchema: [String: Any] {
@@ -223,7 +246,7 @@ enum Claude {
         \(r.ingredients.map { "- \($0)" }.joined(separator: "\n"))
         Method:
         \(r.steps.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n"))
-        `whole_recipe_tip`: one Hebrew sentence with the single most effective change to make this dish healthier without losing what makes it good.
+        `whole_recipe_tip`: one \(AppLang.isHebrew ? "Hebrew" : "English") sentence with the single most effective change to make this dish healthier without losing what makes it good.
         """
         let json = try await call(key: key, system: subsSystem, content: [["type": "text", "text": text]],
                                   schema: subsSchema, webTools: false, effort: "low")
