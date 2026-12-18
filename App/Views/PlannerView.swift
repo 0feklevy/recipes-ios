@@ -46,7 +46,7 @@ struct PlannerView: View {
                 let has = !store.plan(on: d).isEmpty
                 Button { selected = d } label: {
                     VStack(spacing: 4) {
-                        Text(d.formatted(.dateTime.weekday(.narrow).locale(Locale(identifier: "he_IL")))).font(.app(12, .medium))
+                        Text(d.formatted(.dateTime.weekday(.narrow))).font(.app(12, .medium))
                         Text(d.formatted(.dateTime.day())).font(.app(17, .semibold))
                         Circle().fill(has ? (isSel ? Color.white : Color.brand) : .clear).frame(width: 5, height: 5)
                     }
@@ -64,7 +64,7 @@ struct PlannerView: View {
         let isSel = Calendar.current.isDate(d, inSameDayAs: selected)
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(d.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "he_IL")))).font(.app(17, .semibold))
+                Text(d.formatted(.dateTime.weekday(.wide).day().month(.wide))).font(.app(17, .semibold))
                 if Calendar.current.isDateInToday(d) { Text("היום").font(.app(12, .semibold)).foregroundStyle(.white).padding(.horizontal, 8).frame(height: 22).background(Capsule().fill(Color.brand)) }
                 Spacer()
                 let kcal = entries.compactMap { store.recipe($0.recipeID)?.nutrition?.per_serving?.kcal }.reduce(0, +)
@@ -73,7 +73,7 @@ struct PlannerView: View {
             ForEach(meals, id: \.self) { m in
                 let es = entries.filter { $0.meal == m }
                 HStack(alignment: .top, spacing: 10) {
-                    Text(LocalizedStringKey(m)).font(.app(13, .medium)).foregroundStyle(Color.ink2).frame(width: 52, alignment: .leading).padding(.top, 14)
+                    Text(LocalizedStringKey(m)).font(.app(13, .medium)).foregroundStyle(Color.ink2).frame(width: AppLang.isHebrew ? 52 : 84, alignment: .leading).padding(.top, 14)
                     VStack(spacing: 8) {
                         ForEach(es) { e in
                             if let r = store.recipe(e.recipeID) {
@@ -143,7 +143,7 @@ struct PickRecipeSheet: View {
             }
             .listStyle(.plain)
             .searchable(text: $q, placement: .navigationBarDrawer(displayMode: .always), prompt: "חיפוש מתכון")
-            .navigationTitle("\(meal), \(day.formatted(.dateTime.weekday(.wide).locale(Locale(identifier: "he_IL"))))").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("\(String(localized: String.LocalizationValue(meal))), \(day.formatted(.dateTime.weekday(.wide)))").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark") }.tint(.ink) } }
         }
     }
