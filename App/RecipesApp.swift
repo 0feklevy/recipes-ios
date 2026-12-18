@@ -43,13 +43,13 @@ struct RootView: View {
         ZStack(alignment: .bottom) {
             TabView(selection: $tab) {
                 HomeView(showAdd: $showAdd).tag(Tab.home)
-                    .tabItem { Image(systemName: tab == .home ? "house.fill" : "house") }
+                    .tabItem { Image(systemName: tab == .home ? "house.fill" : "house").accessibilityLabel(Text("בית")) }
                 PlannerView().tag(Tab.plan)
-                    .tabItem { Image(systemName: "calendar") }
+                    .tabItem { Image(systemName: "calendar").accessibilityLabel(Text("תכנון ארוחות")) }
                 GroceryView().tag(Tab.grocery)
-                    .tabItem { Image(systemName: tab == .grocery ? "cart.fill" : "cart") }
+                    .tabItem { Image(systemName: tab == .grocery ? "cart.fill" : "cart").accessibilityLabel(Text("רשימת קניות")) }
                 SettingsView().tag(Tab.settings)
-                    .tabItem { Image(systemName: tab == .settings ? "person.crop.circle.fill" : "person.crop.circle") }
+                    .tabItem { Image(systemName: tab == .settings ? "person.crop.circle.fill" : "person.crop.circle").accessibilityLabel(Text("הגדרות")) }
             }
             .tint(.brand)
 

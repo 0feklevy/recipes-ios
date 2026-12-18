@@ -56,7 +56,7 @@ final class Store {
     }
     func saveNow() { Container.write(lib, to: Container.library) }
 
-    static func autoFolders(_ rs: [Recipe]) -> [Folder] {
+    nonisolated static func autoFolders(_ rs: [Recipe]) -> [Folder] {
         let groups: [(String, (Recipe) -> Bool)] = [
             ("מרקים מנחמים", { $0.category == "מרקים" }),
             ("עתירי חלבון", { $0.nutrition?.tags_he?.contains("עתיר חלבון") == true }),
@@ -141,8 +141,8 @@ final class Store {
 
     // MARK: planner
 
-    static let dayFormatter: DateFormatter = { let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX"); return f }()
-    static func dayKey(_ d: Date) -> String { dayFormatter.string(from: d) }
+    nonisolated(unsafe) static let dayFormatter: DateFormatter = { let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX"); return f }()
+    nonisolated static func dayKey(_ d: Date) -> String { dayFormatter.string(from: d) }
     func plan(on day: Date) -> [PlanEntry] { lib.plan.filter { $0.day == Self.dayKey(day) } }
     func addToPlan(_ recipeID: String, day: Date, meal: String) {
         lib.plan.append(PlanEntry(day: Self.dayKey(day), meal: meal, recipeID: recipeID)); save()
@@ -151,7 +151,8 @@ final class Store {
 
     // MARK: toast
 
-    func showToast(_ s: String) {
+    func showToast(_ res: LocalizedStringResource) {
+        let s = String(localized: res)
         withAnimation(.spring(duration: 0.35)) { toast = s }
         Task { try? await Task.sleep(nanoseconds: 2_200_000_000); withAnimation { if toast == s { toast = nil } } }
     }

@@ -53,7 +53,7 @@ struct GroceryView: View {
                 Spacer()
                 Menu {
                     ShareLink(item: shareText) { Label("שיתוף הרשימה", systemImage: "square.and.arrow.up") }
-                    Button { store.lib.grocery.removeAll(\.checked); store.save() } label: { Label("מחיקת פריטים שסומנו", systemImage: "checkmark.circle") }
+                    Button { store.lib.grocery.removeAll(where: \.checked); store.save() } label: { Label("מחיקת פריטים שסומנו", systemImage: "checkmark.circle") }
                     Button(role: .destructive) { confirmClear = true } label: { Label("ניקוי כל הרשימה", systemImage: "trash") }
                 } label: { CircleIcon(system: "ellipsis") }
             }
