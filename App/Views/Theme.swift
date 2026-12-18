@@ -38,6 +38,7 @@ extension Font {
 struct AppMark: View {
     var size: CGFloat = 60
     var spinning = false
+    var bookmark = true
     @State private var angle = 0.0
     var body: some View {
         ZStack {
@@ -46,7 +47,7 @@ struct AppMark: View {
                 .overlay(Circle().stroke(Color.black.opacity(0.06), lineWidth: 1).padding(size * 0.085))
             Circle().fill(.white).padding(size * 0.22)
                 .shadow(color: .black.opacity(0.10), radius: size * 0.05, y: size * 0.02)
-            BookmarkShape().fill(LinearGradient.brand).frame(width: size * 0.2, height: size * 0.26)
+            if bookmark { BookmarkShape().fill(LinearGradient.brand).frame(width: size * 0.2, height: size * 0.26) }
         }
         .frame(width: size, height: size)
         .onAppear { if spinning { withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { angle = 360 } } }
@@ -76,7 +77,7 @@ struct FAB: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                AppMark(size: 60)
+                AppMark(size: 60, bookmark: false)
                 Image(systemName: "plus").font(.system(size: 20, weight: .medium)).foregroundStyle(Color.ink)
                     .rotationEffect(.degrees(isOpen ? 45 : 0))
             }
