@@ -1,0 +1,99 @@
+name: iOS build
+
+# Builds for the simulator, runs the unit tests, then launches the app with the owner's library
+# (art/personal/savr-personal.json, read by the -demo launch) and screenshots every screen in Hebrew and English.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Pick simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          best=None
+          for rt,devs in d.items():
+              if 'iOS' not in rt: continue
+              for x in devs:
+                  if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']:
+                      v=tuple(int(p) for p in rt.split('iOS-')[-1].split('-'))
+                      if best is None or v>best[0]: best=(v,x['udid'],x['name'])
+          print(best[1]); print(best[2], file=sys.stderr)")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID" || true
+
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild -project Recipes.xcodeproj -scheme Recipes \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
+            test 2>&1 | tee test.log | grep -E "error:|Test Case .* failed|\*\* TEST|Executed" || true
+          grep -q "TEST SUCCEEDED" test.log || { echo "::error::Build/test failed"; grep -E "error:|failed" test.log | sort -u | head -120; exit 1; }
+
+      - name: Screenshots
+        run: |
+          APP=$(find build/Build/Products -name "Recipes.app" -path "*iphonesimulator*" | head -1)
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(sorted(r,key=lambda x:[int(p) for p in x['version'].split('.')])[-1]['identifier'])")
+          export SIMCTL_CHILD_SAVR_BACKUP="$PWD/art/personal/savr-personal.json"
+          mkdir -p screens
+          shoot() { # device-name tag lang screens...
+            local dev="$1" tag="$2" lang="$3"; shift 3
+            local type=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; t=[x for x in json.load(sys.stdin)['devicetypes'] if x['name']=='$dev']; print(t[0]['identifier'] if t else '')")
+            [ -n "$type" ] || { echo "no device type $dev"; return; }
+            local U=$(xcrun simctl create "shot-$tag-$lang" "$type" "$RT")
+            xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b >/dev/null
+            xcrun simctl install "$U" "$APP"
+            xcrun simctl status_bar "$U" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 || true
+            local loc=$([ "$lang" = he ] && echo he_IL || echo en_US)
+            for s in "$@"; do
+              xcrun simctl terminate "$U" com.ofeklevy.recipes 2>/dev/null || true
+              xcrun simctl launch "$U" com.ofeklevy.recipes -AppleLanguages "($lang)" -AppleLocale "$loc" -demo -screen $s >/dev/null
+              sleep 5
+              xcrun simctl io "$U" screenshot "screens/${tag}-${lang}-${s}.png" >/dev/null 2>&1
+            done
+            xcrun simctl shutdown "$U" || true
+          }
+          PRO=$(xcrun simctl list devicetypes | grep -oE "iPhone [0-9]+ Pro \(" | sort -V | tail -1 | sed 's/ ($//')
+          MAX=$(xcrun simctl list devicetypes | grep -oE "iPhone [0-9]+ Pro Max" | sort -V | tail -1)
+          echo "pro=$PRO max=$MAX"
+          ALL="home recipe directions subs cook tools folder folders pantry filters plan grocery settings add onboarding"
+          shoot "$PRO" pro he $ALL
+          shoot "$PRO" pro en $ALL
+          shoot "iPhone SE (3rd generation)" se he home recipe grocery add
+          shoot "$MAX" max en home recipe plan grocery
+          ls screens | wc -l
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: |
+            screens/
+            test.log
+          retention-days: 7

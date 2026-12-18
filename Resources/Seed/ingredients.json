@@ -1,0 +1,1756 @@
+[
+{
+"id": "soy-sauce",
+"he": "רוטב סויה",
+"en": "soy sauce in a small glass dish with bottle",
+"aisle": "sauces",
+"kw": [
+"רוטב סויה",
+"סויה",
+"טמרי",
+"שויו"
+]
+},
+{
+"id": "salt",
+"he": "מלח",
+"en": "coarse sea salt in a small bowl",
+"aisle": "spices",
+"kw": [
+"מלח"
+]
+},
+{
+"id": "green-onion",
+"he": "בצל ירוק",
+"en": "bunch of green onions scallions",
+"aisle": "produce",
+"kw": [
+"בצל ירוק",
+"בצלים ירוקים",
+"שום ירוק",
+"עירית"
+]
+},
+{
+"id": "egg",
+"he": "ביצים",
+"en": "brown eggs, one cracked",
+"aisle": "dairy",
+"kw": [
+"ביצה",
+"ביצים",
+"ביצי"
+]
+},
+{
+"id": "black-pepper",
+"he": "פלפל שחור",
+"en": "black peppercorns and ground pepper",
+"aisle": "spices",
+"kw": [
+"פלפל שחור",
+"גרגירי פלפל",
+"פלפל גרוס",
+"פלפל",
+"צ'ומה"
+]
+},
+{
+"id": "sesame-oil",
+"he": "שמן שומשום",
+"en": "toasted sesame oil in a glass bottle",
+"aisle": "sauces",
+"kw": [
+"שמן שומשום"
+]
+},
+{
+"id": "sugar",
+"he": "סוכר",
+"en": "white sugar in a bowl",
+"aisle": "baking",
+"kw": [
+"סוכר",
+"סוכר לבן",
+"סוכר גבישי"
+]
+},
+{
+"id": "olive-oil",
+"he": "שמן זית",
+"en": "olive oil bottle with olives",
+"aisle": "sauces",
+"kw": [
+"שמן זית"
+]
+},
+{
+"id": "chicken-breast",
+"he": "חזה עוף",
+"en": "raw chicken breast fillets",
+"aisle": "meat",
+"kw": [
+"חזה עוף",
+"חזות עוף",
+"קציצות חזה",
+"סטייק פרגית",
+"פרגית",
+"שניצל",
+"פרגיות"
+]
+},
+{
+"id": "cornstarch",
+"he": "קורנפלור",
+"en": "cornstarch powder in a bowl",
+"aisle": "baking",
+"kw": [
+"קורנפלור",
+"עמילן",
+"ארורוט"
+]
+},
+{
+"id": "fish-sauce",
+"he": "רוטב דגים",
+"en": "fish sauce bottle",
+"aisle": "sauces",
+"kw": [
+"רוטב דגים",
+"שמן דגים"
+]
+},
+{
+"id": "garlic",
+"he": "שום",
+"en": "garlic bulb and cloves",
+"aisle": "produce",
+"kw": [
+"שום",
+"שיני שום"
+]
+},
+{
+"id": "oyster-sauce",
+"he": "רוטב צדפות",
+"en": "oyster sauce bottle",
+"aisle": "sauces",
+"kw": [
+"רוטב צדפות",
+"רוטב צדפה"
+]
+},
+{
+"id": "butter",
+"he": "חמאה",
+"en": "block of butter",
+"aisle": "dairy",
+"kw": [
+"חמאה"
+]
+},
+{
+"id": "water",
+"he": "מים",
+"en": "glass of water",
+"aisle": "other",
+"kw": [
+"מים",
+"מי "
+]
+},
+{
+"id": "ginger",
+"he": "ג'ינג'ר",
+"en": "fresh ginger root",
+"aisle": "produce",
+"kw": [
+"ג'ינג'ר",
+"ג׳ינג׳ר",
+"גינגר"
+]
+},
+{
+"id": "neutral-oil",
+"he": "שמן צמחי",
+"en": "neutral vegetable oil bottle",
+"aisle": "sauces",
+"kw": [
+"שמן ניטרלי",
+"שמן צמחי",
+"שמן קנולה",
+"שמן לטיגון",
+"שמן לצריבה",
+"מעט שמן",
+"ספריי שמן",
+"תרסיס שמן",
+"ריסוס שמן",
+"שמן חמניות",
+"שמן"
+]
+},
+{
+"id": "onion",
+"he": "בצל",
+"en": "yellow onion whole and halved",
+"aisle": "produce",
+"kw": [
+"בצל",
+"בצלים",
+"בצל לבן",
+"בצל צהוב",
+"בצל גדול"
+]
+},
+{
+"id": "cumin",
+"he": "כמון",
+"en": "ground cumin and cumin seeds",
+"aisle": "spices",
+"kw": [
+"כמון"
+]
+},
+{
+"id": "parsley",
+"he": "פטרוזיליה",
+"en": "bunch of flat-leaf parsley",
+"aisle": "herbs",
+"kw": [
+"פטרוזיליה"
+]
+},
+{
+"id": "chili-oil",
+"he": "שמן צ'ילי",
+"en": "chili oil crisp in a jar",
+"aisle": "sauces",
+"kw": [
+"שמן צ'ילי",
+"קריספי צ'ילי",
+"צ'ילי קריספ"
+]
+},
+{
+"id": "rice",
+"he": "אורז",
+"en": "uncooked white rice in a bowl",
+"aisle": "grains",
+"kw": [
+"אורז",
+"אורז לבן",
+"אורז מבושל",
+"אורז יסמין",
+"אורז בסמטי",
+"אורז סושי"
+]
+},
+{
+"id": "shiitake",
+"he": "פטריות שיטאקי",
+"en": "shiitake mushrooms",
+"aisle": "produce",
+"kw": [
+"שיטאקי",
+"שיטאקה"
+]
+},
+{
+"id": "white-pepper",
+"he": "פלפל לבן",
+"en": "ground white pepper",
+"aisle": "spices",
+"kw": [
+"פלפל לבן"
+]
+},
+{
+"id": "chili-pepper",
+"he": "צ'ילי חריף",
+"en": "fresh red chili peppers",
+"aisle": "produce",
+"kw": [
+"פלפל צ'ילי",
+"צ'ילי טרי",
+"צ'ילי אדום",
+"צ'ילי עין",
+"צ'ילי תאילנדי",
+"פלפל חריף",
+"פלפלוני צ'ילי",
+"צ'ילי קצוץ",
+"חלפיניו",
+"צ'ילי"
+]
+},
+{
+"id": "sesame",
+"he": "שומשום",
+"en": "sesame seeds white and black",
+"aisle": "spices",
+"kw": [
+"שומשום"
+]
+},
+{
+"id": "silan",
+"he": "סילאן",
+"en": "date syrup silan in a jar",
+"aisle": "sauces",
+"kw": [
+"סילאן"
+]
+},
+{
+"id": "avocado",
+"he": "אבוקדו",
+"en": "ripe avocado halved",
+"aisle": "produce",
+"kw": [
+"אבוקדו",
+"גואקמולי"
+]
+},
+{
+"id": "black-beans",
+"he": "שעועית שחורה",
+"en": "black beans in a bowl",
+"aisle": "canned",
+"kw": [
+"שעועית שחורה"
+]
+},
+{
+"id": "paprika",
+"he": "פפריקה",
+"en": "sweet paprika powder",
+"aisle": "spices",
+"kw": [
+"פפריקה"
+]
+},
+{
+"id": "smoked-paprika",
+"he": "פפריקה מעושנת",
+"en": "smoked paprika powder",
+"aisle": "spices",
+"kw": [
+"פפריקה מעושנת"
+]
+},
+{
+"id": "chicken-stock",
+"he": "ציר עוף",
+"en": "chicken broth in a glass jug",
+"aisle": "canned",
+"kw": [
+"ציר עוף",
+"אבקת מרק",
+"קוביית ציר",
+"אבקת ציר",
+"ציר"
+]
+},
+{
+"id": "peanut-butter",
+"he": "חמאת בוטנים",
+"en": "jar of peanut butter",
+"aisle": "pantry",
+"kw": [
+"חמאת בוטנים",
+"רוטב בוטנים"
+]
+},
+{
+"id": "lime",
+"he": "ליים",
+"en": "limes whole and halved",
+"aisle": "produce",
+"kw": [
+"ליים"
+]
+},
+{
+"id": "chili-flakes",
+"he": "צ'ילי גרוס",
+"en": "red chili flakes",
+"aisle": "spices",
+"kw": [
+"צ'ילי גרוס",
+"פתיתי צ'ילי",
+"צ'ילי פלייקס",
+"צ'ילי מיובש",
+"אבקת צ'ילי",
+"גוצ'וגארו",
+"קאיין"
+]
+},
+{
+"id": "beef-steak",
+"he": "סטייק בקר",
+"en": "raw beef steak",
+"aisle": "meat",
+"kw": [
+"סטייק",
+"אנטריקוט",
+"פילה מדומה",
+"נתח כאף",
+"פיקניה",
+"בריסקט",
+"דנבר",
+"שייטל"
+]
+},
+{
+"id": "red-onion",
+"he": "בצל סגול",
+"en": "red onion whole and halved",
+"aisle": "produce",
+"kw": [
+"בצל סגול",
+"בצל אדום"
+]
+},
+{
+"id": "lemon",
+"he": "לימון",
+"en": "lemons whole and halved",
+"aisle": "produce",
+"kw": [
+"לימון",
+"לימונים"
+]
+},
+{
+"id": "rice-vinegar",
+"he": "חומץ אורז",
+"en": "rice vinegar bottle",
+"aisle": "sauces",
+"kw": [
+"חומץ אורז"
+]
+},
+{
+"id": "baking-soda",
+"he": "סודה לשתייה",
+"en": "baking soda in a small bowl",
+"aisle": "baking",
+"kw": [
+"סודה לשתייה"
+]
+},
+{
+"id": "basil",
+"he": "בזיליקום",
+"en": "fresh basil leaves",
+"aisle": "herbs",
+"kw": [
+"בזיליקום"
+]
+},
+{
+"id": "ground-chicken",
+"he": "עוף טחון",
+"en": "raw ground chicken",
+"aisle": "meat",
+"kw": [
+"עוף טחון"
+]
+},
+{
+"id": "honey",
+"he": "דבש",
+"en": "honey jar with dipper",
+"aisle": "pantry",
+"kw": [
+"דבש"
+]
+},
+{
+"id": "cilantro",
+"he": "כוסברה",
+"en": "bunch of fresh cilantro",
+"aisle": "herbs",
+"kw": [
+"כוסברה טרייה",
+"כוסברה קצוצה",
+"כוסברה"
+]
+},
+{
+"id": "garlic-powder",
+"he": "אבקת שום",
+"en": "garlic powder in a bowl",
+"aisle": "spices",
+"kw": [
+"אבקת שום",
+"שום גבישי",
+"גרגרי שום"
+]
+},
+{
+"id": "mushrooms",
+"he": "פטריות",
+"en": "white button mushrooms",
+"aisle": "produce",
+"kw": [
+"פטריות",
+"שמפיניון",
+"ברוקומיני",
+"קרמיני"
+]
+},
+{
+"id": "worcestershire",
+"he": "רוטב ווסטרשייר",
+"en": "worcestershire sauce bottle",
+"aisle": "sauces",
+"kw": [
+"ווסטרשייר"
+]
+},
+{
+"id": "sour-cream",
+"he": "שמנת חמוצה",
+"en": "sour cream in a bowl",
+"aisle": "dairy",
+"kw": [
+"שמנת חמוצה"
+]
+},
+{
+"id": "coconut-cream",
+"he": "קרם קוקוס",
+"en": "coconut cream can",
+"aisle": "canned",
+"kw": [
+"קרם קוקוס"
+]
+},
+{
+"id": "coconut-milk",
+"he": "חלב קוקוס",
+"en": "coconut milk can with coconut",
+"aisle": "canned",
+"kw": [
+"חלב קוקוס"
+]
+},
+{
+"id": "veg-stock",
+"he": "ציר ירקות",
+"en": "vegetable broth in a jug",
+"aisle": "canned",
+"kw": [
+"ציר ירקות"
+]
+},
+{
+"id": "mozzarella",
+"he": "מוצרלה",
+"en": "fresh mozzarella and shredded mozzarella",
+"aisle": "dairy",
+"kw": [
+"מוצרלה"
+]
+},
+{
+"id": "sun-dried-tomato",
+"he": "עגבניות מיובשות",
+"en": "sun-dried tomatoes in oil",
+"aisle": "canned",
+"kw": [
+"עגבניות מיובשות"
+]
+},
+{
+"id": "cinnamon",
+"he": "קינמון",
+"en": "cinnamon sticks and powder",
+"aisle": "spices",
+"kw": [
+"קינמון"
+]
+},
+{
+"id": "cardamom",
+"he": "הל",
+"en": "green cardamom pods",
+"aisle": "spices",
+"kw": [
+"הל"
+]
+},
+{
+"id": "garam-masala",
+"he": "גאראם מסאלה",
+"en": "garam masala spice blend",
+"aisle": "spices",
+"kw": [
+"גאראם מסאלה",
+"מסאלה"
+]
+},
+{
+"id": "coriander-ground",
+"he": "כוסברה טחונה",
+"en": "ground coriander and coriander seeds",
+"aisle": "spices",
+"kw": [
+"כוסברה טחונה",
+"זרעי כוסברה"
+]
+},
+{
+"id": "cream",
+"he": "שמנת מתוקה",
+"en": "heavy cream carton",
+"aisle": "dairy",
+"kw": [
+"שמנת מתוקה",
+"שמנת כפולה",
+"שמנת לבישול",
+"מ״ל שמנת",
+"שמנת",
+"חצי-חצי",
+"half"
+]
+},
+{
+"id": "ground-beef",
+"he": "בשר בקר טחון",
+"en": "raw ground beef",
+"aisle": "meat",
+"kw": [
+"בקר טחון",
+"בשר טחון",
+"בשר בקר",
+"פאונד בקר",
+"תערובת קציצות"
+]
+},
+{
+"id": "black-sesame",
+"he": "שומשום שחור",
+"en": "black sesame seeds",
+"aisle": "spices",
+"kw": [
+"שומשום שחור"
+]
+},
+{
+"id": "vanilla",
+"he": "תמצית וניל",
+"en": "vanilla extract and vanilla pods",
+"aisle": "baking",
+"kw": [
+"וניל"
+]
+},
+{
+"id": "dill",
+"he": "שמיר",
+"en": "fresh dill",
+"aisle": "herbs",
+"kw": [
+"שמיר"
+]
+},
+{
+"id": "curry-paste",
+"he": "משחת קארי",
+"en": "curry paste in a jar",
+"aisle": "sauces",
+"kw": [
+"משחת קארי",
+"מחית קארי",
+"טום יאם",
+"קארי"
+]
+},
+{
+"id": "miso",
+"he": "מיסו",
+"en": "miso paste in a small bowl",
+"aisle": "sauces",
+"kw": [
+"מיסו"
+]
+},
+{
+"id": "ramen",
+"he": "אטריות ראמן",
+"en": "dried ramen noodles",
+"aisle": "grains",
+"kw": [
+"ראמן"
+]
+},
+{
+"id": "ground-pork",
+"he": "חזיר טחון",
+"en": "raw ground pork",
+"aisle": "meat",
+"kw": [
+"חזיר טחון"
+]
+},
+{
+"id": "pork",
+"he": "בשר חזיר",
+"en": "raw pork belly",
+"aisle": "meat",
+"kw": [
+"בשר חזיר",
+"שומן חזיר",
+"חזיר"
+]
+},
+{
+"id": "tamarind",
+"he": "תמרהינדי",
+"en": "tamarind pods and paste",
+"aisle": "sauces",
+"kw": [
+"תמרהינדי"
+]
+},
+{
+"id": "vinegar",
+"he": "חומץ",
+"en": "white vinegar bottle",
+"aisle": "sauces",
+"kw": [
+"חומץ"
+]
+},
+{
+"id": "mint",
+"he": "נענע",
+"en": "fresh mint leaves",
+"aisle": "herbs",
+"kw": [
+"נענע",
+"מנטה"
+]
+},
+{
+"id": "shaoxing",
+"he": "יין שאוסינג",
+"en": "shaoxing rice wine bottle",
+"aisle": "sauces",
+"kw": [
+"שאוסינג",
+"יין בישול",
+"סאקה"
+]
+},
+{
+"id": "msg",
+"he": "MSG",
+"en": "MSG crystals in a small bowl",
+"aisle": "spices",
+"kw": [
+"MSG",
+"מונוסודיום"
+]
+},
+{
+"id": "condensed-milk",
+"he": "חלב מרוכז",
+"en": "sweetened condensed milk can",
+"aisle": "dairy",
+"kw": [
+"חלב מרוכז"
+]
+},
+{
+"id": "hoisin",
+"he": "רוטב הויסין",
+"en": "hoisin sauce jar",
+"aisle": "sauces",
+"kw": [
+"הויסין"
+]
+},
+{
+"id": "cauliflower",
+"he": "כרובית",
+"en": "cauliflower head",
+"aisle": "produce",
+"kw": [
+"כרובית"
+]
+},
+{
+"id": "chocolate-chips",
+"he": "שוקולד צ'יפס",
+"en": "chocolate chips",
+"aisle": "baking",
+"kw": [
+"שוקולד"
+]
+},
+{
+"id": "clove",
+"he": "ציפורן",
+"en": "whole cloves",
+"aisle": "spices",
+"kw": [
+"ציפורן"
+]
+},
+{
+"id": "bean-sprouts",
+"he": "נבטים",
+"en": "mung bean sprouts",
+"aisle": "produce",
+"kw": [
+"נבטים"
+]
+},
+{
+"id": "lemongrass",
+"he": "למון גראס",
+"en": "lemongrass stalks",
+"aisle": "herbs",
+"kw": [
+"למון גראס",
+"למונגראס"
+]
+},
+{
+"id": "cod",
+"he": "דג קוד",
+"en": "raw cod fillet",
+"aisle": "fish",
+"kw": [
+"קוד",
+"דג לבן",
+"פילה דג"
+]
+},
+{
+"id": "red-wine",
+"he": "יין אדום",
+"en": "glass of red wine",
+"aisle": "other",
+"kw": [
+"יין אדום"
+]
+},
+{
+"id": "white-wine",
+"he": "יין לבן",
+"en": "glass of white wine",
+"aisle": "other",
+"kw": [
+"יין לבן"
+]
+},
+{
+"id": "shallot",
+"he": "שאלוט",
+"en": "shallots",
+"aisle": "produce",
+"kw": [
+"שאלוט"
+]
+},
+{
+"id": "thyme",
+"he": "טימין",
+"en": "fresh thyme sprigs",
+"aisle": "herbs",
+"kw": [
+"טימין"
+]
+},
+{
+"id": "mustard",
+"he": "חרדל",
+"en": "dijon mustard jar",
+"aisle": "sauces",
+"kw": [
+"חרדל"
+]
+},
+{
+"id": "butter-beans",
+"he": "שעועית חמאה",
+"en": "butter beans lima",
+"aisle": "canned",
+"kw": [
+"שעועית חמאה",
+"שעועית לבנה"
+]
+},
+{
+"id": "gnocchi",
+"he": "ניוקי",
+"en": "potato gnocchi",
+"aisle": "grains",
+"kw": [
+"ניוקי"
+]
+},
+{
+"id": "peanuts",
+"he": "בוטנים",
+"en": "roasted peanuts",
+"aisle": "pantry",
+"kw": [
+"בוטנים"
+]
+},
+{
+"id": "tahini",
+"he": "טחינה",
+"en": "tahini in a bowl",
+"aisle": "sauces",
+"kw": [
+"טחינה"
+]
+},
+{
+"id": "noodles",
+"he": "אטריות",
+"en": "dried wheat noodles",
+"aisle": "grains",
+"kw": [
+"אטריות",
+"נודלס",
+"אודון",
+"אטריות ביצים"
+]
+},
+{
+"id": "broccoli",
+"he": "ברוקולי",
+"en": "broccoli florets",
+"aisle": "produce",
+"kw": [
+"ברוקולי"
+]
+},
+{
+"id": "leek",
+"he": "כרישה",
+"en": "leek",
+"aisle": "produce",
+"kw": [
+"כרישה"
+]
+},
+{
+"id": "carrot",
+"he": "גזר",
+"en": "carrots with tops",
+"aisle": "produce",
+"kw": [
+"גזר",
+"גזרים"
+]
+},
+{
+"id": "papaya",
+"he": "פאפאיה",
+"en": "green papaya",
+"aisle": "produce",
+"kw": [
+"פאפאיה"
+]
+},
+{
+"id": "green-beans",
+"he": "שעועית ירוקה",
+"en": "green beans",
+"aisle": "produce",
+"kw": [
+"שעועית ירוקה",
+"שעועית קצוצה",
+"שעועית"
+]
+},
+{
+"id": "palm-sugar",
+"he": "סוכר דקלים",
+"en": "palm sugar",
+"aisle": "baking",
+"kw": [
+"סוכר דקלים",
+"סוכר חום"
+]
+},
+{
+"id": "chicken-thigh",
+"he": "ירכי עוף",
+"en": "raw chicken thighs",
+"aisle": "meat",
+"kw": [
+"ירך עוף",
+"שוקי עוף",
+"שוקיים",
+"כרעיים",
+"עוף"
+]
+},
+{
+"id": "mayo",
+"he": "מיונז",
+"en": "mayonnaise jar",
+"aisle": "sauces",
+"kw": [
+"מיונז"
+]
+},
+{
+"id": "zucchini",
+"he": "קישוא",
+"en": "zucchini",
+"aisle": "produce",
+"kw": [
+"זוקיני",
+"קישוא"
+]
+},
+{
+"id": "rice-paper",
+"he": "דפי אורז",
+"en": "rice paper wrappers",
+"aisle": "grains",
+"kw": [
+"דפי אורז",
+"ניירות אורז"
+]
+},
+{
+"id": "tofu",
+"he": "טופו",
+"en": "firm tofu block",
+"aisle": "other",
+"kw": [
+"טופו"
+]
+},
+{
+"id": "panko",
+"he": "פנקו",
+"en": "panko breadcrumbs",
+"aisle": "baking",
+"kw": [
+"פנקו",
+"פירורי לחם"
+]
+},
+{
+"id": "cabbage",
+"he": "כרוב",
+"en": "green cabbage",
+"aisle": "produce",
+"kw": [
+"כרוב לבן",
+"כרוב"
+]
+},
+{
+"id": "tortilla",
+"he": "טורטיה",
+"en": "flour tortillas",
+"aisle": "bakery",
+"kw": [
+"טורטייה",
+"טורטיה",
+"טורטיות"
+]
+},
+{
+"id": "croutons",
+"he": "קרוטונים",
+"en": "croutons",
+"aisle": "bakery",
+"kw": [
+"קרוטונים"
+]
+},
+{
+"id": "lettuce",
+"he": "חסה",
+"en": "romaine lettuce",
+"aisle": "produce",
+"kw": [
+"חסה"
+]
+},
+{
+"id": "capers",
+"he": "צלפים",
+"en": "capers",
+"aisle": "canned",
+"kw": [
+"צלפים"
+]
+},
+{
+"id": "sweet-chili",
+"he": "צ'ילי מתוק",
+"en": "sweet chili sauce",
+"aisle": "sauces",
+"kw": [
+"צ'ילי מתוק"
+]
+},
+{
+"id": "cucumber",
+"he": "מלפפון",
+"en": "cucumbers",
+"aisle": "produce",
+"kw": [
+"מלפפון",
+"מלפפונים"
+]
+},
+{
+"id": "crushed-tomatoes",
+"he": "עגבניות מרוסקות",
+"en": "canned crushed tomatoes",
+"aisle": "canned",
+"kw": [
+"עגבניות מרוסקות",
+"רסק עגבניות",
+"רוטב עגבניות"
+]
+},
+{
+"id": "tomato",
+"he": "עגבנייה",
+"en": "ripe tomatoes",
+"aisle": "produce",
+"kw": [
+"עגבניות",
+"עגבנייה",
+"עגבניה",
+"שרי"
+]
+},
+{
+"id": "cashew",
+"he": "קשיו",
+"en": "cashews",
+"aisle": "pantry",
+"kw": [
+"קשיו"
+]
+},
+{
+"id": "pumpkin",
+"he": "דלעת",
+"en": "butternut squash",
+"aisle": "produce",
+"kw": [
+"דלעת"
+]
+},
+{
+"id": "flour",
+"he": "קמח",
+"en": "flour in a bowl",
+"aisle": "baking",
+"kw": [
+"קמח"
+]
+},
+{
+"id": "cottage",
+"he": "קוטג'",
+"en": "cottage cheese",
+"aisle": "dairy",
+"kw": [
+"קוטג'"
+]
+},
+{
+"id": "maple",
+"he": "סירופ מייפל",
+"en": "maple syrup bottle",
+"aisle": "pantry",
+"kw": [
+"מייפל"
+]
+},
+{
+"id": "blueberries",
+"he": "אוכמניות",
+"en": "blueberries",
+"aisle": "produce",
+"kw": [
+"אוכמניות"
+]
+},
+{
+"id": "white-cheese",
+"he": "גבינה לבנה",
+"en": "soft white cheese",
+"aisle": "dairy",
+"kw": [
+"גבינה לבנה",
+"גבינת שמנת",
+"לבנה"
+]
+},
+{
+"id": "feta",
+"he": "גבינה בולגרית",
+"en": "feta cheese crumbled",
+"aisle": "dairy",
+"kw": [
+"בולגרית",
+"פטה",
+"גבינה מפוררת"
+]
+},
+{
+"id": "cheese-slice",
+"he": "גבינה צהובה",
+"en": "yellow cheese slices",
+"aisle": "dairy",
+"kw": [
+"פרוסת גבינה",
+"גבינה צהובה",
+"צ'דר"
+]
+},
+{
+"id": "celery",
+"he": "סלרי",
+"en": "celery stalks",
+"aisle": "produce",
+"kw": [
+"סלרי"
+]
+},
+{
+"id": "pasta",
+"he": "פסטה",
+"en": "dried pasta",
+"aisle": "grains",
+"kw": [
+"פסטה",
+"ספגטי",
+"פנה",
+"רדיאטורי"
+]
+},
+{
+"id": "spinach",
+"he": "תרד",
+"en": "spinach leaves",
+"aisle": "produce",
+"kw": [
+"תרד"
+]
+},
+{
+"id": "greek-yogurt",
+"he": "יוגורט",
+"en": "greek yogurt",
+"aisle": "dairy",
+"kw": [
+"יוגורט"
+]
+},
+{
+"id": "edamame",
+"he": "אדממה",
+"en": "edamame",
+"aisle": "produce",
+"kw": [
+"אדממה"
+]
+},
+{
+"id": "bulgur",
+"he": "בורגול",
+"en": "bulgur",
+"aisle": "grains",
+"kw": [
+"בורגול"
+]
+},
+{
+"id": "fried-onion",
+"he": "בצל מטוגן",
+"en": "crispy fried onions",
+"aisle": "pantry",
+"kw": [
+"בצל מטוגן"
+]
+},
+{
+"id": "soy-milk",
+"he": "חלב סויה",
+"en": "soy milk",
+"aisle": "dairy",
+"kw": [
+"חלב סויה"
+]
+},
+{
+"id": "bok-choy",
+"he": "בוק צ'וי",
+"en": "bok choy",
+"aisle": "produce",
+"kw": [
+"בוק צ'וי",
+"באקצ'וי",
+"ברוקולי סיני",
+"כרוב סיני",
+"פאק צ'וי"
+]
+},
+{
+"id": "sriracha",
+"he": "סרירצ'ה",
+"en": "sriracha bottle",
+"aisle": "sauces",
+"kw": [
+"סררצ'ה",
+"סרירצ'ה",
+"רוטב צ'ילי",
+"סריראצ'ה"
+]
+},
+{
+"id": "pear",
+"he": "אגס",
+"en": "pears",
+"aisle": "produce",
+"kw": [
+"אגס",
+"אגסים"
+]
+},
+{
+"id": "corn",
+"he": "תירס",
+"en": "corn",
+"aisle": "produce",
+"kw": [
+"תירס"
+]
+},
+{
+"id": "peas",
+"he": "אפונה",
+"en": "green peas",
+"aisle": "produce",
+"kw": [
+"אפונה"
+]
+},
+{
+"id": "gochujang",
+"he": "גוצ'וג'אנג",
+"en": "gochujang tub",
+"aisle": "sauces",
+"kw": [
+"גוצ'וג'אנג"
+]
+},
+{
+"id": "mirin",
+"he": "מירין",
+"en": "mirin bottle",
+"aisle": "sauces",
+"kw": [
+"מירין"
+]
+},
+{
+"id": "enoki",
+"he": "פטריות אנוקי",
+"en": "enoki mushrooms",
+"aisle": "produce",
+"kw": [
+"אנוקי",
+"שימג'י"
+]
+},
+{
+"id": "vermicelli",
+"he": "ורמיצ'לי",
+"en": "rice vermicelli",
+"aisle": "grains",
+"kw": [
+"ורמיצ'לי",
+"אטריות אורז"
+]
+},
+{
+"id": "dashi",
+"he": "דאשי",
+"en": "dashi kombu and bonito",
+"aisle": "spices",
+"kw": [
+"דאשי",
+"אצת",
+"קומבו",
+"אצות",
+"וואקמה"
+]
+},
+{
+"id": "shrimp",
+"he": "שרימפס",
+"en": "raw shrimp",
+"aisle": "fish",
+"kw": [
+"שרימפס"
+]
+},
+{
+"id": "milk",
+"he": "חלב",
+"en": "milk glass and carton",
+"aisle": "dairy",
+"kw": [
+"חלב",
+"חלב מלא"
+]
+},
+{
+"id": "black-tea",
+"he": "תה שחור",
+"en": "black tea leaves",
+"aisle": "other",
+"kw": [
+"תה"
+]
+},
+{
+"id": "onion-powder",
+"he": "אבקת בצל",
+"en": "onion powder",
+"aisle": "spices",
+"kw": [
+"אבקת בצל"
+]
+},
+{
+"id": "furikake",
+"he": "פוריקאקה",
+"en": "furikake seasoning",
+"aisle": "spices",
+"kw": [
+"פוריקאקה"
+]
+},
+{
+"id": "teriyaki",
+"he": "טריאקי",
+"en": "teriyaki sauce",
+"aisle": "sauces",
+"kw": [
+"טריאקי"
+]
+},
+{
+"id": "pecan",
+"he": "פקאן",
+"en": "pecans",
+"aisle": "pantry",
+"kw": [
+"פקאן"
+]
+},
+{
+"id": "pita",
+"he": "פיתה",
+"en": "pita bread",
+"aisle": "bakery",
+"kw": [
+"פיתות",
+"פיתה"
+]
+},
+{
+"id": "parmesan",
+"he": "פרמזן",
+"en": "parmesan wedge grated",
+"aisle": "dairy",
+"kw": [
+"פרמיג'אנו",
+"פרמזן"
+]
+},
+{
+"id": "baking-powder",
+"he": "אבקת אפייה",
+"en": "baking powder",
+"aisle": "baking",
+"kw": [
+"אבקת אפייה"
+]
+},
+{
+"id": "red-pepper",
+"he": "פלפל אדום",
+"en": "red bell pepper",
+"aisle": "produce",
+"kw": [
+"פלפל אדום",
+"פלפל ירוק",
+"פלפל צהוב",
+"פלפלים",
+"גמבה"
+]
+},
+{
+"id": "buns",
+"he": "לחמניות",
+"en": "brioche buns",
+"aisle": "bakery",
+"kw": [
+"לחמניות"
+]
+},
+{
+"id": "pickles",
+"he": "חמוצים",
+"en": "dill pickles",
+"aisle": "canned",
+"kw": [
+"חמוצים"
+]
+},
+{
+"id": "bread",
+"he": "לחם",
+"en": "crusty bread loaf",
+"aisle": "bakery",
+"kw": [
+"לחם",
+"פוקאצ'ה",
+"בצק"
+]
+},
+{
+"id": "lentils",
+"he": "עדשים",
+"en": "lentils",
+"aisle": "grains",
+"kw": [
+"עדשי",
+"עדשים"
+]
+},
+{
+"id": "turmeric",
+"he": "כורכום",
+"en": "turmeric root and powder",
+"aisle": "spices",
+"kw": [
+"כורכום"
+]
+},
+{
+"id": "cumin-seeds",
+"he": "זרעי כמון",
+"en": "cumin seeds",
+"aisle": "spices",
+"kw": [
+"זרעי כמון"
+]
+},
+{
+"id": "halloumi",
+"he": "חלומי",
+"en": "halloumi slices",
+"aisle": "dairy",
+"kw": [
+"חלומי"
+]
+},
+{
+"id": "star-anise",
+"he": "אניס",
+"en": "star anise",
+"aisle": "spices",
+"kw": [
+"אניס"
+]
+},
+{
+"id": "beef-bones",
+"he": "עצמות בקר",
+"en": "beef marrow bones",
+"aisle": "meat",
+"kw": [
+"עצמות"
+]
+},
+{
+"id": "radish",
+"he": "צנונית",
+"en": "radishes",
+"aisle": "produce",
+"kw": [
+"צנונים",
+"צנונית"
+]
+},
+{
+"id": "apple",
+"he": "תפוח",
+"en": "red apples",
+"aisle": "produce",
+"kw": [
+"תפוחים",
+"תפוח"
+]
+},
+{
+"id": "dumplings",
+"he": "כיסונים",
+"en": "dumplings gyoza",
+"aisle": "other",
+"kw": [
+"גיוזות",
+"כיסוני",
+"וונטון"
+]
+},
+{
+"id": "baharat",
+"he": "בהרט",
+"en": "baharat spice blend",
+"aisle": "spices",
+"kw": [
+"בהרט",
+"תבלין",
+"תבלינים",
+"תערובת תיבול",
+"אבקת תיבול",
+"קייג'ון"
+]
+},
+{
+"id": "herbs-mix",
+"he": "עשבי תיבול",
+"en": "mixed fresh herbs",
+"aisle": "herbs",
+"kw": [
+"עשבי תיבול"
+]
+},
+{
+"id": "pine-nuts",
+"he": "צנוברים",
+"en": "pine nuts",
+"aisle": "pantry",
+"kw": [
+"צנוברים"
+]
+},
+{
+"id": "turkey",
+"he": "הודו",
+"en": "raw turkey drumsticks",
+"aisle": "meat",
+"kw": [
+"הודו"
+]
+},
+{
+"id": "salmon",
+"he": "סלמון",
+"en": "raw salmon fillet",
+"aisle": "fish",
+"kw": [
+"סלמון"
+]
+},
+{
+"id": "ketchup",
+"he": "קטשופ",
+"en": "ketchup bottle",
+"aisle": "sauces",
+"kw": [
+"קטשופ"
+]
+},
+{
+"id": "ptitim",
+"he": "פתיתים",
+"en": "israeli couscous ptitim",
+"aisle": "grains",
+"kw": [
+"פתיתים"
+]
+},
+{
+"id": "coconut",
+"he": "קוקוס",
+"en": "shredded coconut and half coconut",
+"aisle": "baking",
+"kw": [
+"קוקוס טחון",
+"קוקוס"
+]
+},
+{
+"id": "bbq-sauce",
+"he": "רוטב ברביקיו",
+"en": "barbecue sauce jar",
+"aisle": "sauces",
+"kw": [
+"ברביקיו"
+]
+},
+{
+"id": "liquid-smoke",
+"he": "עשן נוזלי",
+"en": "liquid smoke bottle",
+"aisle": "sauces",
+"kw": [
+"עשן נוזלי"
+]
+},
+{
+"id": "oats",
+"he": "שיבולת שועל",
+"en": "rolled oats",
+"aisle": "grains",
+"kw": [
+"שיבולת שועל"
+]
+},
+{
+"id": "sweet-potato",
+"he": "בטטה",
+"en": "sweet potatoes",
+"aisle": "produce",
+"kw": [
+"בטטה"
+]
+},
+{
+"id": "oregano",
+"he": "אורגנו",
+"en": "dried oregano and fresh sprigs",
+"aisle": "herbs",
+"kw": [
+"אורגנו",
+"תיבול איטלקי"
+]
+},
+{
+"id": "bay-leaf",
+"he": "עלי דפנה",
+"en": "dried bay leaves",
+"aisle": "spices",
+"kw": [
+"דפנה"
+]
+}
+]
