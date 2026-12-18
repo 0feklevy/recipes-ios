@@ -46,9 +46,27 @@ struct AppMark: View {
                 .overlay(Circle().stroke(Color.black.opacity(0.06), lineWidth: 1).padding(size * 0.085))
             Circle().fill(.white).padding(size * 0.22)
                 .shadow(color: .black.opacity(0.10), radius: size * 0.05, y: size * 0.02)
+            BookmarkShape().fill(LinearGradient.brand).frame(width: size * 0.2, height: size * 0.26)
         }
         .frame(width: size, height: size)
         .onAppear { if spinning { withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { angle = 360 } } }
+    }
+}
+
+/// The bookmark ribbon from the app icon.
+struct BookmarkShape: Shape {
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        let rad = r.width * 0.15, notch = r.height * 0.25
+        p.move(to: CGPoint(x: r.minX, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX, y: r.minY + rad))
+        p.addQuadCurve(to: CGPoint(x: r.minX + rad, y: r.minY), control: CGPoint(x: r.minX, y: r.minY))
+        p.addLine(to: CGPoint(x: r.maxX - rad, y: r.minY))
+        p.addQuadCurve(to: CGPoint(x: r.maxX, y: r.minY + rad), control: CGPoint(x: r.maxX, y: r.minY))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.midX, y: r.maxY - notch))
+        p.closeSubpath()
+        return p
     }
 }
 
@@ -253,6 +271,8 @@ struct ToastView: View {
 
 /// Numbers, units and Latin handles stay left-to-right inside Hebrew text.
 func ltr(_ s: String) -> String { "\u{2066}\(s)\u{2069}" }
+/// Quantity ("⅔ כוס", "2 cups"): first-strong isolate, so Hebrew units read right-to-left after the number.
+func qtyIso(_ s: String) -> String { "\u{2068}\(s)\u{2069}" }
 
 func minutesText(_ m: Int) -> String {
     if m < 60 { return "\(m) דק׳" }

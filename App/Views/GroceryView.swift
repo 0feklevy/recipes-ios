@@ -225,7 +225,7 @@ struct GroceryRow: View {
             }
             IngredientThumb(item: item.ingredientID.flatMap { Catalog.shared.byID[$0] }, size: 34)
             VStack(alignment: .leading, spacing: 2) {
-                (Text(item.quantity.map { ltr($0) + " " } ?? "").font(.app(15, .semibold)) + Text(item.name).font(.app(15)))
+                (Text(item.quantity.map { qtyIso($0) + " " } ?? "").font(.app(15, .semibold)) + Text(item.name).font(.app(15)))
                     .foregroundStyle(item.checked ? Color.ink3 : Color.ink).strikethrough(item.checked)
                 if let r = item.recipeID.flatMap(store.recipe), sameAs <= 1 {
                     Text(r.title).font(.app(12)).foregroundStyle(Color.ink3).lineLimit(1)
@@ -280,7 +280,7 @@ struct AddToGrocerySheet: View {
                                 Image(systemName: selected.contains(i) ? "checkmark.circle.fill" : "circle").font(.system(size: 22))
                                     .foregroundStyle(selected.contains(i) ? Color.dark : Color(hex: 0xCFCFD4))
                                 IngredientThumb(item: Catalog.shared.match(l), size: 36)
-                                (Text(q.map { ltr($0) + " " } ?? "").bold() + Text(n)).font(.app(15)).foregroundStyle(Color.ink).multilineTextAlignment(.leading)
+                                (Text(q.map { qtyIso($0) + " " } ?? "").bold() + Text(n)).font(.app(15)).foregroundStyle(Color.ink).multilineTextAlignment(.leading)
                                 Spacer()
                                 if inPantry { Text("יש בבית").font(.app(11, .semibold)).foregroundStyle(Color.good) }
                             }

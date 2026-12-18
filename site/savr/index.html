@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savr: Save Recipes · Support</title>
+<meta name="description" content="Help and support for Savr: Save Recipes. Save recipes from Instagram, TikTok and the web, plan meals and cook step by step.">
+<style>
+  :root { --brand:#EE3051; --ink:#1d1d1f; --ink2:#5f5f66; --line:#ececf0; --bg:#fff; --soft:#fff4f6; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f2f2f5; --ink2:#a6a6ad; --line:#2c2c30; --bg:#121214; --soft:#2a1a1e; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust:100%; }
+  header { border-bottom:1px solid var(--line); }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; color:var(--ink); text-decoration:none; }
+  .dot { width:30px; height:30px; border-radius:8px; background:var(--brand); display:inline-block; }
+  nav a { color:var(--brand); text-decoration:none; font-weight:600; margin-inline-start:14px; font-size:15px; }
+  .hero { padding:36px 0 8px; }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 8px; }
+  .lead { font-size:19px; color:var(--ink2); margin:0 0 18px; }
+  h2 { font-size:21px; margin:30px 0 10px; }
+  details { border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details[open] summary { margin-bottom:6px; }
+  details p, details ol, details ul { margin:6px 0; }
+  .card { background:var(--soft); border-radius:14px; padding:16px 18px; margin:18px 0; }
+  .card p { margin:0; }
+  .btn { display:inline-block; background:var(--brand); color:#fff; text-decoration:none; font-weight:600; padding:11px 18px; border-radius:12px; }
+  a { color:var(--brand); }
+  ul, ol { padding-inline-start:22px; }
+  section { padding-bottom:30px; }
+  section + section { border-top:1px solid var(--line); }
+  [dir="rtl"] { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Arial Hebrew", Arial, sans-serif; }
+  footer { border-top:1px solid var(--line); padding:20px 0 40px; }
+  .muted { color:var(--ink2); font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./"><span class="dot" aria-hidden="true"></span>Savr</a>
+    <nav><a href="privacy.html">Privacy</a><a href="#he" lang="he">עברית</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="en" lang="en" dir="ltr">
+  <div class="hero">
+    <h1>Savr: Save Recipes</h1>
+    <p class="lead">Save recipes from Instagram, TikTok and the web, plan your week, shop by aisle and cook step by step. Private, on your iPhone, no account.</p>
+    <a class="btn" href="https://github.com/0feklevy">Contact support</a>
+  </div>
+
+  <h2>Getting started</h2>
+  <details>
+    <summary>How do I save a recipe from Instagram, TikTok or a website?</summary>
+    <ol>
+      <li>Open the post or page and tap <strong>Share</strong>.</li>
+      <li>Choose <strong>Savr</strong>. If you don't see it, scroll the row of apps, tap <strong>More</strong> and turn Savr on.</li>
+      <li>Open Savr. The recipe appears at the top of your home screen while it is being imported.</li>
+    </ol>
+    <p>You can also tap the <strong>+</strong> button in Savr to paste a link, take or pick a photo, scan printed text, paste text, browse in the built-in browser, or type a recipe by hand.</p>
+  </details>
+  <details>
+    <summary>Do I need an API key?</summary>
+    <p>Only for automatic extraction, which turns a link, photo or caption into a structured recipe using Claude by Anthropic. Manual entry, search, folders, the meal planner, the shopping list, cook mode, swaps and backups all work without a key.</p>
+  </details>
+  <details>
+    <summary>How do I set up automatic extraction?</summary>
+    <ol>
+      <li>Create an API key in your account on Anthropic's developer platform. Anthropic bills API usage directly to that account.</li>
+      <li>In Savr, open <strong>Settings</strong>, turn on the switch that allows sending content to Claude, and paste your key.</li>
+    </ol>
+    <p>Your key is stored in the iOS Keychain on your iPhone. Only the content you choose to import is sent to Anthropic, using your key. You can turn the switch off or delete the key at any time.</p>
+  </details>
+
+  <h2>Using Savr</h2>
+  <details>
+    <summary>What can I cook with what I have?</summary>
+    <p>Open pantry mode ("What do I have at home?"), add the ingredients you have, and Savr shows the recipes you can make.</p>
+  </details>
+  <details>
+    <summary>How do ingredient swaps work?</summary>
+    <p>In a recipe, tap an ingredient to see substitutes: one for when it's missing, or a healthier option that keeps the taste and texture close to the original.</p>
+  </details>
+  <details>
+    <summary>How do I move my recipes to a new iPhone?</summary>
+    <p>In Settings, export a full backup and save the file somewhere you can reach from the new phone, such as Files or iCloud Drive. On the new iPhone, install Savr and import the backup from Settings.</p>
+  </details>
+  <details>
+    <summary>Is my data private?</summary>
+    <p>Yes. Savr has no accounts, servers, analytics, ads or tracking, and the developer collects nothing. Read the full <a href="privacy.html">privacy policy</a>.</p>
+  </details>
+
+  <div class="card"><p><strong>Still need help?</strong> Reach the developer through <a href="https://github.com/0feklevy">github.com/0feklevy</a>. Please include your iPhone model, iOS version and what happened.</p></div>
+</section>
+
+<section id="he" lang="he" dir="rtl">
+  <div class="hero">
+    <h1>Savr: המתכונים שלי</h1>
+    <p class="lead">שומרים מתכונים מאינסטגרם, מטיקטוק ומהרשת, מתכננים את השבוע, קונים לפי מחלקות ומבשלים צעד אחר צעד. פרטי, באייפון שלכם, בלי הרשמה.</p>
+    <a class="btn" href="https://github.com/0feklevy">פנייה לתמיכה</a>
+  </div>
+
+  <h2>צעדים ראשונים</h2>
+  <details>
+    <summary>איך שומרים מתכון מאינסטגרם, מטיקטוק או מאתר?</summary>
+    <ol>
+      <li>פותחים את הפוסט או הדף ולוחצים על <strong>שיתוף</strong>.</li>
+      <li>בוחרים <strong>Savr</strong>. אם הוא לא מופיע, גוללים בשורת האפליקציות, לוחצים על <strong>עוד</strong> ומפעילים את Savr.</li>
+      <li>פותחים את Savr. המתכון מופיע בראש המסך הראשי בזמן הייבוא.</li>
+    </ol>
+    <p>אפשר גם ללחוץ על כפתור ה־<strong>+</strong> ב־Savr כדי להדביק קישור, לצלם או לבחור תמונה, לסרוק טקסט מודפס, להדביק טקסט, לגלוש בדפדפן המובנה או להקליד מתכון ידנית.</p>
+  </details>
+  <details>
+    <summary>צריך מפתח API?</summary>
+    <p>רק בשביל החילוץ האוטומטי, שהופך קישור, תמונה או כיתוב למתכון מסודר בעזרת Claude של Anthropic. הזנה ידנית, חיפוש, תיקיות, מתכנן הארוחות, רשימת הקניות, מצב הבישול, התחליפים והגיבויים עובדים גם בלי מפתח.</p>
+  </details>
+  <details>
+    <summary>איך מגדירים חילוץ אוטומטי?</summary>
+    <ol>
+      <li>יוצרים מפתח API בחשבון שלכם בפלטפורמת המפתחים של Anthropic. את עלות השימוש גובה Anthropic ישירות מהחשבון הזה.</li>
+      <li>ב־Savr פותחים את <strong>הגדרות</strong>, מפעילים את המתג שמאשר שליחת תוכן ל־Claude ומדביקים את המפתח.</li>
+    </ol>
+    <p>המפתח נשמר ב־Keychain של iOS באייפון. רק התוכן שבחרתם לייבא נשלח ל־Anthropic, באמצעות המפתח שלכם. אפשר לכבות את המתג או למחוק את המפתח בכל רגע.</p>
+  </details>
+
+  <h2>שימוש ב־Savr</h2>
+  <details>
+    <summary>מה אפשר לבשל ממה שיש לי בבית?</summary>
+    <p>פותחים את מצב "מה יש לי בבית", מוסיפים את המצרכים שיש לכם, ו־Savr מראה אילו מתכונים אפשר להכין.</p>
+  </details>
+  <details>
+    <summary>איך עובדים התחליפים למצרכים?</summary>
+    <p>בתוך מתכון לוחצים על מצרך ורואים חלופות: אחת למקרה שהמצרך חסר, ואחת בריאה יותר ששומרת על טעם ומרקם קרובים למקור.</p>
+  </details>
+  <details>
+    <summary>איך מעבירים את המתכונים לאייפון חדש?</summary>
+    <p>בהגדרות מייצאים גיבוי מלא ושומרים את הקובץ במקום שנגיש מהטלפון החדש, למשל באפליקציית הקבצים או ב־iCloud Drive. באייפון החדש מתקינים את Savr ומייבאים את הגיבוי מההגדרות.</p>
+  </details>
+  <details>
+    <summary>המידע שלי פרטי?</summary>
+    <p>כן. ב־Savr אין חשבונות, שרתים, אנליטיקס, פרסומות או מעקב, והמפתח לא אוסף שום מידע. לקריאת <a href="privacy.html">מדיניות הפרטיות המלאה</a>.</p>
+  </details>
+
+  <div class="card"><p><strong>עדיין צריכים עזרה?</strong> אפשר לפנות למפתח דרך <a href="https://github.com/0feklevy">github.com/0feklevy</a>. כדאי לציין את דגם האייפון, את גרסת iOS ומה קרה.</p></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap muted">© 2026 Savr · <a href="privacy.html">Privacy Policy</a> · <a href="privacy.html#he" lang="he">מדיניות פרטיות</a></div>
+</footer>
+</body>
+</html>

@@ -401,7 +401,7 @@ struct IngredientRow: View {
             Button(action: toggle) {
                 HStack(spacing: 12) {
                     IngredientThumb(item: cat, size: 44).opacity(checked ? 0.45 : 1)
-                    (Text(q.map { ltr($0) + " " } ?? "").font(.app(16, .semibold)) + Text(name).font(.app(16)))
+                    (Text(q.map { qtyIso($0) + " " } ?? "").font(.app(16, .semibold)) + Text(name).font(.app(16)))
                         .foregroundStyle(checked ? Color.ink3 : Color.ink)
                         .strikethrough(checked, color: .ink3)
                         .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)

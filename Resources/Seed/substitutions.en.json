@@ -1,0 +1,4735 @@
+{
+  "soy-sauce": {
+    "missing": [
+      {
+        "name": "Teriyaki sauce",
+        "ratio": "Same amount",
+        "how": "Cut back a little on other sugar in the recipe, since teriyaki is sweet.",
+        "impact": "Sweeter and less salty"
+      },
+      {
+        "name": "Worcestershire sauce",
+        "ratio": "¾ the amount",
+        "how": "Add a pinch of salt if needed.",
+        "impact": "Tangy and deep, less Asian umami"
+      },
+      {
+        "name": "Salt + a pinch of brown sugar + a little stock",
+        "ratio": "½ tsp salt per 1 tbsp soy sauce",
+        "how": "Dissolve in a little hot water.",
+        "impact": "Salty, but lacks the fermented depth"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Low-sodium soy sauce",
+        "ratio": "Same amount",
+        "how": "Use exactly like regular soy sauce.",
+        "impact": "Almost identical in taste",
+        "benefit": "About 40% less sodium"
+      },
+      {
+        "name": "Coconut aminos",
+        "ratio": "Same amount",
+        "how": "Add a pinch of salt if it tastes flat.",
+        "impact": "Sweeter and milder",
+        "benefit": "Soy-free, gluten-free, less sodium"
+      }
+    ]
+  },
+  "salt": {
+    "missing": [
+      {
+        "name": "Soy sauce",
+        "ratio": "1 tbsp per ½ tsp salt",
+        "how": "Reduce another liquid in the recipe.",
+        "impact": "Adds brown color and depth"
+      },
+      {
+        "name": "Crumbled feta or chopped olives",
+        "ratio": "To taste",
+        "how": "Add at the end and taste.",
+        "impact": "Adds its own flavor too"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Low-sodium (potassium) salt",
+        "ratio": "Same amount",
+        "how": "Add at the end of cooking.",
+        "impact": "Slightly metallic if overused",
+        "benefit": "Less sodium"
+      },
+      {
+        "name": "Lemon juice and herbs",
+        "ratio": "To taste",
+        "how": "Brighten flavors without salt.",
+        "impact": "Fresh, not salty",
+        "benefit": "Much less sodium"
+      }
+    ]
+  },
+  "green-onion": {
+    "missing": [
+      {
+        "name": "Chives",
+        "ratio": "Same amount",
+        "how": "Chop finely and add at the end.",
+        "impact": "Milder, very close to green onion"
+      },
+      {
+        "name": "Finely chopped red or white onion",
+        "ratio": "½ the amount",
+        "how": "Soak in cold water for 10 minutes to tame the bite.",
+        "impact": "Sharper and less fresh"
+      },
+      {
+        "name": "Leek (white part)",
+        "ratio": "Same amount",
+        "how": "Chop finely and sauté briefly.",
+        "impact": "Sweeter and milder"
+      }
+    ],
+    "healthier": []
+  },
+  "egg": {
+    "missing": [
+      {
+        "name": "Raw tahini + water",
+        "ratio": "1 tbsp tahini + 3 tbsp water per egg",
+        "how": "Whisk until smooth.",
+        "impact": "Binds, but the texture is denser"
+      },
+      {
+        "name": "Mashed banana",
+        "ratio": "¼ cup per egg",
+        "how": "Best for cakes and muffins.",
+        "impact": "Light banana flavor, moist texture"
+      },
+      {
+        "name": "Ground flaxseed + water",
+        "ratio": "1 tbsp flaxseed + 3 tbsp water per egg",
+        "how": "Let sit 5 minutes until thickened.",
+        "impact": "Binds, but doesn't add lift"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Egg whites only",
+        "ratio": "2 whites per whole egg",
+        "how": "Works for omelets and baked goods.",
+        "impact": "Less rich and creamy",
+        "benefit": "Less fat and cholesterol"
+      },
+      {
+        "name": "Mashed silken tofu",
+        "ratio": "¼ cup per egg",
+        "how": "Works for omelets and baking.",
+        "impact": "Mild, no egg flavor",
+        "benefit": "Cholesterol-free"
+      }
+    ]
+  },
+  "black-pepper": {
+    "missing": [
+      {
+        "name": "White pepper",
+        "ratio": "Same amount",
+        "how": "Grind fresh.",
+        "impact": "Milder and earthier, less aromatic"
+      },
+      {
+        "name": "Red pepper flakes",
+        "ratio": "¼ the amount",
+        "how": "Add gradually.",
+        "impact": "A different kind of heat, without the aroma"
+      },
+      {
+        "name": "Hot paprika",
+        "ratio": "½ the amount",
+        "how": "Add at the end.",
+        "impact": "Red color and a slightly sweet flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "sesame-oil": {
+    "missing": [
+      {
+        "name": "Raw tahini thinned with a little oil",
+        "ratio": "Same amount",
+        "how": "Stir until pourable.",
+        "impact": "Sesame flavor, but less toasty"
+      },
+      {
+        "name": "Neutral oil + a pinch of toasted sesame seeds",
+        "ratio": "Same amount",
+        "how": "Toast sesame seeds in a dry pan and stir them into the oil.",
+        "impact": "Similar aroma, but milder"
+      },
+      {
+        "name": "Olive oil",
+        "ratio": "Same amount",
+        "how": "Add only at the end of cooking.",
+        "impact": "No Asian aroma"
+      }
+    ],
+    "healthier": []
+  },
+  "sugar": {
+    "missing": [
+      {
+        "name": "Brown sugar",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Light caramel flavor, moister texture"
+      },
+      {
+        "name": "Honey",
+        "ratio": "¾ the amount",
+        "how": "Reduce liquid by about ¼ cup per cup of honey and lower the oven by 25°F (15°C).",
+        "impact": "Distinct honey flavor, browns faster"
+      },
+      {
+        "name": "Date syrup (silan)",
+        "ratio": "¾ the amount",
+        "how": "Reduce the liquid in the recipe slightly.",
+        "impact": "Rich, caramel-like flavor"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Erythritol or baking stevia",
+        "ratio": "Per package directions",
+        "how": "Convert using the manufacturer's chart.",
+        "impact": "Less crisp texture and a slight cooling aftertaste",
+        "benefit": "Zero calories; doesn't raise blood sugar"
+      },
+      {
+        "name": "Date paste",
+        "ratio": "¾ the amount",
+        "how": "Reduce the liquid in the recipe slightly.",
+        "impact": "Darker color and date flavor",
+        "benefit": "Fiber and minerals"
+      }
+    ]
+  },
+  "olive-oil": {
+    "missing": [
+      {
+        "name": "Canola oil",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Neutral, no olive flavor"
+      },
+      {
+        "name": "Melted butter",
+        "ratio": "Same amount",
+        "how": "Good for baking and gentle sautéing.",
+        "impact": "Richer, buttery flavor"
+      },
+      {
+        "name": "Sunflower oil",
+        "ratio": "Same amount",
+        "how": "Good for cooking and frying.",
+        "impact": "Neutral"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Cooking spray, or a little oil plus stock",
+        "ratio": "Half the amount + a splash of water or stock",
+        "how": "Use a nonstick pan and add stock if it starts to stick.",
+        "impact": "Less rich and less aromatic",
+        "benefit": "Half the calories from oil"
+      },
+      {
+        "name": "Mashed avocado",
+        "ratio": "Same amount, baking only",
+        "how": "Especially good in chocolate cakes.",
+        "impact": "Denser texture",
+        "benefit": "Unsaturated fats and fiber"
+      }
+    ]
+  },
+  "chicken-breast": {
+    "missing": [
+      {
+        "name": "Boneless, skinless chicken thighs",
+        "ratio": "Same amount",
+        "how": "Add 5 minutes of cooking time.",
+        "impact": "Juicier and richer"
+      },
+      {
+        "name": "Turkey breast",
+        "ratio": "Same amount",
+        "how": "Cook the same way.",
+        "impact": "Nearly identical, slightly drier"
+      },
+      {
+        "name": "Extra-firm tofu",
+        "ratio": "Same amount",
+        "how": "Press out the water and pan-fry.",
+        "impact": "Vegetarian, no chicken flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "cornstarch": {
+    "missing": [
+      {
+        "name": "Potato starch",
+        "ratio": "Same amount",
+        "how": "Add at the end and don't boil for long.",
+        "impact": "Very close, a bit clearer"
+      },
+      {
+        "name": "All-purpose flour",
+        "ratio": "Twice the amount",
+        "how": "Cook 2 extra minutes to get rid of the raw flour taste.",
+        "impact": "Cloudier, less glossy"
+      },
+      {
+        "name": "Tapioca starch",
+        "ratio": "Twice the amount",
+        "how": "Mix into cold liquid first.",
+        "impact": "Thicker and more elastic"
+      }
+    ],
+    "healthier": []
+  },
+  "fish-sauce": {
+    "missing": [
+      {
+        "name": "Soy sauce + a squeeze of lemon",
+        "ratio": "Same amount",
+        "how": "Add a little lemon juice for acidity.",
+        "impact": "Less depth, no fishy aroma"
+      },
+      {
+        "name": "Miso thinned with water",
+        "ratio": "1 tbsp miso + 2 tbsp water per 1 tbsp fish sauce",
+        "how": "Dissolve completely before adding.",
+        "impact": "Rounder, milder umami"
+      },
+      {
+        "name": "Mashed anchovy fillet",
+        "ratio": "½ fillet per 1 tsp fish sauce",
+        "how": "Mash with a pinch of salt and a drop of water.",
+        "impact": "Very close, fishy aroma included"
+      }
+    ],
+    "healthier": []
+  },
+  "garlic": {
+    "missing": [
+      {
+        "name": "Garlic powder",
+        "ratio": "¼ tsp per clove",
+        "how": "Add while cooking, not for long frying.",
+        "impact": "Less fresh and sharp"
+      },
+      {
+        "name": "Frozen grated garlic",
+        "ratio": "Same amount",
+        "how": "Thaw or add straight from frozen.",
+        "impact": "Very close"
+      },
+      {
+        "name": "Chives or green onion",
+        "ratio": "2 tbsp per clove",
+        "how": "Add at the end.",
+        "impact": "Mild, without garlic's bite"
+      }
+    ],
+    "healthier": []
+  },
+  "oyster-sauce": {
+    "missing": [
+      {
+        "name": "Hoisin sauce",
+        "ratio": "Same amount",
+        "how": "It's sweeter, so cut back on sugar in the recipe.",
+        "impact": "Sweeter and less briny"
+      },
+      {
+        "name": "Soy sauce + sugar + a pinch of cornstarch",
+        "ratio": "1 tbsp soy + ½ tsp sugar + ¼ tsp cornstarch",
+        "how": "Heat until thickened.",
+        "impact": "Similar color, less briny"
+      },
+      {
+        "name": "Mushroom \"oyster\" sauce (vegetarian)",
+        "ratio": "Same amount",
+        "how": "Also works for vegetarians.",
+        "impact": "Deep, mushroomy umami"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Low-sodium oyster sauce",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Almost identical",
+        "benefit": "Less sodium"
+      }
+    ]
+  },
+  "butter": {
+    "missing": [
+      {
+        "name": "Margarine",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less rich and less aromatic"
+      },
+      {
+        "name": "Solid coconut oil",
+        "ratio": "Same amount",
+        "how": "Good for baking.",
+        "impact": "Light coconut aroma"
+      },
+      {
+        "name": "Olive oil",
+        "ratio": "¾ the amount",
+        "how": "Good for cooking and moist cakes.",
+        "impact": "Olive flavor, less flaky texture"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Olive oil",
+        "ratio": "¾ the amount",
+        "how": "Good for cooking and moist cakes.",
+        "impact": "Less rich and buttery",
+        "benefit": "Unsaturated fat, heart-healthy"
+      },
+      {
+        "name": "Mashed avocado",
+        "ratio": "Same amount",
+        "how": "Good for cakes and muffins, not puff pastry.",
+        "impact": "Slightly green and less flaky",
+        "benefit": "Less saturated fat"
+      }
+    ]
+  },
+  "ginger": {
+    "missing": [
+      {
+        "name": "Ground ginger",
+        "ratio": "¼ tsp per 1 tbsp fresh ginger",
+        "how": "Add during cooking.",
+        "impact": "Warmer and less fresh"
+      },
+      {
+        "name": "Galangal",
+        "ratio": "Same amount",
+        "how": "Use the same way.",
+        "impact": "Close, spicier and more citrusy"
+      },
+      {
+        "name": "A pinch of cinnamon and turmeric",
+        "ratio": "To taste",
+        "how": "Add gradually.",
+        "impact": "Warming, but not the same"
+      }
+    ],
+    "healthier": []
+  },
+  "neutral-oil": {
+    "missing": [
+      {
+        "name": "Canola oil",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Identical"
+      },
+      {
+        "name": "Sunflower oil",
+        "ratio": "Same amount",
+        "how": "Also works for deep-frying.",
+        "impact": "Identical"
+      },
+      {
+        "name": "Light olive oil",
+        "ratio": "Same amount",
+        "how": "Not for high-heat deep-frying.",
+        "impact": "Mild olive flavor"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Cold-pressed canola oil or cooking spray",
+        "ratio": "Half the amount",
+        "how": "Cook in a nonstick pan.",
+        "impact": "Less crisp",
+        "benefit": "Fewer calories"
+      }
+    ]
+  },
+  "onion": {
+    "missing": [
+      {
+        "name": "Green onions",
+        "ratio": "1 bunch per onion",
+        "how": "Use the white parts too.",
+        "impact": "Milder and less sweet"
+      },
+      {
+        "name": "Shallot",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Sweeter and milder"
+      },
+      {
+        "name": "Onion powder",
+        "ratio": "1 tbsp per medium onion",
+        "how": "Add to the liquid.",
+        "impact": "No texture or sweetness"
+      }
+    ],
+    "healthier": []
+  },
+  "cumin": {
+    "missing": [
+      {
+        "name": "Cumin seeds ground in a mortar",
+        "ratio": "Same amount",
+        "how": "Toast 30 seconds in a dry pan, then grind.",
+        "impact": "Identical, even more aromatic"
+      },
+      {
+        "name": "Ground coriander",
+        "ratio": "Same amount",
+        "how": "Add gradually and taste.",
+        "impact": "Less warm and deep"
+      },
+      {
+        "name": "Garam masala",
+        "ratio": "½ the amount",
+        "how": "Add toward the end of cooking.",
+        "impact": "More aromatic and complex"
+      }
+    ],
+    "healthier": []
+  },
+  "parsley": {
+    "missing": [
+      {
+        "name": "Cilantro",
+        "ratio": "Same amount",
+        "how": "Chop finely.",
+        "impact": "Sharper, with a different aroma"
+      },
+      {
+        "name": "Dill",
+        "ratio": "Same amount",
+        "how": "Good with fish and salads.",
+        "impact": "More pronounced flavor"
+      },
+      {
+        "name": "Celery leaves",
+        "ratio": "Same amount",
+        "how": "Good in soups.",
+        "impact": "Slightly bitter"
+      }
+    ],
+    "healthier": []
+  },
+  "chili-oil": {
+    "missing": [
+      {
+        "name": "Olive oil + red pepper flakes",
+        "ratio": "1 tbsp oil + ¼ tsp flakes",
+        "how": "Warm gently and steep 5 minutes.",
+        "impact": "Close, less smoky"
+      },
+      {
+        "name": "Sriracha",
+        "ratio": "½ the amount",
+        "how": "Add gradually.",
+        "impact": "Tangier and sweeter"
+      },
+      {
+        "name": "Sesame oil + chili",
+        "ratio": "Same amount",
+        "how": "Great on noodles.",
+        "impact": "Sesame aroma"
+      }
+    ],
+    "healthier": []
+  },
+  "rice": {
+    "missing": [
+      {
+        "name": "Bulgur",
+        "ratio": "Same amount",
+        "how": "Cook 15 minutes.",
+        "impact": "Earthier and heartier"
+      },
+      {
+        "name": "Couscous",
+        "ratio": "Same amount",
+        "how": "Soak in boiling water for 5 minutes.",
+        "impact": "Lighter and quicker"
+      },
+      {
+        "name": "Israeli couscous (ptitim)",
+        "ratio": "Same amount",
+        "how": "Works as a side dish.",
+        "impact": "Different texture"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Brown rice or brown basmati",
+        "ratio": "Same amount",
+        "how": "Cook about 40 minutes with a little extra water.",
+        "impact": "Nutty and a bit chewier",
+        "benefit": "More fiber and vitamins"
+      },
+      {
+        "name": "Riced cauliflower",
+        "ratio": "Same amount",
+        "how": "Sauté for 5 minutes.",
+        "impact": "Light and vegetal, less starchy",
+        "benefit": "Far fewer carbs"
+      }
+    ]
+  },
+  "shiitake": {
+    "missing": [
+      {
+        "name": "Button mushrooms",
+        "ratio": "Same amount",
+        "how": "Cook 2 minutes longer.",
+        "impact": "Less deep and less smoky"
+      },
+      {
+        "name": "Portobello mushrooms",
+        "ratio": "Same amount",
+        "how": "Slice.",
+        "impact": "Meaty and deep"
+      },
+      {
+        "name": "Dried mushrooms, rehydrated",
+        "ratio": "⅓ the amount",
+        "how": "Use the soaking liquid too.",
+        "impact": "More intense"
+      }
+    ],
+    "healthier": []
+  },
+  "white-pepper": {
+    "missing": [
+      {
+        "name": "Black pepper",
+        "ratio": "Same amount",
+        "how": "Grind finely.",
+        "impact": "Darker and bolder, leaves visible specks"
+      },
+      {
+        "name": "Green or pink peppercorns",
+        "ratio": "Same amount",
+        "how": "Grind fresh.",
+        "impact": "Milder and fruity"
+      }
+    ],
+    "healthier": []
+  },
+  "chili-pepper": {
+    "missing": [
+      {
+        "name": "Red pepper flakes",
+        "ratio": "¼ tsp per chili",
+        "how": "Add to hot oil.",
+        "impact": "Spicy, without the fresh flavor"
+      },
+      {
+        "name": "Green hot pepper",
+        "ratio": "Same amount",
+        "how": "Remove the seeds for less heat.",
+        "impact": "Slightly milder"
+      },
+      {
+        "name": "Sriracha",
+        "ratio": "½ tsp per chili",
+        "how": "Add at the end.",
+        "impact": "Sweet and tangy"
+      }
+    ],
+    "healthier": []
+  },
+  "sesame": {
+    "missing": [
+      {
+        "name": "Toasted pine nuts",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Buttery and mild"
+      },
+      {
+        "name": "Toasted sliced almonds",
+        "ratio": "Same amount",
+        "how": "Toast until golden.",
+        "impact": "Crunchy, no sesame flavor"
+      },
+      {
+        "name": "Toasted sunflower seeds",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Different flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "silan": {
+    "missing": [
+      {
+        "name": "Honey",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Lighter and sweeter, less caramel-like"
+      },
+      {
+        "name": "Maple syrup",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Milder and lighter"
+      },
+      {
+        "name": "Date paste",
+        "ratio": "Same amount",
+        "how": "Loosen with 1 tbsp water.",
+        "impact": "The closest match"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Date paste",
+        "ratio": "Same amount",
+        "how": "Loosen with 1 tbsp water.",
+        "impact": "Slightly thicker",
+        "benefit": "Fiber, no refined sugar"
+      }
+    ]
+  },
+  "avocado": {
+    "missing": [
+      {
+        "name": "Mashed peas or edamame",
+        "ratio": "Same amount",
+        "how": "Mash with lemon and salt.",
+        "impact": "Green and creamy, less rich"
+      },
+      {
+        "name": "Tahini or hummus",
+        "ratio": "Same amount",
+        "how": "Spread in a thin layer.",
+        "impact": "Less creamy, stronger flavor"
+      },
+      {
+        "name": "Soft white cheese",
+        "ratio": "Same amount",
+        "how": "Good as a spread.",
+        "impact": "Tangy and less rich"
+      }
+    ],
+    "healthier": []
+  },
+  "black-beans": {
+    "missing": [
+      {
+        "name": "Kidney beans",
+        "ratio": "Same amount",
+        "how": "Drain and rinse.",
+        "impact": "Milder, different color"
+      },
+      {
+        "name": "Pinto beans",
+        "ratio": "Same amount",
+        "how": "Cook for the same time.",
+        "impact": "Creamy"
+      },
+      {
+        "name": "Cooked chickpeas",
+        "ratio": "Same amount",
+        "how": "Works in hot and cold dishes.",
+        "impact": "Firmer and less starchy"
+      }
+    ],
+    "healthier": []
+  },
+  "paprika": {
+    "missing": [
+      {
+        "name": "Hot paprika",
+        "ratio": "½ the amount",
+        "how": "Good in stews.",
+        "impact": "Spicier"
+      },
+      {
+        "name": "Roasted red pepper",
+        "ratio": "3 tbsp chopped per 1 tsp paprika",
+        "how": "Purée and add to the dish.",
+        "impact": "Moister and fresher"
+      },
+      {
+        "name": "Tomato paste + a pinch of chili",
+        "ratio": "1 tbsp per 1 tsp paprika",
+        "how": "For stews only.",
+        "impact": "Tangy, vivid red color"
+      }
+    ],
+    "healthier": []
+  },
+  "smoked-paprika": {
+    "missing": [
+      {
+        "name": "Sweet paprika + liquid smoke",
+        "ratio": "1 tsp paprika + 1 drop liquid smoke",
+        "how": "Go easy: a tiny bit of liquid smoke is plenty.",
+        "impact": "Very close"
+      },
+      {
+        "name": "Ground chipotle",
+        "ratio": "½ the amount",
+        "how": "Good with meats and vegetables.",
+        "impact": "Spicy and smoky"
+      },
+      {
+        "name": "Cumin + sweet paprika",
+        "ratio": "1:1, to taste",
+        "how": "Mix before adding.",
+        "impact": "Warm and earthy, no smoke"
+      }
+    ],
+    "healthier": []
+  },
+  "chicken-stock": {
+    "missing": [
+      {
+        "name": "Vegetable stock",
+        "ratio": "Same amount",
+        "how": "Swap 1:1 and adjust the salt.",
+        "impact": "Lighter and sweeter, no meaty depth"
+      },
+      {
+        "name": "Chicken bouillon powder + water",
+        "ratio": "1 tsp powder per cup of water",
+        "how": "Dissolve in boiling water and reduce the salt in the recipe.",
+        "impact": "Saltier, more \"packaged\" taste"
+      },
+      {
+        "name": "Water + onion, carrot and a bay leaf",
+        "ratio": "Same amount",
+        "how": "Simmer 20 minutes and strain.",
+        "impact": "Mild, less rich"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Low-sodium chicken stock",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Almost identical",
+        "benefit": "Less sodium"
+      },
+      {
+        "name": "Homemade unsalted bone broth",
+        "ratio": "Same amount",
+        "how": "Season at the end.",
+        "impact": "Richer",
+        "benefit": "More collagen, no additives"
+      }
+    ]
+  },
+  "peanut-butter": {
+    "missing": [
+      {
+        "name": "Raw tahini",
+        "ratio": "Same amount",
+        "how": "Add a little sugar or honey.",
+        "impact": "Less sweet, sesame flavor"
+      },
+      {
+        "name": "Almond butter",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Milder"
+      },
+      {
+        "name": "Cashew butter",
+        "ratio": "Same amount",
+        "how": "Great in sauces.",
+        "impact": "Slightly sweet and creamy"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Natural peanut butter, no added sugar",
+        "ratio": "Same amount",
+        "how": "Stir well before using.",
+        "impact": "Slightly less sweet",
+        "benefit": "No added sugar or hydrogenated oil"
+      },
+      {
+        "name": "Almond butter",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Slightly milder flavor",
+        "benefit": "More vitamin E"
+      }
+    ]
+  },
+  "lime": {
+    "missing": [
+      {
+        "name": "Lemon",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less aromatic and less bitter"
+      },
+      {
+        "name": "Rice vinegar or white vinegar",
+        "ratio": "½ the amount",
+        "how": "Dilute with a little water.",
+        "impact": "Sour only, no citrus aroma"
+      },
+      {
+        "name": "Lemon + a pinch of zest",
+        "ratio": "Same amount",
+        "how": "Grate in a little zest.",
+        "impact": "Very close"
+      }
+    ],
+    "healthier": []
+  },
+  "chili-flakes": {
+    "missing": [
+      {
+        "name": "Fresh chopped hot pepper",
+        "ratio": "½ tsp per 1 tsp flakes",
+        "how": "Add to hot oil.",
+        "impact": "Fresher"
+      },
+      {
+        "name": "Hot paprika",
+        "ratio": "Same amount",
+        "how": "Add gradually.",
+        "impact": "Less spicy"
+      },
+      {
+        "name": "Hot sauce",
+        "ratio": "A few drops",
+        "how": "Add at the end.",
+        "impact": "Liquid and tangy"
+      }
+    ],
+    "healthier": []
+  },
+  "beef-steak": {
+    "missing": [
+      {
+        "name": "Rib-eye or sirloin",
+        "ratio": "Same amount",
+        "how": "Adjust the cooking time to the thickness of the cut.",
+        "impact": "More luxurious and richer"
+      },
+      {
+        "name": "Chicken thighs or breast",
+        "ratio": "Same amount",
+        "how": "Cook to an internal temperature of 165°F (74°C).",
+        "impact": "Lighter, no beef flavor"
+      },
+      {
+        "name": "Large portobello mushrooms",
+        "ratio": "Same amount",
+        "how": "Grill on each side until browned.",
+        "impact": "Vegetarian and meaty"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Lean sirloin or tenderloin",
+        "ratio": "Same amount",
+        "how": "Trim visible fat.",
+        "impact": "Slightly less juicy",
+        "benefit": "Less saturated fat"
+      },
+      {
+        "name": "Grilled portobellos",
+        "ratio": "Same amount",
+        "how": "Grill with a little olive oil.",
+        "impact": "Vegetarian",
+        "benefit": "Cholesterol-free"
+      }
+    ]
+  },
+  "red-onion": {
+    "missing": [
+      {
+        "name": "White onion",
+        "ratio": "Same amount",
+        "how": "Soak in cold water to mellow it.",
+        "impact": "Less sweet, no color"
+      },
+      {
+        "name": "Shallot",
+        "ratio": "Same amount",
+        "how": "Slice thinly.",
+        "impact": "Mild and sweet"
+      },
+      {
+        "name": "Green onions",
+        "ratio": "1 bunch per onion",
+        "how": "Add at the end.",
+        "impact": "Fresher and less sharp"
+      }
+    ],
+    "healthier": []
+  },
+  "lemon": {
+    "missing": [
+      {
+        "name": "Lime",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Slightly bitter and more sour"
+      },
+      {
+        "name": "White wine vinegar",
+        "ratio": "½ the amount",
+        "how": "Dilute with a little water.",
+        "impact": "No citrus aroma"
+      },
+      {
+        "name": "Citric acid",
+        "ratio": "¼ tsp per 1 tbsp juice",
+        "how": "Dissolve in water.",
+        "impact": "Straight sourness"
+      }
+    ],
+    "healthier": []
+  },
+  "rice-vinegar": {
+    "missing": [
+      {
+        "name": "Apple cider vinegar",
+        "ratio": "Same amount",
+        "how": "Add a pinch of sugar.",
+        "impact": "Stronger, less delicate"
+      },
+      {
+        "name": "White wine vinegar",
+        "ratio": "Same amount",
+        "how": "Add a pinch of sugar.",
+        "impact": "Sharper"
+      },
+      {
+        "name": "Lemon juice",
+        "ratio": "Same amount",
+        "how": "Good for salads.",
+        "impact": "Fruitier"
+      }
+    ],
+    "healthier": []
+  },
+  "baking-soda": {
+    "missing": [
+      {
+        "name": "Baking powder",
+        "ratio": "3 times the amount",
+        "how": "Baking powder contains its own acid, so the result may taste slightly tangy and brown less.",
+        "impact": "Slightly bitter if overused"
+      },
+      {
+        "name": "Baker's ammonia (ammonium bicarbonate)",
+        "ratio": "Same amount",
+        "how": "Only for thin, crisp cookies.",
+        "impact": "Faint ammonia smell while baking that disappears"
+      }
+    ],
+    "healthier": []
+  },
+  "basil": {
+    "missing": [
+      {
+        "name": "Fresh oregano",
+        "ratio": "½ the amount",
+        "how": "Add at the end.",
+        "impact": "Stronger and less sweet"
+      },
+      {
+        "name": "Mint",
+        "ratio": "Same amount",
+        "how": "Good in salads.",
+        "impact": "Different, fresh flavor"
+      },
+      {
+        "name": "Parsley + a pinch of anise",
+        "ratio": "Same amount",
+        "how": "Add at the end.",
+        "impact": "Partly similar"
+      }
+    ],
+    "healthier": []
+  },
+  "ground-chicken": {
+    "missing": [
+      {
+        "name": "Chicken breast ground in a food processor",
+        "ratio": "Same amount",
+        "how": "Pulse in short bursts.",
+        "impact": "Identical, and you control the fat"
+      },
+      {
+        "name": "Ground turkey",
+        "ratio": "Same amount",
+        "how": "Add a little oil.",
+        "impact": "Mild and lean"
+      },
+      {
+        "name": "Crumbled tofu",
+        "ratio": "Same amount",
+        "how": "Squeeze and pan-fry until the liquid evaporates.",
+        "impact": "Vegetarian"
+      }
+    ],
+    "healthier": []
+  },
+  "honey": {
+    "missing": [
+      {
+        "name": "Maple syrup",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Thinner and less floral"
+      },
+      {
+        "name": "Date syrup (silan)",
+        "ratio": "Same amount",
+        "how": "Good for baking.",
+        "impact": "Dark and rich"
+      },
+      {
+        "name": "Sugar + water",
+        "ratio": "1¼ cups sugar + ¼ cup water per cup of honey",
+        "how": "Heat until it dissolves into a syrup.",
+        "impact": "Sweet only, no aroma"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Date paste",
+        "ratio": "Same amount",
+        "how": "Loosen with a little water.",
+        "impact": "Thicker",
+        "benefit": "Fiber and minerals"
+      },
+      {
+        "name": "Date syrup (silan)",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Dark and rich",
+        "benefit": "Minerals such as iron"
+      }
+    ]
+  },
+  "cilantro": {
+    "missing": [
+      {
+        "name": "Parsley",
+        "ratio": "Same amount",
+        "how": "Add a squeeze of lemon.",
+        "impact": "No soapy taste"
+      },
+      {
+        "name": "Thai basil",
+        "ratio": "Same amount",
+        "how": "Good in Asian dishes.",
+        "impact": "Sweeter"
+      },
+      {
+        "name": "Celery leaves",
+        "ratio": "Same amount",
+        "how": "Chop finely.",
+        "impact": "Slightly bitter"
+      }
+    ],
+    "healthier": []
+  },
+  "garlic-powder": {
+    "missing": [
+      {
+        "name": "Fresh crushed garlic",
+        "ratio": "1 clove per ¼ tsp",
+        "how": "Sauté briefly.",
+        "impact": "Sharper and fresher"
+      },
+      {
+        "name": "Frozen garlic",
+        "ratio": "1 cube per ¼ tsp",
+        "how": "Add straight in.",
+        "impact": "Very close"
+      },
+      {
+        "name": "Onion powder",
+        "ratio": "Same amount",
+        "how": "Good in spice rubs and marinades.",
+        "impact": "Onion flavor instead of garlic"
+      }
+    ],
+    "healthier": []
+  },
+  "mushrooms": {
+    "missing": [
+      {
+        "name": "Shiitake mushrooms",
+        "ratio": "Same amount",
+        "how": "Remove the tough stems.",
+        "impact": "Deep and earthy"
+      },
+      {
+        "name": "Diced eggplant",
+        "ratio": "Same amount",
+        "how": "Fry well.",
+        "impact": "Meaty texture, no mushroom flavor"
+      },
+      {
+        "name": "Zucchini",
+        "ratio": "Same amount",
+        "how": "Add at the end.",
+        "impact": "Milder and more watery"
+      }
+    ],
+    "healthier": []
+  },
+  "worcestershire": {
+    "missing": [
+      {
+        "name": "Soy sauce + vinegar + sugar",
+        "ratio": "1 tbsp soy + ½ tsp vinegar + a pinch of sugar",
+        "how": "Stir together.",
+        "impact": "Simpler, less complex"
+      },
+      {
+        "name": "Soy sauce",
+        "ratio": "½ the amount",
+        "how": "Add a squeeze of lemon.",
+        "impact": "Saltier and less spiced"
+      },
+      {
+        "name": "Tamarind concentrate",
+        "ratio": "½ the amount",
+        "how": "Add a little soy sauce.",
+        "impact": "Sour and deep"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Low-sodium Worcestershire",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Almost identical",
+        "benefit": "Less sodium"
+      }
+    ]
+  },
+  "sour-cream": {
+    "missing": [
+      {
+        "name": "Greek yogurt",
+        "ratio": "Same amount",
+        "how": "Add 1 tsp lemon juice.",
+        "impact": "Lighter and tangier"
+      },
+      {
+        "name": "Heavy cream + lemon",
+        "ratio": "1 cup cream + 1 tbsp lemon juice",
+        "how": "Let sit 10 minutes to thicken.",
+        "impact": "Very close"
+      },
+      {
+        "name": "Soft white cheese + a little milk",
+        "ratio": "Same amount",
+        "how": "Stir into a smooth cream.",
+        "impact": "Less rich"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "2% Greek yogurt",
+        "ratio": "Same amount",
+        "how": "Add a little lemon juice.",
+        "impact": "Slightly less rich",
+        "benefit": "More protein, less fat"
+      },
+      {
+        "name": "Blended cottage cheese",
+        "ratio": "Same amount",
+        "how": "Blend until smooth.",
+        "impact": "Slightly grainy",
+        "benefit": "More protein"
+      }
+    ]
+  },
+  "coconut-cream": {
+    "missing": [
+      {
+        "name": "Heavy cream",
+        "ratio": "Same amount",
+        "how": "Good for sauces and desserts.",
+        "impact": "No coconut flavor"
+      },
+      {
+        "name": "Reduced coconut milk",
+        "ratio": "2 cups coconut milk per cup of cream",
+        "how": "Simmer over low heat until reduced by half.",
+        "impact": "Less thick, same flavor"
+      },
+      {
+        "name": "Soaked cashews blended with water",
+        "ratio": "1 part cashews to 1 part water",
+        "how": "Blend until smooth and creamy.",
+        "impact": "Mild, no coconut"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Light coconut milk",
+        "ratio": "Same amount",
+        "how": "Thicken with 1 tsp cornstarch.",
+        "impact": "Less rich",
+        "benefit": "Less saturated fat"
+      }
+    ]
+  },
+  "coconut-milk": {
+    "missing": [
+      {
+        "name": "Diluted heavy cream",
+        "ratio": "Half cream, half water",
+        "how": "Good for curries.",
+        "impact": "No coconut flavor"
+      },
+      {
+        "name": "Soy or almond milk + shredded coconut",
+        "ratio": "1 cup milk + ¼ cup coconut",
+        "how": "Blend and strain.",
+        "impact": "Lighter"
+      },
+      {
+        "name": "Regular milk + coconut oil",
+        "ratio": "1 cup milk + 1 tsp coconut oil",
+        "how": "Stir together while heating.",
+        "impact": "Partly similar"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Light coconut milk",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Milder",
+        "benefit": "Fewer calories"
+      },
+      {
+        "name": "Unsweetened almond milk",
+        "ratio": "Same amount",
+        "how": "Thicken with a little cornstarch.",
+        "impact": "No coconut flavor",
+        "benefit": "Much less fat"
+      }
+    ]
+  },
+  "veg-stock": {
+    "missing": [
+      {
+        "name": "Water + vegetable bouillon powder",
+        "ratio": "1 tsp powder per cup of water",
+        "how": "Dissolve in boiling water.",
+        "impact": "Saltier"
+      },
+      {
+        "name": "Chicken stock",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Richer, but not vegetarian"
+      },
+      {
+        "name": "Water with onion and carrot",
+        "ratio": "Same amount",
+        "how": "Simmer 15 minutes and strain.",
+        "impact": "Mild"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Low-sodium vegetable stock",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Almost identical",
+        "benefit": "Less sodium"
+      }
+    ]
+  },
+  "mozzarella": {
+    "missing": [
+      {
+        "name": "Mild yellow cheese (Gouda or Edam)",
+        "ratio": "Same amount",
+        "how": "Shred.",
+        "impact": "Less stretchy, stronger flavor"
+      },
+      {
+        "name": "Soft goat cheese",
+        "ratio": "½ the amount",
+        "how": "Good on pizza.",
+        "impact": "Tangier"
+      },
+      {
+        "name": "Bulgarian feta",
+        "ratio": "½ the amount",
+        "how": "Crumble on top.",
+        "impact": "Salty and sharp"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Part-skim mozzarella (5% fat)",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Slightly less stretchy",
+        "benefit": "Less fat"
+      }
+    ]
+  },
+  "sun-dried-tomato": {
+    "missing": [
+      {
+        "name": "Roasted cherry tomatoes",
+        "ratio": "Same amount",
+        "how": "Roast in the oven for 30 minutes.",
+        "impact": "Sweet but less concentrated"
+      },
+      {
+        "name": "Tomato paste",
+        "ratio": "1 tbsp per 3 pieces",
+        "how": "Add a pinch of sugar.",
+        "impact": "Concentrated, no texture"
+      },
+      {
+        "name": "Roasted red pepper",
+        "ratio": "Same amount",
+        "how": "Cut into strips.",
+        "impact": "Sweeter"
+      }
+    ],
+    "healthier": []
+  },
+  "cinnamon": {
+    "missing": [
+      {
+        "name": "Nutmeg",
+        "ratio": "¼ the amount",
+        "how": "Grate fresh.",
+        "impact": "Warm and less sweet"
+      },
+      {
+        "name": "Cardamom",
+        "ratio": "½ the amount",
+        "how": "Good for baking.",
+        "impact": "Floral"
+      },
+      {
+        "name": "Pumpkin pie spice",
+        "ratio": "Same amount",
+        "how": "Check that it contains cinnamon.",
+        "impact": "More complex"
+      }
+    ],
+    "healthier": []
+  },
+  "cardamom": {
+    "missing": [
+      {
+        "name": "Cinnamon + a pinch of nutmeg",
+        "ratio": "Same amount",
+        "how": "Mix before adding.",
+        "impact": "Less floral"
+      },
+      {
+        "name": "Ground star anise",
+        "ratio": "¼ the amount",
+        "how": "Use sparingly; it's strong.",
+        "impact": "Spicier, with a licorice note"
+      },
+      {
+        "name": "Garam masala",
+        "ratio": "½ the amount",
+        "how": "Good in savory dishes.",
+        "impact": "More general"
+      }
+    ],
+    "healthier": []
+  },
+  "garam-masala": {
+    "missing": [
+      {
+        "name": "Cumin + cinnamon + a pinch of nutmeg",
+        "ratio": "Same amount",
+        "how": "Mix before adding.",
+        "impact": "Simpler, but close"
+      },
+      {
+        "name": "Baharat",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less spicy"
+      },
+      {
+        "name": "Curry powder",
+        "ratio": "Same amount",
+        "how": "Add toward the end of cooking.",
+        "impact": "Yellow and slightly sweet"
+      }
+    ],
+    "healthier": []
+  },
+  "coriander-ground": {
+    "missing": [
+      {
+        "name": "Ground cumin",
+        "ratio": "½ the amount",
+        "how": "Add gradually.",
+        "impact": "Warmer, less citrusy"
+      },
+      {
+        "name": "Garam masala",
+        "ratio": "½ the amount",
+        "how": "Add toward the end of cooking.",
+        "impact": "More complex"
+      },
+      {
+        "name": "Fresh cilantro",
+        "ratio": "3 times the amount",
+        "how": "Chop and add at the end.",
+        "impact": "Fresher, less warm"
+      }
+    ],
+    "healthier": []
+  },
+  "cream": {
+    "missing": [
+      {
+        "name": "Milk + butter",
+        "ratio": "¾ cup milk + ¼ cup melted butter",
+        "how": "Stir together. Won't whip.",
+        "impact": "Lighter"
+      },
+      {
+        "name": "Coconut milk",
+        "ratio": "Same amount",
+        "how": "Good for curries and soups.",
+        "impact": "Coconut flavor"
+      },
+      {
+        "name": "Unsweetened evaporated milk",
+        "ratio": "Same amount",
+        "how": "Good for sauces.",
+        "impact": "Less rich"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Greek yogurt",
+        "ratio": "Same amount",
+        "how": "Stir in off the heat so it doesn't split.",
+        "impact": "Tangy and less rich",
+        "benefit": "Much less fat, more protein"
+      },
+      {
+        "name": "Cashew cream",
+        "ratio": "Same amount",
+        "how": "Blend soaked cashews with water.",
+        "impact": "Plant-based and slightly sweet",
+        "benefit": "No saturated fat"
+      }
+    ]
+  },
+  "ground-beef": {
+    "missing": [
+      {
+        "name": "Ground turkey or chicken",
+        "ratio": "Same amount",
+        "how": "Add 1 tbsp oil so it doesn't dry out.",
+        "impact": "Lighter and drier"
+      },
+      {
+        "name": "Cooked lentils",
+        "ratio": "Same amount",
+        "how": "Good in sauces and patties.",
+        "impact": "Vegetarian and earthy"
+      },
+      {
+        "name": "Chopped sautéed mushrooms",
+        "ratio": "Same amount",
+        "how": "Sauté until the liquid evaporates.",
+        "impact": "Semi-meaty, vegetarian"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Lean ground turkey",
+        "ratio": "Same amount",
+        "how": "Add 1 tbsp olive oil so it doesn't dry out.",
+        "impact": "Lighter and less juicy",
+        "benefit": "Less saturated fat"
+      },
+      {
+        "name": "Half meat, half lentils or mushrooms",
+        "ratio": "50/50",
+        "how": "Mix before cooking.",
+        "impact": "Less meaty",
+        "benefit": "More fiber, less fat"
+      }
+    ]
+  },
+  "black-sesame": {
+    "missing": [
+      {
+        "name": "Toasted white sesame seeds",
+        "ratio": "Same amount",
+        "how": "Toast until golden.",
+        "impact": "Less earthy, no black color"
+      },
+      {
+        "name": "Chia seeds",
+        "ratio": "Same amount",
+        "how": "Sprinkle on.",
+        "impact": "Neutral flavor"
+      },
+      {
+        "name": "Poppy seeds",
+        "ratio": "Same amount",
+        "how": "Good for baked goods.",
+        "impact": "Smaller seed, mildly nutty"
+      }
+    ],
+    "healthier": []
+  },
+  "vanilla": {
+    "missing": [
+      {
+        "name": "Vanilla sugar",
+        "ratio": "1 tbsp per ½ tsp extract",
+        "how": "Reduce the sugar in the recipe slightly.",
+        "impact": "Milder aroma"
+      },
+      {
+        "name": "Grated orange or lemon zest",
+        "ratio": "1 tsp per ½ tsp extract",
+        "how": "Add to the batter.",
+        "impact": "Citrusy, not vanilla"
+      },
+      {
+        "name": "Cinnamon",
+        "ratio": "¼ the amount",
+        "how": "Cakes only.",
+        "impact": "Warm and different"
+      }
+    ],
+    "healthier": []
+  },
+  "dill": {
+    "missing": [
+      {
+        "name": "Cilantro",
+        "ratio": "Same amount",
+        "how": "Chop finely.",
+        "impact": "Sharper and different"
+      },
+      {
+        "name": "Parsley + a pinch of fennel seeds",
+        "ratio": "Same amount",
+        "how": "Chop and mix.",
+        "impact": "Close"
+      },
+      {
+        "name": "Tarragon",
+        "ratio": "½ the amount",
+        "how": "Good with fish.",
+        "impact": "Strong anise flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "curry-paste": {
+    "missing": [
+      {
+        "name": "Curry powder + garlic",
+        "ratio": "1 tbsp powder + 1 garlic clove per 1 tbsp paste",
+        "how": "Fry in hot oil for 1 minute.",
+        "impact": "Less fresh"
+      },
+      {
+        "name": "Tomato paste + spices",
+        "ratio": "To taste",
+        "how": "Add cumin, turmeric and chili.",
+        "impact": "Less authentic"
+      },
+      {
+        "name": "A different color of curry paste",
+        "ratio": "Same amount",
+        "how": "Start with a little and check the heat.",
+        "impact": "Different flavor and color"
+      }
+    ],
+    "healthier": []
+  },
+  "miso": {
+    "missing": [
+      {
+        "name": "Soy sauce + tahini",
+        "ratio": "½ tbsp soy + ½ tbsp tahini per 1 tbsp miso",
+        "how": "Stir together.",
+        "impact": "Salty and less complex"
+      },
+      {
+        "name": "Dashi powder",
+        "ratio": "¼ tsp per 1 tbsp miso",
+        "how": "Good for soups.",
+        "impact": "More oceanic, less thick"
+      },
+      {
+        "name": "Mushroom \"oyster\" sauce",
+        "ratio": "Same amount",
+        "how": "Add at the end.",
+        "impact": "Less rounded umami"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Low-sodium miso",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Slightly milder",
+        "benefit": "Less sodium"
+      }
+    ]
+  },
+  "ramen": {
+    "missing": [
+      {
+        "name": "Egg noodles",
+        "ratio": "Same amount",
+        "how": "Cook per package directions.",
+        "impact": "More delicate"
+      },
+      {
+        "name": "Thin spaghetti",
+        "ratio": "Same amount",
+        "how": "Add about ½ tbsp baking soda per liter (quart) of cooking water.",
+        "impact": "Very close, springy like ramen"
+      },
+      {
+        "name": "Rice noodles",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Gluten-free and a bit different"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Soba noodles",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Earthy",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Whole-wheat noodles",
+        "ratio": "Same amount",
+        "how": "Cook per package directions.",
+        "impact": "A bit heavier",
+        "benefit": "More fiber"
+      }
+    ]
+  },
+  "ground-pork": {
+    "missing": [
+      {
+        "name": "Ground chicken or turkey",
+        "ratio": "Same amount",
+        "how": "Add 1 tbsp oil.",
+        "impact": "Less rich"
+      },
+      {
+        "name": "Ground beef",
+        "ratio": "Same amount",
+        "how": "Use the same way.",
+        "impact": "Close"
+      },
+      {
+        "name": "Half chicken, half beef",
+        "ratio": "50/50",
+        "how": "Mix before cooking.",
+        "impact": "Balanced"
+      }
+    ],
+    "healthier": []
+  },
+  "pork": {
+    "missing": [
+      {
+        "name": "Chicken breast or thighs",
+        "ratio": "Same amount",
+        "how": "Shorten the cooking time.",
+        "impact": "Milder and leaner"
+      },
+      {
+        "name": "Beef",
+        "ratio": "Same amount",
+        "how": "Good for long braising.",
+        "impact": "Stronger flavor"
+      },
+      {
+        "name": "Turkey",
+        "ratio": "Same amount",
+        "how": "Add a little oil.",
+        "impact": "Drier"
+      }
+    ],
+    "healthier": []
+  },
+  "tamarind": {
+    "missing": [
+      {
+        "name": "Lime juice + a pinch of brown sugar",
+        "ratio": "1 tbsp lime + ½ tsp sugar per 1 tbsp tamarind",
+        "how": "Stir until the sugar dissolves.",
+        "impact": "Sweet-sour, less deep"
+      },
+      {
+        "name": "Pomegranate molasses",
+        "ratio": "Same amount",
+        "how": "Good in sauces and stews.",
+        "impact": "Fruitier"
+      },
+      {
+        "name": "Vinegar + date syrup",
+        "ratio": "1 tsp vinegar + 1 tsp date syrup per 1 tbsp",
+        "how": "Stir together.",
+        "impact": "Similar flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "vinegar": {
+    "missing": [
+      {
+        "name": "Lemon juice",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Fruitier and softer"
+      },
+      {
+        "name": "Wine vinegar",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Milder"
+      },
+      {
+        "name": "Apple cider vinegar",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Slightly sweet"
+      }
+    ],
+    "healthier": []
+  },
+  "mint": {
+    "missing": [
+      {
+        "name": "Basil",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "Sweeter and less fresh"
+      },
+      {
+        "name": "Parsley + a squeeze of lemon",
+        "ratio": "Same amount",
+        "how": "Chop and mix.",
+        "impact": "Less cooling"
+      },
+      {
+        "name": "Dried mint",
+        "ratio": "⅓ the amount",
+        "how": "Add during cooking.",
+        "impact": "Less fresh"
+      }
+    ],
+    "healthier": []
+  },
+  "shaoxing": {
+    "missing": [
+      {
+        "name": "Dry sherry",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Very close"
+      },
+      {
+        "name": "Mirin",
+        "ratio": "Same amount",
+        "how": "Reduce the sugar in the recipe.",
+        "impact": "Sweeter"
+      },
+      {
+        "name": "Dry white wine + a splash of soy sauce",
+        "ratio": "Same amount",
+        "how": "Stir together.",
+        "impact": "Less deep"
+      }
+    ],
+    "healthier": []
+  },
+  "msg": {
+    "missing": [
+      {
+        "name": "Soy sauce",
+        "ratio": "½ tsp per ¼ tsp MSG",
+        "how": "Reduce the salt in the recipe.",
+        "impact": "Umami, but adds color"
+      },
+      {
+        "name": "Ground dried mushrooms",
+        "ratio": "Twice the amount",
+        "how": "Grind to a fine powder.",
+        "impact": "More aromatic"
+      },
+      {
+        "name": "Grated Parmesan",
+        "ratio": "Twice the amount",
+        "how": "Add at the end.",
+        "impact": "Cheesy flavor"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Shiitake mushroom powder",
+        "ratio": "Twice the amount",
+        "how": "Grind dried mushrooms into a powder.",
+        "impact": "Similar umami",
+        "benefit": "No additives"
+      }
+    ]
+  },
+  "condensed-milk": {
+    "missing": [
+      {
+        "name": "Milk + sugar, simmered",
+        "ratio": "2 cups milk + ⅔ cup sugar per cup of condensed milk",
+        "how": "Simmer on low for about 40 minutes, stirring, until reduced by half and thick.",
+        "impact": "Very close, but takes time"
+      },
+      {
+        "name": "Milk powder + sugar + hot water",
+        "ratio": "½ cup powder + ½ cup sugar + ⅓ cup water",
+        "how": "Stir and heat until the sugar dissolves.",
+        "impact": "Close"
+      },
+      {
+        "name": "Coconut milk simmered with sugar",
+        "ratio": "Same amount",
+        "how": "Reduce by half.",
+        "impact": "Coconut aroma, vegan"
+      }
+    ],
+    "healthier": []
+  },
+  "hoisin": {
+    "missing": [
+      {
+        "name": "BBQ sauce + soy sauce",
+        "ratio": "Same amount",
+        "how": "Add a splash of soy sauce.",
+        "impact": "Smokier"
+      },
+      {
+        "name": "Honey + soy sauce + tahini",
+        "ratio": "1 tbsp honey + 1 tbsp soy + ½ tsp tahini",
+        "how": "Stir together.",
+        "impact": "Simpler"
+      },
+      {
+        "name": "Oyster sauce + sugar",
+        "ratio": "1 tbsp sauce + 1 tsp sugar",
+        "how": "Stir until the sugar dissolves.",
+        "impact": "Briny and less sweet"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Reduced-sugar hoisin",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Slightly less sweet",
+        "benefit": "Less sugar"
+      }
+    ]
+  },
+  "cauliflower": {
+    "missing": [
+      {
+        "name": "Broccoli",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Green and more delicate"
+      },
+      {
+        "name": "Zucchini",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Watery and mild"
+      },
+      {
+        "name": "Potato",
+        "ratio": "Same amount",
+        "how": "Cook longer.",
+        "impact": "Starchy"
+      }
+    ],
+    "healthier": []
+  },
+  "chocolate-chips": {
+    "missing": [
+      {
+        "name": "Chopped dark chocolate",
+        "ratio": "Same amount",
+        "how": "Chop into small pieces.",
+        "impact": "Melts less evenly"
+      },
+      {
+        "name": "Chopped nuts",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Crunchy, no chocolate"
+      },
+      {
+        "name": "Carob chips",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Sweet and less rich"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "70% dark chocolate",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "More bitter",
+        "benefit": "Less sugar"
+      },
+      {
+        "name": "Cacao nibs",
+        "ratio": "Half the amount",
+        "how": "Add a little sugar to the batter if needed.",
+        "impact": "Bitter and crunchy",
+        "benefit": "More antioxidants"
+      }
+    ]
+  },
+  "clove": {
+    "missing": [
+      {
+        "name": "Nutmeg",
+        "ratio": "½ the amount",
+        "how": "Grate fresh.",
+        "impact": "Sweeter, less pungent"
+      },
+      {
+        "name": "Cinnamon",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Sweeter"
+      },
+      {
+        "name": "Ground allspice",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Very close"
+      }
+    ],
+    "healthier": []
+  },
+  "bean-sprouts": {
+    "missing": [
+      {
+        "name": "Finely shredded napa or green cabbage",
+        "ratio": "Same amount",
+        "how": "Add at the end.",
+        "impact": "Crunchy, less delicate"
+      },
+      {
+        "name": "Alfalfa or sunflower sprouts",
+        "ratio": "Same amount",
+        "how": "Add fresh.",
+        "impact": "Close"
+      },
+      {
+        "name": "Grated carrot",
+        "ratio": "½ the amount",
+        "how": "Add at the end.",
+        "impact": "Sweeter"
+      }
+    ],
+    "healthier": []
+  },
+  "lemongrass": {
+    "missing": [
+      {
+        "name": "Lemon zest + a slice of ginger",
+        "ratio": "Zest of 1 lemon per stalk",
+        "how": "Add to the liquid and remove at the end.",
+        "impact": "Close, less floral"
+      },
+      {
+        "name": "Kaffir lime leaves",
+        "ratio": "3 leaves per stalk",
+        "how": "Add while cooking.",
+        "impact": "Citrusy and aromatic"
+      },
+      {
+        "name": "Lemon juice",
+        "ratio": "1 tsp per stalk",
+        "how": "Add at the end.",
+        "impact": "Sour only"
+      }
+    ],
+    "healthier": []
+  },
+  "cod": {
+    "missing": [
+      {
+        "name": "Another white fish (hake or tilapia)",
+        "ratio": "Same amount",
+        "how": "Cook according to thickness.",
+        "impact": "Close"
+      },
+      {
+        "name": "Sole or trout fillet",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "More delicate"
+      },
+      {
+        "name": "Chicken breast",
+        "ratio": "Same amount",
+        "how": "Cook until done.",
+        "impact": "No seafood flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "red-wine": {
+    "missing": [
+      {
+        "name": "Beef stock + wine vinegar",
+        "ratio": "1 cup stock + 1 tsp vinegar",
+        "how": "Stir together before adding.",
+        "impact": "Less deep"
+      },
+      {
+        "name": "Red grape juice + vinegar",
+        "ratio": "½ cup juice + 1 tbsp vinegar per ½ cup wine",
+        "how": "Stir together and reduce the sugar in the recipe.",
+        "impact": "Sweeter"
+      },
+      {
+        "name": "Pomegranate juice",
+        "ratio": "Same amount",
+        "how": "Reduce the sugar in the recipe.",
+        "impact": "Fruity and tangy"
+      }
+    ],
+    "healthier": []
+  },
+  "white-wine": {
+    "missing": [
+      {
+        "name": "Chicken stock + lemon",
+        "ratio": "Same amount",
+        "how": "Add a little lemon juice.",
+        "impact": "Less deep"
+      },
+      {
+        "name": "Another dry white wine or vermouth",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Slightly more herbal"
+      },
+      {
+        "name": "White grape juice + vinegar",
+        "ratio": "½ cup juice + 1 tsp vinegar per ½ cup wine",
+        "how": "Stir together and reduce the sugar in the recipe.",
+        "impact": "Sweeter"
+      }
+    ],
+    "healthier": []
+  },
+  "shallot": {
+    "missing": [
+      {
+        "name": "Red onion",
+        "ratio": "Same amount",
+        "how": "Chop finely.",
+        "impact": "Stronger"
+      },
+      {
+        "name": "White onion + a pinch of garlic",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "Less delicate"
+      },
+      {
+        "name": "Green onion (white part)",
+        "ratio": "Same amount",
+        "how": "Sauté briefly.",
+        "impact": "Light and fresh"
+      }
+    ],
+    "healthier": []
+  },
+  "thyme": {
+    "missing": [
+      {
+        "name": "Oregano",
+        "ratio": "½ the amount",
+        "how": "Add during cooking.",
+        "impact": "Stronger"
+      },
+      {
+        "name": "Mediterranean herb blend",
+        "ratio": "Same amount",
+        "how": "Add during cooking.",
+        "impact": "Less focused"
+      },
+      {
+        "name": "Rosemary",
+        "ratio": "½ the amount",
+        "how": "Chop finely.",
+        "impact": "Piney and strong"
+      }
+    ],
+    "healthier": []
+  },
+  "mustard": {
+    "missing": [
+      {
+        "name": "Mustard powder + water",
+        "ratio": "½ the amount",
+        "how": "Mix with water and let stand 10 minutes.",
+        "impact": "Hotter"
+      },
+      {
+        "name": "Grated horseradish + a dash of vinegar",
+        "ratio": "½ the amount",
+        "how": "Stir together.",
+        "impact": "Hotter and less tangy"
+      },
+      {
+        "name": "Mayonnaise + a dash of vinegar",
+        "ratio": "Same amount",
+        "how": "Stir together.",
+        "impact": "Smooth and less sharp"
+      }
+    ],
+    "healthier": []
+  },
+  "butter-beans": {
+    "missing": [
+      {
+        "name": "Great Northern or navy beans",
+        "ratio": "Same amount",
+        "how": "Drain and rinse.",
+        "impact": "Similar, smaller beans"
+      },
+      {
+        "name": "Cooked chickpeas",
+        "ratio": "Same amount",
+        "how": "Drain.",
+        "impact": "Slightly nutty"
+      },
+      {
+        "name": "Cannellini beans",
+        "ratio": "Same amount",
+        "how": "Drain and rinse.",
+        "impact": "Creamy"
+      }
+    ],
+    "healthier": []
+  },
+  "gnocchi": {
+    "missing": [
+      {
+        "name": "Short pasta",
+        "ratio": "Same amount",
+        "how": "Cook per package directions.",
+        "impact": "Less soft"
+      },
+      {
+        "name": "Boiled potatoes",
+        "ratio": "Same amount",
+        "how": "Cut into cubes and brown in a skillet.",
+        "impact": "Starchy, no dough"
+      },
+      {
+        "name": "Mini potato pancakes",
+        "ratio": "Same amount",
+        "how": "Fry until golden.",
+        "impact": "Crispier"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat or chickpea-flour gnocchi",
+        "ratio": "Same amount",
+        "how": "Cook until they float.",
+        "impact": "A bit heavier",
+        "benefit": "More fiber and protein"
+      },
+      {
+        "name": "Sweet potato gnocchi",
+        "ratio": "Same amount",
+        "how": "Cook until they float.",
+        "impact": "Sweeter",
+        "benefit": "More vitamin A"
+      }
+    ]
+  },
+  "peanuts": {
+    "missing": [
+      {
+        "name": "Cashews",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Sweet and mild"
+      },
+      {
+        "name": "Almonds",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "Crunchy"
+      },
+      {
+        "name": "Toasted sunflower seeds",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Milder, peanut-free"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Unsalted peanuts",
+        "ratio": "Same amount",
+        "how": "Roast at home and salt to taste.",
+        "impact": "Slightly less seasoned",
+        "benefit": "Less sodium"
+      }
+    ]
+  },
+  "tahini": {
+    "missing": [
+      {
+        "name": "Peanut butter",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Sweeter"
+      },
+      {
+        "name": "Almond butter",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Milder"
+      },
+      {
+        "name": "Toasted sesame seeds + oil",
+        "ratio": "¼ cup seeds + 1 tbsp oil per ¼ cup tahini",
+        "how": "Blend in a food processor until smooth.",
+        "impact": "Homemade and slightly grainy"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole (unhulled) tahini",
+        "ratio": "Same amount",
+        "how": "Stir well before using.",
+        "impact": "Darker and slightly bitter",
+        "benefit": "More fiber and calcium"
+      },
+      {
+        "name": "Greek yogurt + lemon",
+        "ratio": "½ the amount",
+        "how": "For sauces only.",
+        "impact": "Very tangy",
+        "benefit": "Less fat"
+      }
+    ]
+  },
+  "noodles": {
+    "missing": [
+      {
+        "name": "Thin spaghetti",
+        "ratio": "Same amount",
+        "how": "Cook per package directions.",
+        "impact": "Close"
+      },
+      {
+        "name": "Rice noodles",
+        "ratio": "Same amount",
+        "how": "Soak in hot water until soft.",
+        "impact": "Gluten-free"
+      },
+      {
+        "name": "Vermicelli",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Thinner"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat noodles",
+        "ratio": "Same amount",
+        "how": "Cook per package directions.",
+        "impact": "A bit heavier",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Zucchini noodles",
+        "ratio": "Same amount",
+        "how": "Stir-fry for just 1 minute.",
+        "impact": "Light and watery",
+        "benefit": "Far fewer carbs"
+      }
+    ]
+  },
+  "broccoli": {
+    "missing": [
+      {
+        "name": "Cauliflower",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Milder"
+      },
+      {
+        "name": "Green beans",
+        "ratio": "Same amount",
+        "how": "Cook until just tender.",
+        "impact": "Crisp"
+      },
+      {
+        "name": "Spinach",
+        "ratio": "½ the amount",
+        "how": "Add at the end.",
+        "impact": "Delicate"
+      }
+    ],
+    "healthier": []
+  },
+  "leek": {
+    "missing": [
+      {
+        "name": "Green onions",
+        "ratio": "Twice the amount",
+        "how": "Add at the end.",
+        "impact": "Sharper"
+      },
+      {
+        "name": "White onion",
+        "ratio": "Same amount",
+        "how": "Cook slowly over medium heat.",
+        "impact": "Sweet"
+      },
+      {
+        "name": "Shallot",
+        "ratio": "Same amount",
+        "how": "Chop finely.",
+        "impact": "Mild"
+      }
+    ],
+    "healthier": []
+  },
+  "carrot": {
+    "missing": [
+      {
+        "name": "Sweet potato",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Sweeter and softer"
+      },
+      {
+        "name": "Pumpkin or squash",
+        "ratio": "Same amount",
+        "how": "Shorten the cooking time.",
+        "impact": "Sweet and soft"
+      },
+      {
+        "name": "Celery",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Less sweet"
+      }
+    ],
+    "healthier": []
+  },
+  "papaya": {
+    "missing": [
+      {
+        "name": "Green mango",
+        "ratio": "Same amount",
+        "how": "Grate.",
+        "impact": "More sour"
+      },
+      {
+        "name": "Kohlrabi or carrot",
+        "ratio": "Same amount",
+        "how": "Grate finely.",
+        "impact": "Crunchy"
+      },
+      {
+        "name": "Cucumber",
+        "ratio": "Same amount",
+        "how": "Grate and squeeze out the liquid.",
+        "impact": "Watery"
+      }
+    ],
+    "healthier": []
+  },
+  "green-beans": {
+    "missing": [
+      {
+        "name": "Asparagus",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Delicate"
+      },
+      {
+        "name": "Peas",
+        "ratio": "Same amount",
+        "how": "Cook a few minutes.",
+        "impact": "Sweet"
+      },
+      {
+        "name": "Broccoli",
+        "ratio": "Same amount",
+        "how": "Cook a few minutes.",
+        "impact": "Softer"
+      }
+    ],
+    "healthier": []
+  },
+  "palm-sugar": {
+    "missing": [
+      {
+        "name": "Brown sugar",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less caramel-like"
+      },
+      {
+        "name": "Coconut sugar",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Very close"
+      },
+      {
+        "name": "Honey or date syrup",
+        "ratio": "¾ the amount",
+        "how": "Reduce the liquid in the recipe slightly.",
+        "impact": "Liquid, with a pronounced flavor"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Coconut sugar",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Almost identical",
+        "benefit": "Slightly lower glycemic index"
+      },
+      {
+        "name": "Date syrup (silan)",
+        "ratio": "¾ the amount",
+        "how": "Reduce the liquid in the recipe slightly.",
+        "impact": "Dark and rich",
+        "benefit": "Minerals"
+      }
+    ]
+  },
+  "chicken-thigh": {
+    "missing": [
+      {
+        "name": "Chicken breast",
+        "ratio": "Same amount",
+        "how": "Shorten the cooking time and add a little oil.",
+        "impact": "Drier"
+      },
+      {
+        "name": "Turkey thigh",
+        "ratio": "Same amount",
+        "how": "Cook a little longer.",
+        "impact": "Close"
+      },
+      {
+        "name": "Chicken drumsticks",
+        "ratio": "Same amount",
+        "how": "Cook longer.",
+        "impact": "Juicy, bone-in"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Skinless chicken thighs",
+        "ratio": "Same amount",
+        "how": "Remove the skin and visible fat.",
+        "impact": "Slightly less juicy",
+        "benefit": "Less saturated fat"
+      },
+      {
+        "name": "Chicken breast",
+        "ratio": "Same amount",
+        "how": "Shorten the cooking time.",
+        "impact": "Drier",
+        "benefit": "Fewer calories"
+      }
+    ]
+  },
+  "mayo": {
+    "missing": [
+      {
+        "name": "Greek yogurt + mustard",
+        "ratio": "Same amount",
+        "how": "Stir together.",
+        "impact": "Tangy"
+      },
+      {
+        "name": "Sour cream",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Tangy"
+      },
+      {
+        "name": "Tahini + lemon",
+        "ratio": "Same amount",
+        "how": "Thin with water to a mayo-like consistency.",
+        "impact": "Sesame flavor"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Greek yogurt",
+        "ratio": "Same amount",
+        "how": "Add a little mustard and lemon.",
+        "impact": "Tangier",
+        "benefit": "Less fat, more protein"
+      },
+      {
+        "name": "Light mayonnaise",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Slightly less creamy",
+        "benefit": "Fewer calories"
+      }
+    ]
+  },
+  "zucchini": {
+    "missing": [
+      {
+        "name": "Cucumber",
+        "ratio": "Same amount",
+        "how": "Don't cook it for long.",
+        "impact": "Less delicate"
+      },
+      {
+        "name": "Eggplant",
+        "ratio": "Same amount",
+        "how": "Cook longer.",
+        "impact": "Absorbs more oil"
+      },
+      {
+        "name": "Cauliflower",
+        "ratio": "Same amount",
+        "how": "Cook until tender.",
+        "impact": "Less soft"
+      }
+    ],
+    "healthier": []
+  },
+  "rice-paper": {
+    "missing": [
+      {
+        "name": "Spring roll wrappers (wheat)",
+        "ratio": "Same amount",
+        "how": "Don't soak: fill, then fry or bake.",
+        "impact": "Crispy and not translucent"
+      },
+      {
+        "name": "Lettuce or cabbage leaves",
+        "ratio": "Same amount",
+        "how": "Wrap the filling in the leaves.",
+        "impact": "Light and crisp, no chew"
+      },
+      {
+        "name": "Thin tortilla",
+        "ratio": "Same amount",
+        "how": "Warm before rolling.",
+        "impact": "Thicker and less delicate"
+      }
+    ],
+    "healthier": []
+  },
+  "tofu": {
+    "missing": [
+      {
+        "name": "Chicken breast or boneless thighs",
+        "ratio": "Same amount",
+        "how": "Cook until done.",
+        "impact": "Meaty, not vegetarian"
+      },
+      {
+        "name": "Strained soft white cheese",
+        "ratio": "Same amount",
+        "how": "Drain well.",
+        "impact": "Dairy and tangy"
+      },
+      {
+        "name": "Cooked chickpeas",
+        "ratio": "Same amount",
+        "how": "Mash lightly.",
+        "impact": "Grainier and heartier"
+      }
+    ],
+    "healthier": []
+  },
+  "panko": {
+    "missing": [
+      {
+        "name": "Breadcrumbs",
+        "ratio": "Same amount",
+        "how": "Dry briefly in the oven.",
+        "impact": "Finer and less crisp"
+      },
+      {
+        "name": "Crushed cornflakes",
+        "ratio": "Same amount",
+        "how": "Crush coarsely.",
+        "impact": "Very crunchy and slightly sweet"
+      },
+      {
+        "name": "Crushed crackers",
+        "ratio": "Same amount",
+        "how": "Crush.",
+        "impact": "Crunchy"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat breadcrumbs, oven-baked",
+        "ratio": "Same amount",
+        "how": "Bake instead of frying.",
+        "impact": "Less crisp",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Coarsely ground oats",
+        "ratio": "Same amount",
+        "how": "Grind coarsely and season with paprika and salt.",
+        "impact": "Less crisp",
+        "benefit": "More fiber"
+      }
+    ]
+  },
+  "cabbage": {
+    "missing": [
+      {
+        "name": "Napa cabbage",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "More delicate"
+      },
+      {
+        "name": "Chopped romaine",
+        "ratio": "Same amount",
+        "how": "Add at the end.",
+        "impact": "Less crunchy"
+      },
+      {
+        "name": "Red cabbage",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Different color"
+      }
+    ],
+    "healthier": []
+  },
+  "tortilla": {
+    "missing": [
+      {
+        "name": "Thin pita",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "Thicker"
+      },
+      {
+        "name": "Laffa flatbread",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "Soft"
+      },
+      {
+        "name": "Lettuce leaves",
+        "ratio": "Same amount",
+        "how": "Wrap the filling in the leaves.",
+        "impact": "No carbs"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat tortilla",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "A bit heavier",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Lettuce leaves",
+        "ratio": "Same amount",
+        "how": "Wrap the filling in the leaves.",
+        "impact": "Crisp",
+        "benefit": "Far fewer carbs"
+      }
+    ]
+  },
+  "croutons": {
+    "missing": [
+      {
+        "name": "Toasted bread cubes",
+        "ratio": "Same amount",
+        "how": "Bake with a little olive oil.",
+        "impact": "Homemade"
+      },
+      {
+        "name": "Chopped nuts",
+        "ratio": "½ the amount",
+        "how": "Toast.",
+        "impact": "A different crunch"
+      },
+      {
+        "name": "Crushed crackers",
+        "ratio": "Same amount",
+        "how": "Crush coarsely.",
+        "impact": "Salty"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Baked whole-wheat croutons",
+        "ratio": "Same amount",
+        "how": "Bake with a little oil.",
+        "impact": "Slightly less crunchy",
+        "benefit": "More fiber, less fat"
+      }
+    ]
+  },
+  "lettuce": {
+    "missing": [
+      {
+        "name": "Shredded cabbage",
+        "ratio": "Same amount",
+        "how": "Shred finely.",
+        "impact": "Crunchy and slightly bitter"
+      },
+      {
+        "name": "Baby spinach",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Darker and delicate"
+      },
+      {
+        "name": "Arugula",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Peppery"
+      }
+    ],
+    "healthier": []
+  },
+  "capers": {
+    "missing": [
+      {
+        "name": "Chopped green olives",
+        "ratio": "Same amount",
+        "how": "Drain and chop.",
+        "impact": "Salty and rich"
+      },
+      {
+        "name": "Chopped pickles",
+        "ratio": "Same amount",
+        "how": "Chop finely.",
+        "impact": "Sour"
+      },
+      {
+        "name": "Salt + lemon juice",
+        "ratio": "A pinch of salt + ½ tsp lemon juice",
+        "how": "Add to the sauce.",
+        "impact": "Less depth"
+      }
+    ],
+    "healthier": []
+  },
+  "sweet-chili": {
+    "missing": [
+      {
+        "name": "Maple syrup + chili + vinegar",
+        "ratio": "1 tbsp syrup + ¼ tsp chili + ½ tsp vinegar",
+        "how": "Stir together.",
+        "impact": "Close"
+      },
+      {
+        "name": "Honey + hot sauce",
+        "ratio": "Same amount",
+        "how": "Stir together.",
+        "impact": "Less thick"
+      },
+      {
+        "name": "Apricot jam + vinegar + chili",
+        "ratio": "Same amount",
+        "how": "Warm and stir.",
+        "impact": "Fruity"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Reduced-sugar sweet chili sauce",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Slightly less thick",
+        "benefit": "Less sugar"
+      },
+      {
+        "name": "Fresh chili + dates",
+        "ratio": "Same amount",
+        "how": "Blend with a splash of vinegar.",
+        "impact": "Fruity",
+        "benefit": "No added sugar"
+      }
+    ]
+  },
+  "cucumber": {
+    "missing": [
+      {
+        "name": "Raw zucchini",
+        "ratio": "Same amount",
+        "how": "Cut like cucumber.",
+        "impact": "Watery and less crisp"
+      },
+      {
+        "name": "Fennel",
+        "ratio": "Same amount",
+        "how": "Slice thinly.",
+        "impact": "Anise-flavored"
+      },
+      {
+        "name": "Celery",
+        "ratio": "Same amount",
+        "how": "Slice thinly.",
+        "impact": "Green and grassy"
+      }
+    ],
+    "healthier": []
+  },
+  "crushed-tomatoes": {
+    "missing": [
+      {
+        "name": "Fresh tomatoes, crushed",
+        "ratio": "1.5 times the amount",
+        "how": "Simmer until the sauce thickens.",
+        "impact": "Fresh"
+      },
+      {
+        "name": "Tomato paste + water",
+        "ratio": "1 tbsp paste + 3 tbsp water per ¼ cup",
+        "how": "Stir together.",
+        "impact": "Concentrated"
+      },
+      {
+        "name": "Canned whole tomatoes",
+        "ratio": "Same amount",
+        "how": "Crush by hand.",
+        "impact": "Chunky texture"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "No-salt-added crushed tomatoes",
+        "ratio": "Same amount",
+        "how": "Season yourself.",
+        "impact": "Identical",
+        "benefit": "Less sodium"
+      }
+    ]
+  },
+  "tomato": {
+    "missing": [
+      {
+        "name": "Cherry tomatoes",
+        "ratio": "Same amount",
+        "how": "Halve.",
+        "impact": "Sweeter"
+      },
+      {
+        "name": "Red bell pepper",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Less acidic"
+      },
+      {
+        "name": "Tomato paste in water",
+        "ratio": "1 tbsp per tomato",
+        "how": "Stir together; for cooking only.",
+        "impact": "No texture"
+      }
+    ],
+    "healthier": []
+  },
+  "cashew": {
+    "missing": [
+      {
+        "name": "Almonds",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less sweet"
+      },
+      {
+        "name": "Peanuts",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Stronger flavor"
+      },
+      {
+        "name": "Pine nuts",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Richer"
+      }
+    ],
+    "healthier": []
+  },
+  "pumpkin": {
+    "missing": [
+      {
+        "name": "Sweet potato",
+        "ratio": "Same amount",
+        "how": "Cook until tender.",
+        "impact": "Sweet"
+      },
+      {
+        "name": "Butternut squash",
+        "ratio": "Same amount",
+        "how": "Roast.",
+        "impact": "Close"
+      },
+      {
+        "name": "Carrot",
+        "ratio": "Same amount",
+        "how": "Cook until tender.",
+        "impact": "Less creamy"
+      }
+    ],
+    "healthier": []
+  },
+  "flour": {
+    "missing": [
+      {
+        "name": "Whole-wheat flour",
+        "ratio": "¾ the amount",
+        "how": "Add 1 tbsp extra liquid.",
+        "impact": "Denser and richer"
+      },
+      {
+        "name": "Self-rising flour",
+        "ratio": "Same amount",
+        "how": "Leave out the baking powder and salt.",
+        "impact": "Rises well"
+      },
+      {
+        "name": "Almond flour",
+        "ratio": "1¼ times the amount",
+        "how": "Not suitable for bread or yeast doughs.",
+        "impact": "Dense and rich"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Half whole-wheat, half white flour",
+        "ratio": "50/50",
+        "how": "Add 1 tbsp extra liquid.",
+        "impact": "Slightly denser",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Oat flour",
+        "ratio": "Same amount",
+        "how": "Grind rolled oats finely in a blender.",
+        "impact": "Dense and tender",
+        "benefit": "More fiber"
+      }
+    ]
+  },
+  "cottage": {
+    "missing": [
+      {
+        "name": "Soft white cheese",
+        "ratio": "Same amount",
+        "how": "Stir with a fork.",
+        "impact": "Smoother"
+      },
+      {
+        "name": "Greek yogurt",
+        "ratio": "Same amount",
+        "how": "Add a pinch of salt.",
+        "impact": "Tangy"
+      },
+      {
+        "name": "Ricotta",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Mild"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "3% cottage cheese",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Less rich",
+        "benefit": "Less fat"
+      }
+    ]
+  },
+  "maple": {
+    "missing": [
+      {
+        "name": "Honey",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Floral"
+      },
+      {
+        "name": "Date syrup (silan)",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Dark and rich"
+      },
+      {
+        "name": "Date syrup (thin)",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Dark"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Date paste",
+        "ratio": "Same amount",
+        "how": "Loosen with a little water.",
+        "impact": "Slightly thicker",
+        "benefit": "Fiber and minerals"
+      }
+    ]
+  },
+  "blueberries": {
+    "missing": [
+      {
+        "name": "Raspberries or strawberries",
+        "ratio": "Same amount",
+        "how": "Cut into small pieces.",
+        "impact": "More tart"
+      },
+      {
+        "name": "Dried cranberries",
+        "ratio": "½ the amount",
+        "how": "Soak in hot water for 10 minutes.",
+        "impact": "Sweet and concentrated"
+      },
+      {
+        "name": "Red grapes",
+        "ratio": "Same amount",
+        "how": "Halve.",
+        "impact": "Juicy"
+      }
+    ],
+    "healthier": []
+  },
+  "white-cheese": {
+    "missing": [
+      {
+        "name": "Cottage cheese",
+        "ratio": "Same amount",
+        "how": "Stir until smoother.",
+        "impact": "Grainy"
+      },
+      {
+        "name": "Strained yogurt (labneh)",
+        "ratio": "Same amount",
+        "how": "Strain yogurt through cheesecloth for a few hours.",
+        "impact": "Tangy"
+      },
+      {
+        "name": "Ricotta",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Sweet and mild"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "3% soft white cheese",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Slightly less rich",
+        "benefit": "Less fat"
+      },
+      {
+        "name": "Strained Greek yogurt",
+        "ratio": "Same amount",
+        "how": "Strain through cheesecloth.",
+        "impact": "Tangy",
+        "benefit": "More protein"
+      }
+    ]
+  },
+  "feta": {
+    "missing": [
+      {
+        "name": "Goat cheese",
+        "ratio": "Same amount",
+        "how": "Crumble.",
+        "impact": "Creamy"
+      },
+      {
+        "name": "Soft white cheese + salt",
+        "ratio": "Same amount",
+        "how": "Add a pinch of salt.",
+        "impact": "Less salty"
+      },
+      {
+        "name": "Halloumi",
+        "ratio": "Same amount",
+        "how": "Cut into cubes.",
+        "impact": "Firm"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "5% Bulgarian feta",
+        "ratio": "Same amount",
+        "how": "Rinse in water to remove some salt.",
+        "impact": "Slightly less rich",
+        "benefit": "Less fat and sodium"
+      },
+      {
+        "name": "Tofu marinated in lemon and salt",
+        "ratio": "Same amount",
+        "how": "Crumble and marinate 30 minutes in lemon, salt and oregano.",
+        "impact": "Plant-based",
+        "benefit": "Cholesterol-free"
+      }
+    ]
+  },
+  "cheese-slice": {
+    "missing": [
+      {
+        "name": "Shredded cheddar",
+        "ratio": "Same amount",
+        "how": "Sprinkle in an even layer.",
+        "impact": "Stronger"
+      },
+      {
+        "name": "Mozzarella",
+        "ratio": "Same amount",
+        "how": "Slice thinly.",
+        "impact": "Stretchy"
+      },
+      {
+        "name": "Soft white cheese",
+        "ratio": "Same amount",
+        "how": "Spread.",
+        "impact": "Smooth"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "9% fat yellow cheese",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Melts less",
+        "benefit": "Less fat"
+      }
+    ]
+  },
+  "celery": {
+    "missing": [
+      {
+        "name": "Fennel",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Sweet, with an anise flavor"
+      },
+      {
+        "name": "Cucumber",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Less aromatic"
+      },
+      {
+        "name": "Parsley stems",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "Similar aroma, less crunchy"
+      }
+    ],
+    "healthier": []
+  },
+  "pasta": {
+    "missing": [
+      {
+        "name": "Egg noodles",
+        "ratio": "Same amount",
+        "how": "Cook per package directions.",
+        "impact": "Softer"
+      },
+      {
+        "name": "Couscous",
+        "ratio": "Same amount",
+        "how": "Soak in boiling water.",
+        "impact": "Small grains, good for salads"
+      },
+      {
+        "name": "Gnocchi",
+        "ratio": "Same amount",
+        "how": "Cook until they float.",
+        "impact": "Soft"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat pasta",
+        "ratio": "Same amount",
+        "how": "Cook 1 minute longer.",
+        "impact": "A bit heavier",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Lentil or chickpea pasta",
+        "ratio": "Same amount",
+        "how": "Cook slightly less.",
+        "impact": "Slightly different texture",
+        "benefit": "More protein and fiber"
+      }
+    ]
+  },
+  "spinach": {
+    "missing": [
+      {
+        "name": "Frozen spinach",
+        "ratio": "⅓ the amount",
+        "how": "Thaw and squeeze dry.",
+        "impact": "Softer"
+      },
+      {
+        "name": "Swiss chard",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Darker and stronger"
+      },
+      {
+        "name": "Romaine lettuce",
+        "ratio": "Same amount",
+        "how": "Add at the end.",
+        "impact": "Less green and rich"
+      }
+    ],
+    "healthier": []
+  },
+  "greek-yogurt": {
+    "missing": [
+      {
+        "name": "Sour cream",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Richer"
+      },
+      {
+        "name": "Strained regular yogurt",
+        "ratio": "Same amount",
+        "how": "Strain through cheesecloth for 2 hours.",
+        "impact": "Less thick"
+      },
+      {
+        "name": "Soft white cheese",
+        "ratio": "Same amount",
+        "how": "Thin with a little milk.",
+        "impact": "Rich"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Nonfat yogurt",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less creamy",
+        "benefit": "Less fat"
+      },
+      {
+        "name": "Skyr",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Very thick",
+        "benefit": "More protein"
+      }
+    ]
+  },
+  "edamame": {
+    "missing": [
+      {
+        "name": "Green peas",
+        "ratio": "Same amount",
+        "how": "Cook a few minutes.",
+        "impact": "Sweet"
+      },
+      {
+        "name": "Soybeans",
+        "ratio": "Same amount",
+        "how": "Cook until tender.",
+        "impact": "Close"
+      },
+      {
+        "name": "Fava beans",
+        "ratio": "Same amount",
+        "how": "Cook and peel.",
+        "impact": "Earthy"
+      }
+    ],
+    "healthier": []
+  },
+  "bulgur": {
+    "missing": [
+      {
+        "name": "Couscous",
+        "ratio": "Same amount",
+        "how": "Soak in boiling water.",
+        "impact": "Lighter"
+      },
+      {
+        "name": "Rice",
+        "ratio": "Same amount",
+        "how": "Cook.",
+        "impact": "Less nutty"
+      },
+      {
+        "name": "Quinoa",
+        "ratio": "Same amount",
+        "how": "Cook 15 minutes.",
+        "impact": "Less chewy"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Coarse bulgur",
+        "ratio": "Same amount",
+        "how": "Cook about 15 minutes.",
+        "impact": "Chewier",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Quinoa",
+        "ratio": "Same amount",
+        "how": "Cook 15 minutes.",
+        "impact": "Light and delicate",
+        "benefit": "More protein"
+      }
+    ]
+  },
+  "fried-onion": {
+    "missing": [
+      {
+        "name": "Homemade fried onions",
+        "ratio": "Same amount",
+        "how": "Slice thinly and fry until golden.",
+        "impact": "Fresh"
+      },
+      {
+        "name": "Fried shallots",
+        "ratio": "Same amount",
+        "how": "Slice thinly and fry.",
+        "impact": "Delicate"
+      },
+      {
+        "name": "Store-bought crispy onions",
+        "ratio": "Same amount",
+        "how": "Use as is.",
+        "impact": "Close"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Oven-baked onions",
+        "ratio": "Same amount",
+        "how": "Slice thinly, brush with a little oil and bake until golden.",
+        "impact": "Less crisp",
+        "benefit": "Less fat"
+      }
+    ]
+  },
+  "soy-milk": {
+    "missing": [
+      {
+        "name": "Cow's milk",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Not vegan"
+      },
+      {
+        "name": "Almond milk",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Lighter"
+      },
+      {
+        "name": "Oat milk",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Slightly sweet"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Unsweetened soy milk",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Slightly less sweet",
+        "benefit": "Less sugar"
+      }
+    ]
+  },
+  "bok-choy": {
+    "missing": [
+      {
+        "name": "Spinach",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Softer"
+      },
+      {
+        "name": "Napa cabbage",
+        "ratio": "Same amount",
+        "how": "Cook a few minutes.",
+        "impact": "Close"
+      },
+      {
+        "name": "Swiss chard",
+        "ratio": "Same amount",
+        "how": "Cook a few minutes.",
+        "impact": "Stronger flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "sriracha": {
+    "missing": [
+      {
+        "name": "Hot sauce + a pinch of honey",
+        "ratio": "Same amount",
+        "how": "Stir together.",
+        "impact": "Less garlic and acidity"
+      },
+      {
+        "name": "Ground chili + vinegar + sugar + garlic",
+        "ratio": "1 tsp chili + ½ tsp vinegar + a pinch each of sugar and garlic",
+        "how": "Stir together with a little water.",
+        "impact": "Homemade and sharp"
+      },
+      {
+        "name": "Tabasco",
+        "ratio": "½ the amount",
+        "how": "Add gradually.",
+        "impact": "Hotter and more sour"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Reduced-sugar sriracha",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Close",
+        "benefit": "Less sugar"
+      }
+    ]
+  },
+  "pear": {
+    "missing": [
+      {
+        "name": "Apple",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Crisper"
+      },
+      {
+        "name": "Plum",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "More tart"
+      },
+      {
+        "name": "Peach",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Softer"
+      }
+    ],
+    "healthier": []
+  },
+  "corn": {
+    "missing": [
+      {
+        "name": "Peas",
+        "ratio": "Same amount",
+        "how": "Cook a few minutes.",
+        "impact": "Less sweet"
+      },
+      {
+        "name": "Diced carrot",
+        "ratio": "Same amount",
+        "how": "Cook until tender.",
+        "impact": "Less sweet"
+      },
+      {
+        "name": "White beans",
+        "ratio": "Same amount",
+        "how": "Drain and rinse.",
+        "impact": "Creamy"
+      }
+    ],
+    "healthier": []
+  },
+  "peas": {
+    "missing": [
+      {
+        "name": "Edamame",
+        "ratio": "Same amount",
+        "how": "Cook a few minutes.",
+        "impact": "Richer"
+      },
+      {
+        "name": "Chopped green beans",
+        "ratio": "Same amount",
+        "how": "Cook a few minutes.",
+        "impact": "Less sweet"
+      },
+      {
+        "name": "Fava beans",
+        "ratio": "Same amount",
+        "how": "Cook and peel.",
+        "impact": "Earthy"
+      }
+    ],
+    "healthier": []
+  },
+  "gochujang": {
+    "missing": [
+      {
+        "name": "Sriracha + miso",
+        "ratio": "1 tbsp sriracha + 1 tsp miso",
+        "how": "Stir together.",
+        "impact": "Less deep"
+      },
+      {
+        "name": "Sambal or chili + date syrup",
+        "ratio": "Same amount",
+        "how": "Stir together.",
+        "impact": "Sweet and spicy"
+      },
+      {
+        "name": "Tomato paste + chili + honey",
+        "ratio": "Same amount",
+        "how": "Stir together.",
+        "impact": "No fermented flavor"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Reduced-sugar gochujang",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Close",
+        "benefit": "Less sugar"
+      }
+    ]
+  },
+  "mirin": {
+    "missing": [
+      {
+        "name": "Shaoxing wine + sugar",
+        "ratio": "1 tbsp wine + ½ tsp sugar",
+        "how": "Stir until the sugar dissolves.",
+        "impact": "Less sweet"
+      },
+      {
+        "name": "Dry sherry + sugar",
+        "ratio": "1 tbsp sherry + ½ tsp sugar",
+        "how": "Stir until the sugar dissolves.",
+        "impact": "Less delicate"
+      },
+      {
+        "name": "Water + sugar + rice vinegar",
+        "ratio": "1 tbsp water + ½ tsp sugar + a drop of vinegar",
+        "how": "Stir together.",
+        "impact": "Simple"
+      }
+    ],
+    "healthier": []
+  },
+  "enoki": {
+    "missing": [
+      {
+        "name": "Small button mushrooms",
+        "ratio": "Same amount",
+        "how": "Slice thinly.",
+        "impact": "Meatier"
+      },
+      {
+        "name": "Shimeji mushrooms",
+        "ratio": "Same amount",
+        "how": "Separate into stems and cook briefly.",
+        "impact": "Close"
+      },
+      {
+        "name": "Mung bean sprouts",
+        "ratio": "Same amount",
+        "how": "Add at the end.",
+        "impact": "Crunchy"
+      }
+    ],
+    "healthier": []
+  },
+  "vermicelli": {
+    "missing": [
+      {
+        "name": "Glass noodles",
+        "ratio": "Same amount",
+        "how": "Soak in hot water.",
+        "impact": "More translucent and springy"
+      },
+      {
+        "name": "Thin rice noodles",
+        "ratio": "Same amount",
+        "how": "Soak in hot water.",
+        "impact": "Close"
+      },
+      {
+        "name": "Angel hair pasta",
+        "ratio": "Same amount",
+        "how": "Cook 2–3 minutes.",
+        "impact": "Light"
+      }
+    ],
+    "healthier": []
+  },
+  "dashi": {
+    "missing": [
+      {
+        "name": "Vegetable stock + soy sauce",
+        "ratio": "Same amount",
+        "how": "Add a splash of soy sauce.",
+        "impact": "No seafood flavor"
+      },
+      {
+        "name": "Mushroom stock",
+        "ratio": "Same amount",
+        "how": "Simmer dried mushrooms in water.",
+        "impact": "Mild"
+      },
+      {
+        "name": "Soaked kombu",
+        "ratio": "4-inch (10 cm) piece per quart (liter) of water",
+        "how": "Soak 30 minutes, then heat without boiling.",
+        "impact": "Oceanic and close"
+      }
+    ],
+    "healthier": []
+  },
+  "shrimp": {
+    "missing": [
+      {
+        "name": "Diced white fish",
+        "ratio": "Same amount",
+        "how": "Cook briefly.",
+        "impact": "Less sweet and less springy"
+      },
+      {
+        "name": "Diced chicken breast",
+        "ratio": "Same amount",
+        "how": "Cook until done.",
+        "impact": "No seafood flavor"
+      },
+      {
+        "name": "Firm tofu",
+        "ratio": "Same amount",
+        "how": "Fry until golden.",
+        "impact": "Vegetarian, no seafood flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "milk": {
+    "missing": [
+      {
+        "name": "Soy milk",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less sweet"
+      },
+      {
+        "name": "Water + butter",
+        "ratio": "1 cup water + 1 tbsp melted butter",
+        "how": "Stir together; better for cooking than baking.",
+        "impact": "Less rich"
+      },
+      {
+        "name": "Coconut milk",
+        "ratio": "Same amount",
+        "how": "Dilute half and half with water.",
+        "impact": "Coconut flavor"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "1% milk",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less rich",
+        "benefit": "Less fat"
+      },
+      {
+        "name": "Almond milk",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Lighter",
+        "benefit": "Fewer calories"
+      }
+    ]
+  },
+  "black-tea": {
+    "missing": [
+      {
+        "name": "Green tea",
+        "ratio": "Same amount",
+        "how": "Steep for less time so it doesn't turn bitter.",
+        "impact": "Milder, fewer tannins"
+      },
+      {
+        "name": "Herbal tea",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Caffeine-free, different flavor"
+      },
+      {
+        "name": "Strong coffee",
+        "ratio": "½ the amount",
+        "how": "Good for desserts.",
+        "impact": "Different flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "onion-powder": {
+    "missing": [
+      {
+        "name": "Fresh grated onion",
+        "ratio": "½ onion per 1 tsp powder",
+        "how": "Sauté briefly or add to the sauce.",
+        "impact": "Fresh"
+      },
+      {
+        "name": "Garlic powder",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Garlic flavor instead of onion"
+      },
+      {
+        "name": "Dried minced onion",
+        "ratio": "1 tbsp per 1 tsp powder",
+        "how": "Soak in a little water for 5 minutes.",
+        "impact": "Close"
+      }
+    ],
+    "healthier": []
+  },
+  "furikake": {
+    "missing": [
+      {
+        "name": "Toasted sesame + salt + crumbled nori",
+        "ratio": "1 tsp sesame + a pinch of salt + a little nori",
+        "how": "Mix together.",
+        "impact": "Close"
+      },
+      {
+        "name": "Za'atar",
+        "ratio": "Same amount",
+        "how": "Sprinkle on at the end.",
+        "impact": "Mediterranean and tangy"
+      },
+      {
+        "name": "Toasted sesame seeds alone",
+        "ratio": "Same amount",
+        "how": "Sprinkle on with a pinch of salt.",
+        "impact": "Simple"
+      }
+    ],
+    "healthier": []
+  },
+  "teriyaki": {
+    "missing": [
+      {
+        "name": "Soy sauce + honey + garlic",
+        "ratio": "1 tbsp soy + 1 tsp honey + ½ garlic clove",
+        "how": "Heat until thickened.",
+        "impact": "Simple"
+      },
+      {
+        "name": "Hoisin sauce",
+        "ratio": "Same amount",
+        "how": "Thin with a little water.",
+        "impact": "Sweeter"
+      },
+      {
+        "name": "Soy sauce + mirin",
+        "ratio": "1:1",
+        "how": "Stir together.",
+        "impact": "Thinner"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Low-sodium teriyaki",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Close",
+        "benefit": "Less sodium"
+      }
+    ]
+  },
+  "pecan": {
+    "missing": [
+      {
+        "name": "Walnuts",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "More bitter"
+      },
+      {
+        "name": "Almonds",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Crunchier"
+      },
+      {
+        "name": "Hazelnuts",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Aromatic"
+      }
+    ],
+    "healthier": []
+  },
+  "pita": {
+    "missing": [
+      {
+        "name": "Laffa flatbread",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "Thinner"
+      },
+      {
+        "name": "Tortilla",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "Thin"
+      },
+      {
+        "name": "Naan or another flatbread",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "Soft and a bit different"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat pita",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "A bit heavier",
+        "benefit": "More fiber"
+      }
+    ]
+  },
+  "parmesan": {
+    "missing": [
+      {
+        "name": "Grated pecorino",
+        "ratio": "Same amount",
+        "how": "Grate finely.",
+        "impact": "Saltier and sharper"
+      },
+      {
+        "name": "Another grated hard cheese",
+        "ratio": "Same amount",
+        "how": "Grate finely.",
+        "impact": "Less deep"
+      },
+      {
+        "name": "Nutritional yeast",
+        "ratio": "Twice the amount",
+        "how": "Sprinkle on at the end.",
+        "impact": "Plant-based, cheesy flavor"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Nutritional yeast",
+        "ratio": "Twice the amount",
+        "how": "Sprinkle on at the end.",
+        "impact": "Mild cheesy flavor",
+        "benefit": "Dairy-free, less fat and sodium"
+      }
+    ]
+  },
+  "baking-powder": {
+    "missing": [
+      {
+        "name": "Baking soda + vinegar",
+        "ratio": "¼ tsp baking soda + ½ tsp vinegar per 1 tsp baking powder",
+        "how": "Add the soda to the flour and the vinegar to the liquids, then bake right away.",
+        "impact": "Slightly tangy if overused"
+      },
+      {
+        "name": "Self-rising flour",
+        "ratio": "Same amount of flour",
+        "how": "Leave out the baking powder and salt.",
+        "impact": "Close"
+      },
+      {
+        "name": "Baking soda + cream of tartar",
+        "ratio": "¼ tsp baking soda + ½ tsp cream of tartar per 1 tsp",
+        "how": "Mix with the dry ingredients.",
+        "impact": "Close"
+      }
+    ],
+    "healthier": []
+  },
+  "red-pepper": {
+    "missing": [
+      {
+        "name": "Yellow or orange bell pepper",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Slightly less sweet"
+      },
+      {
+        "name": "Tomato",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "More acidic and juicy"
+      },
+      {
+        "name": "Sweet paprika",
+        "ratio": "1 tsp per pepper",
+        "how": "Good in stews and sauces.",
+        "impact": "Color and flavor, no texture"
+      }
+    ],
+    "healthier": []
+  },
+  "buns": {
+    "missing": [
+      {
+        "name": "Pita",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "Flat"
+      },
+      {
+        "name": "Sandwich bread",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Thinner"
+      },
+      {
+        "name": "Challah roll",
+        "ratio": "Same amount",
+        "how": "Slice.",
+        "impact": "Sweet"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat buns",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Heavier",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Lettuce leaves",
+        "ratio": "Same amount",
+        "how": "Wrap the filling in the leaves.",
+        "impact": "Light",
+        "benefit": "Far fewer carbs"
+      }
+    ]
+  },
+  "pickles": {
+    "missing": [
+      {
+        "name": "Olives",
+        "ratio": "Same amount",
+        "how": "Drain.",
+        "impact": "Salty"
+      },
+      {
+        "name": "Sauerkraut",
+        "ratio": "Same amount",
+        "how": "Drain.",
+        "impact": "Sour and crunchy"
+      },
+      {
+        "name": "Fresh cucumber in vinegar and salt",
+        "ratio": "Same amount",
+        "how": "Slice and soak for 30 minutes.",
+        "impact": "Fresh, lightly pickled"
+      }
+    ],
+    "healthier": []
+  },
+  "bread": {
+    "missing": [
+      {
+        "name": "Pita",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "Flat"
+      },
+      {
+        "name": "Tortilla",
+        "ratio": "Same amount",
+        "how": "Warm.",
+        "impact": "Thin"
+      },
+      {
+        "name": "Crackers",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Crunchy"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat bread",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "A bit heavier",
+        "benefit": "More fiber"
+      },
+      {
+        "name": "Rye bread",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Slightly sour",
+        "benefit": "More filling"
+      }
+    ]
+  },
+  "lentils": {
+    "missing": [
+      {
+        "name": "Rice",
+        "ratio": "Same amount",
+        "how": "Cook.",
+        "impact": "Less protein"
+      },
+      {
+        "name": "White beans",
+        "ratio": "Same amount",
+        "how": "Cook, or drain canned.",
+        "impact": "Creamy"
+      },
+      {
+        "name": "Chickpeas",
+        "ratio": "Same amount",
+        "how": "Cook, or drain canned.",
+        "impact": "Soft"
+      }
+    ],
+    "healthier": []
+  },
+  "turmeric": {
+    "missing": [
+      {
+        "name": "Saffron",
+        "ratio": "A few threads",
+        "how": "Steep in a little hot water and add with the liquid.",
+        "impact": "Similar color; floral and pricier"
+      },
+      {
+        "name": "Curry powder",
+        "ratio": "1 tsp per 1 tsp turmeric",
+        "how": "Add during cooking.",
+        "impact": "More spiced"
+      },
+      {
+        "name": "Sweet paprika",
+        "ratio": "1 tsp per 1 tsp turmeric",
+        "how": "Add during cooking.",
+        "impact": "Orange-red and sweet"
+      }
+    ],
+    "healthier": []
+  },
+  "cumin-seeds": {
+    "missing": [
+      {
+        "name": "Ground cumin",
+        "ratio": "¾ the amount",
+        "how": "Add during cooking.",
+        "impact": "Less aromatic"
+      },
+      {
+        "name": "Fennel seeds",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Anise-flavored"
+      },
+      {
+        "name": "Coriander seeds",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Citrusy"
+      }
+    ],
+    "healthier": []
+  },
+  "halloumi": {
+    "missing": [
+      {
+        "name": "Feta",
+        "ratio": "Same amount",
+        "how": "Not for grilling; crumble on top.",
+        "impact": "Less firm"
+      },
+      {
+        "name": "Bulgarian feta",
+        "ratio": "Same amount",
+        "how": "Not for grilling; cut into cubes.",
+        "impact": "Soft"
+      },
+      {
+        "name": "Paneer",
+        "ratio": "Same amount",
+        "how": "Grill or pan-fry like halloumi.",
+        "impact": "Firm and less salty"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Light halloumi (15% fat)",
+        "ratio": "Same amount",
+        "how": "Grill.",
+        "impact": "Slightly less rich",
+        "benefit": "Less fat"
+      }
+    ]
+  },
+  "star-anise": {
+    "missing": [
+      {
+        "name": "Anise seeds",
+        "ratio": "½ tsp per star",
+        "how": "Add to the liquid.",
+        "impact": "Milder"
+      },
+      {
+        "name": "Fennel seeds",
+        "ratio": "1 tsp per star",
+        "how": "Toast lightly.",
+        "impact": "Sweeter"
+      },
+      {
+        "name": "Ground anise",
+        "ratio": "¼ tsp per star",
+        "how": "Add gradually.",
+        "impact": "Strong"
+      }
+    ],
+    "healthier": []
+  },
+  "beef-bones": {
+    "missing": [
+      {
+        "name": "Chicken bones or wings",
+        "ratio": "Same amount",
+        "how": "Simmer about 2 hours.",
+        "impact": "Milder and lighter"
+      },
+      {
+        "name": "Beef shank",
+        "ratio": "Same amount",
+        "how": "Simmer 3 hours or more.",
+        "impact": "Richer and meatier"
+      },
+      {
+        "name": "Store-bought beef stock",
+        "ratio": "Same amount of liquid",
+        "how": "Swap in, no long simmering needed.",
+        "impact": "Saltier"
+      }
+    ],
+    "healthier": []
+  },
+  "radish": {
+    "missing": [
+      {
+        "name": "Kohlrabi",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Sweet"
+      },
+      {
+        "name": "Turnip",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Earthy"
+      },
+      {
+        "name": "Cucumber",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Less peppery"
+      }
+    ],
+    "healthier": []
+  },
+  "apple": {
+    "missing": [
+      {
+        "name": "Pear",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "Sweeter and softer"
+      },
+      {
+        "name": "Plum",
+        "ratio": "Same amount",
+        "how": "Cut to a similar size.",
+        "impact": "More tart"
+      },
+      {
+        "name": "Quince",
+        "ratio": "Same amount",
+        "how": "For baking and cooking only.",
+        "impact": "More aromatic and firmer"
+      }
+    ],
+    "healthier": []
+  },
+  "dumplings": {
+    "missing": [
+      {
+        "name": "Ravioli or tortellini",
+        "ratio": "Same amount",
+        "how": "Cook per package directions.",
+        "impact": "Pasta instead of thin dough"
+      },
+      {
+        "name": "Mini bourekas (puff pastry pockets)",
+        "ratio": "Same amount",
+        "how": "Bake.",
+        "impact": "Buttery and flaky"
+      },
+      {
+        "name": "Filled spring roll wrappers",
+        "ratio": "Same amount",
+        "how": "Fill, then fry or steam.",
+        "impact": "Thin and crispy"
+      }
+    ],
+    "healthier": []
+  },
+  "baharat": {
+    "missing": [
+      {
+        "name": "Cinnamon + cumin + paprika",
+        "ratio": "1:1:1",
+        "how": "Mix before adding.",
+        "impact": "Simpler"
+      },
+      {
+        "name": "Garam masala",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less warm"
+      },
+      {
+        "name": "Ground allspice",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Close"
+      }
+    ],
+    "healthier": []
+  },
+  "herbs-mix": {
+    "missing": [
+      {
+        "name": "Parsley + dill",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "Fresh and green"
+      },
+      {
+        "name": "Oregano + thyme",
+        "ratio": "Same amount",
+        "how": "Mix together.",
+        "impact": "Mediterranean"
+      },
+      {
+        "name": "Za'atar",
+        "ratio": "Same amount",
+        "how": "Sprinkle on.",
+        "impact": "Tangy"
+      }
+    ],
+    "healthier": []
+  },
+  "pine-nuts": {
+    "missing": [
+      {
+        "name": "Toasted almonds",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "Crunchy"
+      },
+      {
+        "name": "Cashews",
+        "ratio": "Same amount",
+        "how": "Chop.",
+        "impact": "Sweet"
+      },
+      {
+        "name": "Sunflower seeds",
+        "ratio": "Same amount",
+        "how": "Toast lightly.",
+        "impact": "Cheaper, mild flavor"
+      }
+    ],
+    "healthier": []
+  },
+  "turkey": {
+    "missing": [
+      {
+        "name": "Chicken",
+        "ratio": "Same amount",
+        "how": "Cook as usual.",
+        "impact": "Milder and more tender"
+      },
+      {
+        "name": "Chicken breast",
+        "ratio": "Same amount",
+        "how": "Cook for the same time.",
+        "impact": "Close"
+      },
+      {
+        "name": "Veal",
+        "ratio": "Same amount",
+        "how": "Cook as usual.",
+        "impact": "Meatier"
+      }
+    ],
+    "healthier": []
+  },
+  "salmon": {
+    "missing": [
+      {
+        "name": "Trout",
+        "ratio": "Same amount",
+        "how": "Cook according to thickness.",
+        "impact": "Close"
+      },
+      {
+        "name": "Tuna steak",
+        "ratio": "Same amount",
+        "how": "Sear briefly.",
+        "impact": "Meatier and leaner"
+      },
+      {
+        "name": "White fish",
+        "ratio": "Same amount",
+        "how": "Cook according to thickness.",
+        "impact": "Mild and lean"
+      }
+    ],
+    "healthier": []
+  },
+  "ketchup": {
+    "missing": [
+      {
+        "name": "Tomato paste + sugar + vinegar",
+        "ratio": "1 tbsp paste + ½ tsp sugar + a dash of vinegar",
+        "how": "Stir together.",
+        "impact": "Simple"
+      },
+      {
+        "name": "BBQ sauce",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Smoky"
+      },
+      {
+        "name": "Salsa",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Spicy and chunkier"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "No-sugar-added ketchup",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Close",
+        "benefit": "Less sugar"
+      }
+    ]
+  },
+  "ptitim": {
+    "missing": [
+      {
+        "name": "Couscous",
+        "ratio": "Same amount",
+        "how": "Soak in boiling water.",
+        "impact": "Smaller grains"
+      },
+      {
+        "name": "Rice",
+        "ratio": "Same amount",
+        "how": "Cook.",
+        "impact": "Less chewy"
+      },
+      {
+        "name": "Small pasta",
+        "ratio": "Same amount",
+        "how": "Cook.",
+        "impact": "Close"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Whole-wheat ptitim",
+        "ratio": "Same amount",
+        "how": "Cook.",
+        "impact": "A bit heavier",
+        "benefit": "More fiber"
+      }
+    ]
+  },
+  "coconut": {
+    "missing": [
+      {
+        "name": "Ground almonds",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Less sweet"
+      },
+      {
+        "name": "Rolled oats",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Lighter"
+      },
+      {
+        "name": "Chopped nuts",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Crunchy"
+      }
+    ],
+    "healthier": []
+  },
+  "bbq-sauce": {
+    "missing": [
+      {
+        "name": "Ketchup + honey + mustard",
+        "ratio": "2:1:½",
+        "how": "Stir together.",
+        "impact": "Less smoky"
+      },
+      {
+        "name": "Tomato paste + date syrup",
+        "ratio": "Same amount",
+        "how": "Stir together and thin with a little water.",
+        "impact": "Sweet"
+      },
+      {
+        "name": "Teriyaki sauce",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Asian-style"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Sugar-free BBQ sauce",
+        "ratio": "Same amount",
+        "how": "Use as usual.",
+        "impact": "Close",
+        "benefit": "Less sugar"
+      }
+    ]
+  },
+  "liquid-smoke": {
+    "missing": [
+      {
+        "name": "Smoked paprika",
+        "ratio": "A pinch",
+        "how": "Add to the stew or marinade.",
+        "impact": "Smoky"
+      },
+      {
+        "name": "Ground chipotle",
+        "ratio": "A pinch",
+        "how": "Add carefully.",
+        "impact": "Smoky and spicy"
+      },
+      {
+        "name": "BBQ sauce",
+        "ratio": "1 tbsp per few drops",
+        "how": "Add to the stew or marinade.",
+        "impact": "Sweet"
+      }
+    ],
+    "healthier": []
+  },
+  "oats": {
+    "missing": [
+      {
+        "name": "Spelt or rye flakes",
+        "ratio": "Same amount",
+        "how": "Cook a little longer.",
+        "impact": "Chewy and nutty"
+      },
+      {
+        "name": "Granola",
+        "ratio": "Same amount",
+        "how": "Good for crumbles and toppings.",
+        "impact": "Sweet and crunchy"
+      },
+      {
+        "name": "Chia seeds",
+        "ratio": "¼ the amount",
+        "how": "Soak in liquid for 10 minutes.",
+        "impact": "Thick and gel-like"
+      }
+    ],
+    "healthier": []
+  },
+  "sweet-potato": {
+    "missing": [
+      {
+        "name": "Pumpkin or squash",
+        "ratio": "Same amount",
+        "how": "Roast.",
+        "impact": "Sweet"
+      },
+      {
+        "name": "Carrot",
+        "ratio": "Same amount",
+        "how": "Cook until tender.",
+        "impact": "Less soft and sweet"
+      },
+      {
+        "name": "Potato",
+        "ratio": "Same amount",
+        "how": "Cook.",
+        "impact": "Less sweet"
+      }
+    ],
+    "healthier": [
+      {
+        "name": "Pumpkin or squash",
+        "ratio": "Same amount",
+        "how": "Roast.",
+        "impact": "Less starchy",
+        "benefit": "Fewer carbs"
+      }
+    ]
+  },
+  "oregano": {
+    "missing": [
+      {
+        "name": "Marjoram",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Milder"
+      },
+      {
+        "name": "Za'atar",
+        "ratio": "Same amount",
+        "how": "Sprinkle on.",
+        "impact": "Tangy"
+      },
+      {
+        "name": "Basil",
+        "ratio": "Same amount",
+        "how": "Swap 1:1.",
+        "impact": "Sweeter"
+      }
+    ],
+    "healthier": []
+  },
+  "bay-leaf": {
+    "missing": [
+      {
+        "name": "Thyme",
+        "ratio": "A pinch",
+        "how": "Add to the stew.",
+        "impact": "Milder and less bitter"
+      },
+      {
+        "name": "Oregano",
+        "ratio": "A pinch",
+        "how": "Add at the end.",
+        "impact": "Stronger and less deep"
+      },
+      {
+        "name": "Allspice berries",
+        "ratio": "2 berries per leaf",
+        "how": "Add, then remove at the end.",
+        "impact": "Warmer and more spiced"
+      }
+    ],
+    "healthier": []
+  }
+}

@@ -43,7 +43,7 @@ struct CookModeView: View {
                     let p = IngredientLine(l); let (q, n) = Quantity.render(p, factor: factor, system: system)
                     HStack(spacing: 12) {
                         IngredientThumb(item: Catalog.shared.match(l), size: 40)
-                        (Text(q.map { ltr($0) + " " } ?? "").bold() + Text(n)).font(.app(16))
+                        (Text(q.map { qtyIso($0) + " " } ?? "").bold() + Text(n)).font(.app(16))
                     }
                 }
                 .listStyle(.plain).navigationTitle("כל המרכיבים").navigationBarTitleDisplayMode(.inline)
@@ -96,7 +96,7 @@ struct CookModeView: View {
                             let p = IngredientLine(l); let (q, n) = Quantity.render(p, factor: factor, system: system)
                             HStack(spacing: 12) {
                                 IngredientThumb(item: Catalog.shared.match(l), size: 44)
-                                (Text(q.map { ltr($0) + " " } ?? "").font(.app(17, .semibold)) + Text(n).font(.app(17)))
+                                (Text(q.map { qtyIso($0) + " " } ?? "").font(.app(17, .semibold)) + Text(n).font(.app(17)))
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                         }
