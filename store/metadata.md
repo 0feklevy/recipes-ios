@@ -190,7 +190,7 @@ Support: https://0feklevy.github.io/savr/
 
 ## App Privacy (nutrition label)
 
-**Answer: "Data Not Collected."**
+**Answer (matches PrivacyInfo.xcprivacy): Data Collected → "User Content > Other User Content" and "User Content > Photos or Videos", purpose App Functionality, Not linked to the user, Not used for tracking.** Chosen deliberately because content the user imports is sent to a third party (Anthropic) for processing.
 
 Reasoning to keep on file:
 - The developer operates no server and receives no data. No analytics, crash-reporting, advertising or tracking SDKs are included.
@@ -199,7 +199,7 @@ Reasoning to keep on file:
 - AI extraction is optional, user-initiated, and sent to Anthropic's API under the user's own Anthropic account and key, after an in-app consent screen. The developer has no access to that data and no agreement with Anthropic covering it; Anthropic's handling is governed by the user's own relationship with Anthropic (privacy policy: https://www.anthropic.com/legal/privacy). This is disclosed in the privacy policy and the description.
 - Tracking: **No**.
 
-Conservative alternative, if App Review asks for a change: declare **User Content > Other User Content**, purpose **App Functionality**, **Not linked to the user**, **Not used for tracking**.
+(An earlier draft suggested "Data Not Collected"; the cautious declaration above is what ships.)
 
 ---
 
