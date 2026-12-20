@@ -79,11 +79,19 @@ enum Backup {
         return new.count
     }
 
+    /// Result of the last media write, shown after an import: (saved, total, first error).
+    nonisolated(unsafe) static var lastMedia: (saved: Int, total: Int, error: String?) = (0, 0, nil)
+
     private static func write(_ media: [String: Data]) {
+        var saved = 0; var err: String?
         for (name, d) in media {
-            guard let dest = Container.mediaURL(name) else { continue }
-            try? FileManager.default.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try? d.write(to: dest, options: .atomic)
+            guard let dest = Container.mediaURL(name) else { err = err ?? "bad name \(name)"; continue }
+            do {
+                try FileManager.default.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try d.write(to: dest, options: .atomic)
+                saved += 1
+            } catch { err = err ?? error.localizedDescription }
         }
+        lastMedia = (saved, media.count, err)
     }
 }

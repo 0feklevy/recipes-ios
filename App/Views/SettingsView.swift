@@ -27,7 +27,7 @@ struct SettingsView: View {
                     HStack(spacing: 12) {
                         AppMark(size: 52)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("המתכונים שלי").font(.system(size: 24, weight: .semibold, design: .serif))
+                            Text("המתכונים שלי").font(.app(24, .semibold))
                             (Text("\(store.recipes.count) מתכונים") + Text(" · ") + Text("\(store.lib.folders.count) תיקיות") + Text(" · ") + Text("בושלו \(store.recipes.map(\.cookedCount).reduce(0, +)) פעמים"))
                                 .font(.app(13)).foregroundStyle(Color.ink2)
                         }
@@ -174,7 +174,8 @@ struct SettingsView: View {
         }
         let n = Backup.restore(l, into: &store.lib)
         store.saveNow()
-        store.showToast("נוספו \(n) מתכונים")
+        let m = Backup.lastMedia
+        store.showToast(m.error == nil ? "נוספו \(n) מתכונים" : "נוספו \(n) מתכונים · נשמרו \(m.saved) מתוך \(m.total) תמונות: \(m.error ?? "")")
     }
 
     private func reset() {

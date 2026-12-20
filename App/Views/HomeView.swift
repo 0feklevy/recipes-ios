@@ -147,7 +147,7 @@ struct HomeView: View {
     private var header: some View {
         HStack(alignment: .center) {
             Text("המתכונים שלי")
-                .font(.system(size: 27, weight: .bold, design: .serif))
+                .font(.app(27, .bold))
                 .foregroundStyle(Color.brandDeep)
             Spacer()
             HStack(spacing: 18) {

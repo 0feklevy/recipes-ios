@@ -45,7 +45,8 @@ struct OnboardingView: View {
             defer { if ok { u.stopAccessingSecurityScopedResource() } }
             if let d = try? Data(contentsOf: u), let l = try? Backup.read(d) {
                 let n = Backup.restore(l, into: &store.lib)
-                store.showToast("נוספו \(n) מתכונים")
+                let m = Backup.lastMedia
+                store.showToast(m.error == nil ? "נוספו \(n) מתכונים" : "נוספו \(n) מתכונים · נשמרו \(m.saved) מתוך \(m.total) תמונות: \(m.error ?? "")")
                 finish()
             } else { store.showToast("הקובץ לא נקרא") }
         }
@@ -64,7 +65,7 @@ struct OnboardingView: View {
                 AppMark(size: 92)
             }
             .frame(height: 320)
-            Text("כל המתכונים שלך,\nבמקום אחד").font(.system(size: 32, weight: .semibold, design: .serif)).multilineTextAlignment(.center)
+            Text("כל המתכונים שלך,\nבמקום אחד").font(.app(32, .semibold)).multilineTextAlignment(.center)
             Text("שומרים מאינסטגרם, טיקטוק ואתרים, והאפליקציה מסדרת לבד: מרכיבים, שלבים, ערכים תזונתיים ורשימת קניות.")
                 .font(.app(16)).foregroundStyle(Color.ink2).multilineTextAlignment(.center).padding(.horizontal, 32)
             Spacer()
@@ -74,7 +75,7 @@ struct OnboardingView: View {
     private var share: some View {
         VStack(alignment: .leading, spacing: 22) {
             Spacer()
-            Text("שמירה בשתי לחיצות").font(.system(size: 30, weight: .semibold, design: .serif))
+            Text("שמירה בשתי לחיצות").font(.app(30, .semibold))
             ForEach(Array([("paperplane", "בפוסט לוחצים על שיתוף"), ("square.and.arrow.up", "בוחרים \"המתכונים שלי\""), ("sparkles", "המתכון מסודר ומחכה לכם")].enumerated()), id: \.offset) { i, s in
                 HStack(spacing: 16) {
                     Image(systemName: s.0).font(.system(size: 20, weight: .semibold)).foregroundStyle(.white)
@@ -95,7 +96,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
             Image(systemName: "wand.and.stars").font(.system(size: 34, weight: .semibold)).foregroundStyle(LinearGradient.brand)
-            Text("חילוץ חכם עם Claude").font(.system(size: 30, weight: .semibold, design: .serif))
+            Text("חילוץ חכם עם Claude").font(.app(30, .semibold))
             Text("כדי להפוך פוסט או תמונה למתכון מסודר, האפליקציה שולחת את הטקסט, הקישור או התמונה ששיתפתם ל-Claude של Anthropic, דרך מפתח ה-API שלכם. שום מידע אחר לא נשלח, ואין לנו שרתים או חשבונות משתמש.")
                 .font(.app(15)).foregroundStyle(Color.ink2).fixedSize(horizontal: false, vertical: true)
             Toggle(isOn: $consent) {

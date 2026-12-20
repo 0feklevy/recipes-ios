@@ -190,6 +190,16 @@
         }
       }
     },
+    "Osta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osta"
+          }
+        }
+      }
+    },
     "Sonnet 5.5 (מהיר)": {
       "extractionState": "manual",
       "localizations": {
@@ -373,6 +383,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "אלבום אוכלים": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Food album"
           }
         }
       }
@@ -642,6 +662,17 @@
         }
       }
     },
+    "בינוני": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        }
+      }
+    },
     "בישול: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -847,6 +878,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paste recipe text (a caption, message, or document) and we'll organize it into ingredients and steps."
+          }
+        }
+      }
+    },
+    "הדביקו כדי לייבא אותו": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste to import it"
           }
         }
       }
@@ -1467,6 +1509,17 @@
         }
       }
     },
+    "הספרייה לא נקראה. שמרתי עותק של הקובץ ופתחתי ספרייה ריקה.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your library could not be read. A copy of the file was kept and a new empty library was opened."
+          }
+        }
+      }
+    },
     "הסרה מהמועדפים": {
       "extractionState": "manual",
       "localizations": {
@@ -1643,6 +1696,17 @@
         }
       }
     },
+    "התשובה נחתכה כי המתכון ארוך מדי. נסה שוב או שתף חלק קצר יותר.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The answer was cut off because the recipe is too long. Try again or share a shorter part."
+          }
+        }
+      }
+    },
     "וזהו": {
       "extractionState": "manual",
       "localizations": {
@@ -1764,6 +1828,16 @@
         }
       }
     },
+    "חלבון 25 גרם+": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein 25 g+"
+          }
+        }
+      }
+    },
     "חלקי": {
       "extractionState": "manual",
       "localizations": {
@@ -1859,6 +1933,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manual"
+          }
+        }
+      }
+    },
+    "יובאו": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported"
           }
         }
       }
@@ -2468,6 +2552,17 @@
         }
       }
     },
+    "מאתגר": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Challenging"
+          }
+        }
+      }
+    },
     "מדיניות פרטיות": {
       "extractionState": "manual",
       "localizations": {
@@ -3030,6 +3125,16 @@
         }
       }
     },
+    "נוספו %lld מתכונים · נשמרו %lld מתוך %lld תמונות: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added %1$lld recipes · saved %2$lld of %3$lld photos: %4$@"
+          }
+        }
+      }
+    },
     "ניקוי": {
       "extractionState": "manual",
       "localizations": {
@@ -3250,6 +3355,16 @@
         }
       }
     },
+    "עד 300 קלוריות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Under 300 kcal"
+          }
+        }
+      }
+    },
     "עיקריות": {
       "extractionState": "manual",
       "localizations": {
@@ -3415,6 +3530,16 @@
         }
       }
     },
+    "ציון בריאות 7+": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health score 7+"
+          }
+        }
+      }
+    },
     "קורא את הפוסט…": {
       "extractionState": "manual",
       "localizations": {
@@ -3466,6 +3591,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Source link"
+          }
+        }
+      }
+    },
+    "קל": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easy"
           }
         }
       }
@@ -3972,132 +4108,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grid view"
-          }
-        }
-      }
-    },
-    "עד 300 קלוריות": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Under 300 kcal"
-          }
-        }
-      }
-    },
-    "ציון בריאות 7+": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Health score 7+"
-          }
-        }
-      }
-    },
-    "חלבון 25 גרם+": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Protein 25 g+"
-          }
-        }
-      }
-    },
-    "אלבום אוכלים": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Food album"
-          }
-        }
-      }
-    },
-    "Osta": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Osta"
-          }
-        }
-      }
-    },
-    "יובאו": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Imported"
-          }
-        }
-      }
-    },
-    "קל": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Easy"
-          }
-        }
-      }
-    },
-    "בינוני": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium"
-          }
-        }
-      }
-    },
-    "מאתגר": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Challenging"
-          }
-        }
-      }
-    },
-    "הספרייה לא נקראה. שמרתי עותק של הקובץ ופתחתי ספרייה ריקה.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your library could not be read. A copy of the file was kept and a new empty library was opened."
-          }
-        }
-      }
-    },
-    "התשובה נחתכה כי המתכון ארוך מדי. נסה שוב או שתף חלק קצר יותר.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The answer was cut off because the recipe is too long. Try again or share a shorter part."
-          }
-        }
-      }
-    },
-    "הדביקו כדי לייבא אותו": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste to import it"
           }
         }
       }
